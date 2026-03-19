@@ -72,3 +72,10 @@ The PR has been submitted successfully. The merge request for ticket 0016 is now
 ```text
 estriction**: Buttons with `requiresHeavy = true` only respond to Bruno (ability == heavy)\n- **Mutable Level state**: `updatePhysics` updated to take `var Level` so door `isOpen` can be mutated per frame\n- **Cara wall-jump**: Detects wall contact while airborne, caps fall speed at 120px/s (wall-slide), allows jumping off with flipped vx\n- **7 new tests** covering all acceptance criteria — all passing","stop_reason":"end_turn","session_id":"af01c5f7-edb9-452d-81cc-c6682ab38d36","total_cost_usd":0.4789696499999999,"usage":{"input_tokens":38,"cache_creation_input_tokens":31805,"cache_read_input_tokens":922673,"output_tokens":5519,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":31805,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-sonnet-4-6":{"inputTokens":38,"outputTokens":5519,"cacheReadInputTokens":922673,"cacheCreationInputTokens":31805,"webSearchRequests":0,"costUSD":0.4789696499999999,"contextWindow":200000,"maxOutputTokens":32000}},"permission_denials":[],"fast_mode_state":"off","uuid":"7d573c39-02ec-4b6d-bd75-9c026f3fd9f6"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 137
+- Wall Time: 5m0s
