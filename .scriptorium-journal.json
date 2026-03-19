@@ -1,0 +1,17 @@
+{
+  "operation": "dequeue 0008-renderer",
+  "timestamp": "2026-03-19T07:53:18Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/active.md",
+      "content": "queue/merge/pending/0001-0008-renderer.md\n",
+      "contentHash": "2FE6D246C8F2ACBA88AC4FDC94E46FBC4D3B4017"
+    },
+    {
+      "action": "remove",
+      "path": "queue/merge/pending/0001-0008-renderer.md"
+    }
+  ],
+  "commit_message": "scriptorium: cleanup merge queue dequeue 0008-renderer"
+}
