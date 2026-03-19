@@ -115,3 +115,8 @@ lash effect (3 flashes, 50ms on/off) during death\n- 9 death particles burst in 
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted hard, actual was complex with 3 attempt(s) in 13m13s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Cross-module visual effects touching character state, rendering, camera, physics, and input systems across 6+ files with precise timing/animation state machines and particle integration, likely requiring 2+ attempts due to integration complexity across rendering pipeline.
