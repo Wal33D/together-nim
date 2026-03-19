@@ -106,3 +106,85 @@ th:\n- `src/systems/gamepad.nim` — SDL2 game controller subsystem with D-pad/s
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 3m2s
+
+## Merge Queue Success
+- Summary: Add gamepad/controller support with SDL2 game controller API. Implements controller initialization, D-pad/stick movement, A=jump, B=restart, Start=pause, bumpers=character switch, hot-plug handling, and menu hint. Keyboard input continues working alongside gamepad.\n
+### Quality Check Output
+```text
+h
+--- tests/test_physics.nim ---
+
+[Suite] intersects (AABB)
+  [OK] overlapping rects intersect
+  [OK] touching edge rects do not intersect
+  [OK] separated rects do not intersect
+  [OK] one rect inside another intersects
+  [OK] identical rects intersect
+  [OK] horizontal separation means no intersection
+  [OK] vertical separation means no intersection
+
+[Suite] gravity
+  [OK] vy increases with gravity each frame
+  [OK] gravity accumulates over multiple frames
+  [OK] vy is clamped to MAX_FALL_SPEED
+
+[Suite] platform collision
+  [OK] character lands on platform from above
+  [OK] grounded is false when airborne
+  [OK] character does not pass through platform floor
+  [OK] horizontal movement is blocked by wall platform
+
+[Suite] applyJump
+  [OK] jump sets vy to JUMP_VELOCITY when grounded
+  [OK] jump does nothing when not grounded
+
+[Suite] hazard collision
+  [OK] character touching hazard is marked dead
+  [OK] character not touching hazard is not dead
+
+[Suite] exit detection
+  [OK] character in their exit zone is marked exited
+  [OK] character in another character's exit is not marked
+  [OK] character not in exit zone is not marked
+
+[Suite] button/door mechanics
+  [OK] grounded character on button opens matching door
+  [OK] heavy button only responds to Bruno
+  [OK] Bruno can press heavy button
+  [OK] door closes when character leaves button
+  [OK] closed door blocks character
+
+[Suite] wall jump (Cara)
+  [OK] Cara detects wall touch when hitting wall while airborne
+  [OK] Cara wall-slide caps vy at 120
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns fullscreen false
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip fullscreen true
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] loadSave handles corrupted file gracefully
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 1243
+- coding_wall_seconds: 542
+- test_wall_seconds: 10
+- attempt_count: 3
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 639506
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted hard, actual was complex with 3 attempt(s) in 20m43s.
