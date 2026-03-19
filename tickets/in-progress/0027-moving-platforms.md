@@ -114,3 +114,8 @@ ysics update loop\n3. Characters ride moving platforms (velocity inheritance)\n4
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted hard, actual was complex with 3 attempt(s) in 17m52s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Cross-module changes spanning level types, physics update loop, collision/riding velocity inheritance, rendering, and 3+ level data updates; platform-riding logic has integration risk with existing physics, and actual outcome confirms 3 attempts with stall, pushing wall time to ~18min coding across attempts.
