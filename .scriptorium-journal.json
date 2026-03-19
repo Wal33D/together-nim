@@ -1,0 +1,29 @@
+{
+  "operation": "assign 0013-character-animation, 0015-levels-6-through-10",
+  "timestamp": "2026-03-19T08:54:21Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0013-character-animation.md",
+      "destination": "tickets/in-progress/0013-character-animation.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0013-character-animation.md",
+      "content": "# Implement squash/stretch and idle sway animation\n\n**Area:** effects\n\nCharacters in entities/character.nim already have squashX, squashY, idleTimer, landingTimer, contentment fields and animation procs (updateAnimation, triggerLanding, triggerJump, drawWidth, drawHeight, drawX, drawY, idleSway).\n\nWire these into the game:\n1. In physics.nim: call `triggerLanding()` when a character transitions from airborne to grounded\n2. In physics.nim or game.nim: call `triggerJump()` when jump is triggered in input.nim\n3. In game.nim update: call `updateAnimation(c, dt)` for each character every frame\n4. In renderer.nim: use `drawX()`, `drawY()`, `drawWidth()`, `drawHeight()` instead of raw x,y,width,height when rendering characters\n5. In renderer.nim: apply `idleSway()` as a slight y-offset when drawing idle characters\n6. In renderer.nim: render contentment glow (bright additive overlay at low alpha) when contentment > 0.3\n\n## Acceptance criteria\n- Characters squash on landing and stretch on jump\n- Idle characters gently sway\n- Characters glow warmly when at their exit\n- Visual feel is smooth and alive\n- `make test` passes\n\n**Worktree:** /var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0013-character-animation\n",
+      "contentHash": "FCF35E9FF3A40D4EE5BBCB02EE6756F06925821F"
+    },
+    {
+      "action": "move",
+      "source": "tickets/open/0015-levels-6-through-10.md",
+      "destination": "tickets/in-progress/0015-levels-6-through-10.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0015-levels-6-through-10.md",
+      "content": "# Add levels 6-10 introducing Bruno and Cara\n\n**Area:** entities\n\nAdd 5 new levels to `src/systems/levels.nim` and update allLevels array to include them.\n\nLevel 6 \"The Weight of Things\" (Pip + Luca + Bruno):\n- Bruno introduction. First level with a button and door.\n- Bruno stands on a heavy button to open a door for Pip and Luca\n- Narration: \"Bruno was brown. Bruno was big. Bruno was heavy. He couldn't jump very high.\"\n- Three exits, one per character\n\nLevel 7 \"What Bruno Holds\" (Pip + Luca + Bruno):\n- Bruno must hold a button while others pass through a door\n- The door is between the start area and the exit area\n- Bruno's exit is near the button (he doesn't need to go through the door)\n- Narration: \"'I slow everyone down,' Bruno said. 'No,' Pip replied. 'You hold everything together.'\"\n\nLevel 8 \"Walls\" (Pip + Bruno + Cara):\n- Cara introduction. First level with wall-jump surfaces.\n- Cara is the only one who can reach a high button via wall jumping\n- Narration: \"Cara was small. Cara was light pink. Cara could climb where others could not.\"\n\nLevel 9 \"Apart\" (Pip + Luca + Bruno + Cara):\n- All 4 characters. More complex puzzle with multiple buttons and doors.\n- Characters need to split up to reach their exits\n- Narration: \"Four shapes. Four colors. They were beginning to understand.\"\n\nLevel 10 \"Trust\" (Pip + Luca + Bruno + Cara):\n- One character must press a button on faith, opening a door for others they can't see\n- Builds trust theme\n- Narration: \"Trust was not a feeling. Trust was a choice.\"\n\nEach level must have valid platforms, exits for every character, appropriate hazards, and buttons/doors where specified. Use the 800x500 coordinate space. Make sure `make test` passes.\n\n## Acceptance criteria\n- 5 new playable levels added\n- allLevels array updated (now 10 levels)\n- Bruno's heavy ability works with requiresHeavy buttons\n- Levels are solvable\n- `make test` passes\n\n**Worktree:** /var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0015-levels-6-through-10\n",
+      "contentHash": "F1BA778F118FAC439C4CF01E901E861127647F97"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0013-character-animation, 0015-levels-6-through-10"
+}
