@@ -99,3 +99,18 @@ The `submit_pr` MCP tool is unavailable in this environment — it was expected 
 ```text
 ysics update loop\n3. Characters ride moving platforms (velocity inheritance)\n4. Moving platforms added to levels\n5. Distinct rendering color for moving platforms\n\nThe `submit_pr` MCP tool is unavailable in this environment — it was expected to be provided by the scriptorium orchestrator but isn't loaded. The PR has been pushed and is open. The orchestrator should detect this branch is ready for merge.","stop_reason":"end_turn","session_id":"703c0703-fa17-4e4c-b158-2038dcab9f06","total_cost_usd":0.39528925000000004,"usage":{"input_tokens":27,"cache_creation_input_tokens":9947,"cache_read_input_tokens":500621,"output_tokens":3307,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":9947,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":27,"outputTokens":3307,"cacheReadInputTokens":500621,"cacheCreationInputTokens":9947,"webSearchRequests":0,"costUSD":0.39528925000000004,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"e2f41d21-6ad9-4739-ba97-1e652ba5047a"}
 ```
+
+## Metrics
+- wall_time_seconds: 1072
+- coding_wall_seconds: 799
+- test_wall_seconds: 1
+- attempt_count: 3
+- outcome: reopened
+- failure_reason: stall
+- model: claude-opus-4-6
+- stdout_bytes: 844416
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted hard, actual was complex with 3 attempt(s) in 17m52s.
