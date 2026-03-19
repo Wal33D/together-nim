@@ -221,3 +221,8 @@ e others pass through door  \n- Level 8 \"Walls\" - Cara intro with wall-jump su
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was complex with 3 attempt(s) in 8m31s.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file change adding 5 structured level definitions with button/door wiring and multi-character exits, moderate coordinate layout complexity but low integration risk with one expected attempt.
