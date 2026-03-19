@@ -126,3 +126,8 @@ entation adds 5 new levels to `src/systems/levels.nim`:\n- Level 6 \"The Weight 
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was complex with 3 attempt(s) in 19m23s.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file change adding 5 structured level definitions with button/door wiring and multi-character exits, moderate coordinate layout complexity but low integration risk with one expected attempt.
