@@ -106,3 +106,8 @@ Automatic merge failed; fix conflicts and then commit the result.
 - actual_difficulty: hard
 - prediction_accuracy: accurate
 - brief_summary: Predicted hard, actual was hard with 2 attempt(s) in 24m6s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Two distinct mechanics (button/door with mutable Level state threading across physics/game, plus wall-jump with sliding physics on Cara) touching 4+ files with merge conflict history indicating integration risk, likely 2 attempts.
