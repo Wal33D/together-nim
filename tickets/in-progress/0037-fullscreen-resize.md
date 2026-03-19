@@ -16,3 +16,8 @@
 - `make test` passes
 
 **Worktree:** /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0037-fullscreen-resize
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Multi-file changes across together.nim, game.nim, constants.nim, and save system, but SDL2's SDL_RenderSetLogicalSize handles the hard scaling/letterboxing work — moderate integration across input handling, window events, and persistence with one attempt expected.
