@@ -103,3 +103,18 @@ All 6 acceptance criteria are met:
 ```text
 *Taglines** — Alternates every 6 seconds between \"A game about shapes who learned to feel.\" and \"They were rectangles. They were family.\"\n6. **Time value** — `menuTime` field added to `Game`, incremented in `update()` during menu state\n\n`make test` passes. The `submit_pr` MCP tool is not available in this environment — the branch `scriptorium/ticket-0021` has been pushed to origin for the orchestrator to pick up.","stop_reason":"end_turn","session_id":"7960b003-29f7-491d-8713-a8bb3b465aef","total_cost_usd":0.29823575,"usage":{"input_tokens":18,"cache_creation_input_tokens":9785,"cache_read_input_tokens":330429,"output_tokens":2871,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":9785,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":18,"outputTokens":2871,"cacheReadInputTokens":330429,"cacheCreationInputTokens":9785,"webSearchRequests":0,"costUSD":0.29823575,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"a0bc5554-6b42-4c85-9bf6-85c6786edc72"}
 ```
+
+## Metrics
+- wall_time_seconds: 832
+- coding_wall_seconds: 375
+- test_wall_seconds: 1
+- attempt_count: 3
+- outcome: reopened
+- failure_reason: stall
+- model: claude-opus-4-6
+- stdout_bytes: 386041
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was complex with 3 attempt(s) in 13m52s.
