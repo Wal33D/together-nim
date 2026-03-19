@@ -206,3 +206,18 @@ The `allLevels` array was updated from 5 to 10 levels, and test assertions updat
 ```text
 e others pass through door  \n- Level 8 \"Walls\" - Cara intro with wall-jump surfaces\n- Level 9 \"Apart\" - All 4 characters with multiple buttons/doors\n- Level 10 \"Trust\" - Faith-based button puzzle\n\nThe `allLevels` array was updated from 5 to 10 levels, and test assertions updated accordingly. The `submit_pr` MCP tool is not available in this environment — the PR (#3) was already created by the previous agent run.","stop_reason":"end_turn","session_id":"c62fb384-1613-459f-b1ef-39ba8b95dbb8","total_cost_usd":0.09273945,"usage":{"input_tokens":8,"cache_creation_input_tokens":10059,"cache_read_input_tokens":134264,"output_tokens":981,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":10059,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-sonnet-4-6":{"inputTokens":8,"outputTokens":981,"cacheReadInputTokens":134264,"cacheCreationInputTokens":10059,"webSearchRequests":0,"costUSD":0.09273945,"contextWindow":200000,"maxOutputTokens":32000}},"permission_denials":[],"fast_mode_state":"off","uuid":"64736bed-f2ca-4a72-a5dd-a10855ee59b0"}
 ```
+
+## Metrics
+- wall_time_seconds: 511
+- coding_wall_seconds: 216
+- test_wall_seconds: 1
+- attempt_count: 3
+- outcome: reopened
+- failure_reason: stall
+- model: claude-sonnet-4-6
+- stdout_bytes: 168118
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was complex with 3 attempt(s) in 8m31s.
