@@ -21,3 +21,5 @@ Also wire wall-jump for Cara:
 - Doors close when character leaves button
 - Cara can wall-jump off platform sides
 - `make test` passes
+
+**Worktree:** /var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0016-button-door-mechanics
