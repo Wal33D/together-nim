@@ -107,3 +107,80 @@ audio callbacks, with all 6 sound effects (jump, land, death, level complete, ch
 - Backend: claude-code
 - Exit Code: 137
 - Wall Time: 5m0s
+
+## Merge Queue Success
+- Summary: Implement procedural sine wave sound effects via SDL2 audio callbacks\n
+### Quality Check Output
+```text
+y has 10 levels
+  [OK] level 6 introduces bruno
+  [OK] level 6 has requiresHeavy button
+  [OK] level 6 has three exits
+  [OK] level 8 introduces cara
+  [OK] level 9 has all four characters
+  [OK] level 10 has trust narration
+--- tests/test_particles.nim ---
+
+[Suite] particle system
+  [OK] emit adds particles to empty system
+  [OK] emit respects MAX_PARTICLES cap
+  [OK] emitted particles have positive life
+  [OK] emitted particles have positive maxLife
+  [OK] emitted particles have positive size
+  [OK] update reduces particle life
+  [OK] update removes dead particles
+  [OK] update moves particles
+  [OK] emit with count 0 adds no particles
+  [OK] update on empty system does not crash
+--- tests/test_physics.nim ---
+
+[Suite] intersects (AABB)
+  [OK] overlapping rects intersect
+  [OK] touching edge rects do not intersect
+  [OK] separated rects do not intersect
+  [OK] one rect inside another intersects
+  [OK] identical rects intersect
+  [OK] horizontal separation means no intersection
+  [OK] vertical separation means no intersection
+
+[Suite] gravity
+  [OK] vy increases with gravity each frame
+  [OK] gravity accumulates over multiple frames
+  [OK] vy is clamped to MAX_FALL_SPEED
+
+[Suite] platform collision
+  [OK] character lands on platform from above
+  [OK] grounded is false when airborne
+  [OK] character does not pass through platform floor
+  [OK] horizontal movement is blocked by wall platform
+
+[Suite] applyJump
+  [OK] jump sets vy to JUMP_VELOCITY when grounded
+  [OK] jump does nothing when not grounded
+
+[Suite] hazard collision
+  [OK] character touching hazard is marked dead
+  [OK] character not touching hazard is not dead
+
+[Suite] exit detection
+  [OK] character in their exit zone is marked exited
+  [OK] character in another character's exit is not marked
+  [OK] character not in exit zone is not marked
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 2577
+- coding_wall_seconds: 1565
+- test_wall_seconds: 2
+- attempt_count: 3
+- outcome: done
+- failure_reason: 
+- model: claude-sonnet-4-6
+- stdout_bytes: 1360249
