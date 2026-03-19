@@ -100,3 +100,18 @@ The `submit_pr` MCP tool referenced in the ticket instructions also isn't availa
 ```text
 lash effect (3 flashes, 50ms on/off) during death\n- 9 death particles burst in character's color\n- Screen shake (4px amplitude, 300ms duration)\n- Respawn fade-in (alpha 0→255 over 300ms)\n- `deathTimer`, `respawnTimer`, `deathFlashCount` state tracking\n- Non-interactive character during death animation (physics + input blocked)\n- Tests for camera shake, character death/respawn state, and physics skip","stop_reason":"end_turn","session_id":"b7eb90da-0b0b-4723-8ab9-4bb32704e674","total_cost_usd":0.6512524999999999,"usage":{"input_tokens":36,"cache_creation_input_tokens":20216,"cache_read_input_tokens":833445,"output_tokens":4320,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":20216,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":36,"outputTokens":4320,"cacheReadInputTokens":833445,"cacheCreationInputTokens":20216,"webSearchRequests":0,"costUSD":0.6512524999999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"d8fa4d10-4d93-4205-a66f-86394d484de5"}
 ```
+
+## Metrics
+- wall_time_seconds: 793
+- coding_wall_seconds: 687
+- test_wall_seconds: 1
+- attempt_count: 3
+- outcome: reopened
+- failure_reason: stall
+- model: claude-opus-4-6
+- stdout_bytes: 839338
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted hard, actual was complex with 3 attempt(s) in 13m13s.
