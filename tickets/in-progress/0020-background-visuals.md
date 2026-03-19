@@ -25,3 +25,5 @@ Integrate: call atmosphere update in game.update() and render in renderGameplay(
 - Light shafts add depth
 - Effects are very subtle — enhance mood without distracting
 - `make test` passes
+
+**Worktree:** /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0020-background-visuals
