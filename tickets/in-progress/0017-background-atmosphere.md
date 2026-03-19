@@ -17,3 +17,5 @@ Create atmospheric background rendering in the renderer or a new `src/systems/at
 - Floating particles create a living atmosphere
 - Effects are subtle and don't distract from gameplay
 - `make test` passes
+
+**Worktree:** /var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0017-background-atmosphere
