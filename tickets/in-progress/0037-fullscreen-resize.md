@@ -110,3 +110,8 @@ Summary of ticket 0037:
 - Wall Time: 2m41s
 
 **Review Feedback:** The fullscreen implementation itself is correct: F11/Alt+Enter toggle via SDL_WINDOW_FULLSCREEN_DESKTOP, SDL_RenderSetLogicalSize for 800x500 aspect ratio, SDL_WINDOW_RESIZABLE flag, WindowEvent handling, save/load persistence with tests. However, the agent introduced an unrelated regression: it deleted src/systems/gamepad.nim (156 lines of controller support) and removed all gamepad/controller code from together.nim — including INIT_GAMECONTROLLER, openFirstController(), closeController(), and all ControllerButtonDown/Up, ControllerAxisMotion, ControllerDeviceAdded/Removed event handling. This ticket only asked for fullscreen toggle and window resize handling. The gamepad system must be restored: keep src/systems/gamepad.nim, keep the import in together.nim, keep INIT_GAMECONTROLLER in SDL2 init, keep openFirstController()/closeController() calls, and keep the controller event handlers alongside the new fullscreen hotkey handling.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Multi-file changes across together.nim, constants.nim, and a new save system, but SDL_RenderSetLogicalSize handles the hard scaling work — moderate integration across input handling, window events, and persistence; however the review shows the agent regressed gamepad code requiring a retry, pushing wall time slightly above baseline medium.
