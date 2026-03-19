@@ -123,3 +123,28 @@ All 6 acceptance criteria are met:
 - predicted_difficulty: medium
 - predicted_duration_minutes: 20
 - reasoning: All changes are confined to two files (renderer.nim and game.nim) with straightforward sine-wave math and SDL2 rendering calls, but 6 distinct visual features plus threading a time parameter through the game state adds enough surface area that integration hiccups (e.g. particle system initialization, render ordering) could require a retry, pushing wall time to ~20 minutes.
+
+## Agent Run
+- Model: claude-opus-4-6\n- Backend: claude-code\n- Exit Code: 0\n- Attempt: 1\n- Attempt Count: 1\n- Timeout: none\n- Log File: /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0021-menu-polish/.scriptorium/logs/0021/attempt-01.jsonl\n- Last Message File: /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0021-menu-polish/.scriptorium/logs/0021/attempt-01.last_message.txt\n
+### Agent Last Message
+```text
+The `submit_pr` MCP tool is not available in this environment. The work is already fully complete:
+
+**Commit `00b9efa` on branch `scriptorium/ticket-0021`** implements all 6 acceptance criteria:
+
+1. **Animated character squares** — sine wave bobbing (3px amplitude, ~2s period), offset by index
+2. **Floating color particles** — `menuAtmosphere` with all 6 character colors behind cast display
+3. **Title glow** — "TOGETHER" rendered twice: larger transparent copy (alpha 40) behind solid text
+4. **Pulsing prompt** — "Press ENTER to begin" oscillates alpha 100-255 over 2 seconds
+5. **Taglines** — alternates every 6s between the two fun lines
+6. **Time value** — `menuTime` field in `Game`, updated in `update()`, used by `renderMenu`
+
+`make test` passes. Working tree is clean. Branch is pushed to origin.
+
+I cannot call `submit_pr` as it's not available as an MCP tool in this session. The branch `scriptorium/ticket-0021` is ready for merge — please trigger PR submission externally for ticket `0021-menu-polish`.
+```
+
+### Agent Stdout Tail
+```text
+between the two fun lines\n6. **Time value** — `menuTime` field in `Game`, updated in `update()`, used by `renderMenu`\n\n`make test` passes. Working tree is clean. Branch is pushed to origin.\n\nI cannot call `submit_pr` as it's not available as an MCP tool in this session. The branch `scriptorium/ticket-0021` is ready for merge — please trigger PR submission externally for ticket `0021-menu-polish`.","stop_reason":"end_turn","session_id":"83c40de5-eca1-4503-af91-d691d81e8525","total_cost_usd":0.35034400000000004,"usage":{"input_tokens":17,"cache_creation_input_tokens":25156,"cache_read_input_tokens":290018,"output_tokens":1921,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":25156,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":17,"outputTokens":1921,"cacheReadInputTokens":290018,"cacheCreationInputTokens":25156,"webSearchRequests":0,"costUSD":0.35034400000000004,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"9a35409a-4e8a-4b2c-ae6e-9de0d608919f"}
+```
