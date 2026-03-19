@@ -27,3 +27,8 @@ Integrate: call atmosphere update in game.update() and render in renderGameplay(
 - `make test` passes
 
 **Worktree:** /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0020-background-visuals
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: New atmosphere module with three distinct subsystems (gradient, particles, light shafts) plus integration into game loop and render order across 2-3 files — straightforward SDL2 rendering logic but moderate volume of code, one attempt expected.
