@@ -41,3 +41,8 @@ Each level must have valid platforms, exits for every character, appropriate haz
 - `make test` passes
 
 **Worktree:** /var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0015-levels-6-through-10
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 20
+- reasoning: Single-file change adding 5 structured level definitions with moderate complexity (buttons/doors, multi-character exits, wall-jump surfaces), low integration risk but requires careful coordinate layout and requiresHeavy button wiring to pass tests.
