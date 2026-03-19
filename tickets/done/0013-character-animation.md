@@ -67,3 +67,87 @@ ssion_id":"adc05664-db13-4779-8bc0-3fe95b210613","uuid":"e76f462c-8512-4048-aa6d
 - Backend: claude-code
 - Exit Code: 137
 - Wall Time: 5m0s
+
+## Merge Queue Success
+- Summary: Wire character animation: squash/stretch on landing/jump, idle sway offset, contentment glow overlay. Integrated triggerLanding/triggerJump in physics.nim, updateAnimation in game.nim update loop, and drawX/drawY/drawWidth/drawHeight plus idleSway/contentment glow in renderer.nim.\n
+### Quality Check Output
+```text
+ tests/test_level.nim ---
+
+[Suite] levels
+  [OK] level 1 has pip only
+  [OK] level 1 has one exit
+  [OK] level 1 has platforms
+  [OK] level 5 has pip and luca
+  [OK] level 5 has two exits
+  [OK] all levels array has 5 levels
+--- tests/test_particles.nim ---
+
+[Suite] particle system
+  [OK] emit adds particles to empty system
+  [OK] emit respects MAX_PARTICLES cap
+  [OK] emitted particles have positive life
+  [OK] emitted particles have positive maxLife
+  [OK] emitted particles have positive size
+  [OK] update reduces particle life
+  [OK] update removes dead particles
+  [OK] update moves particles
+  [OK] emit with count 0 adds no particles
+  [OK] update on empty system does not crash
+--- tests/test_physics.nim ---
+
+[Suite] intersects (AABB)
+  [OK] overlapping rects intersect
+  [OK] touching edge rects do not intersect
+  [OK] separated rects do not intersect
+  [OK] one rect inside another intersects
+  [OK] identical rects intersect
+  [OK] horizontal separation means no intersection
+  [OK] vertical separation means no intersection
+
+[Suite] gravity
+  [OK] vy increases with gravity each frame
+  [OK] gravity accumulates over multiple frames
+  [OK] vy is clamped to MAX_FALL_SPEED
+
+[Suite] platform collision
+  [OK] character lands on platform from above
+  [OK] grounded is false when airborne
+  [OK] character does not pass through platform floor
+  [OK] horizontal movement is blocked by wall platform
+
+[Suite] applyJump
+  [OK] jump sets vy to JUMP_VELOCITY when grounded
+  [OK] jump does nothing when not grounded
+
+[Suite] hazard collision
+  [OK] character touching hazard is marked dead
+  [OK] character not touching hazard is not dead
+
+[Suite] exit detection
+  [OK] character in their exit zone is marked exited
+  [OK] character in another character's exit is not marked
+  [OK] character not in exit zone is not marked
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 1071
+- coding_wall_seconds: 447
+- test_wall_seconds: 1
+- attempt_count: 2
+- outcome: done
+- failure_reason: 
+- model: claude-sonnet-4-6
+- stdout_bytes: 443686
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was hard with 2 attempt(s) in 17m51s.
