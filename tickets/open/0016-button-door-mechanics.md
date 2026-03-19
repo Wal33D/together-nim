@@ -79,3 +79,30 @@ estriction**: Buttons with `requiresHeavy = true` only respond to Bruno (ability
 - Backend: claude-code
 - Exit Code: 137
 - Wall Time: 5m0s
+
+## Merge Queue Failure
+- Summary: Implemented button/door mechanics and Cara wall-jump: buttons activate when grounded characters stand on them (heavy buttons require Bruno), matched doors open/close accordingly; Cara wall-slides at max 120px/s and can wall-jump off platform sides. Updated updatePhysics to take var Level for mutable door state. 7 new tests added covering all acceptance criteria.\n
+### Merge Output
+```text
+Auto-merging src/game.nim
+Auto-merging src/systems/input.nim
+CONFLICT (content): Merge conflict in src/systems/input.nim
+Auto-merging src/systems/physics.nim
+CONFLICT (content): Merge conflict in src/systems/physics.nim
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+## Metrics
+- wall_time_seconds: 1446
+- coding_wall_seconds: 623
+- test_wall_seconds: 0
+- attempt_count: 2
+- outcome: reopened
+- failure_reason: merge_conflict
+- model: claude-sonnet-4-6
+- stdout_bytes: 636682
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: accurate
+- brief_summary: Predicted hard, actual was hard with 2 attempt(s) in 24m6s.
