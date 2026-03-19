@@ -20,3 +20,5 @@ Add SDL2 gamepad support:
 - Keyboard still works alongside gamepad
 - Controller disconnect doesn't crash
 - `make test` passes
+
+**Worktree:** /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0036-gamepad-support
