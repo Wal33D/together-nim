@@ -1,0 +1,17 @@
+{
+  "operation": "dequeue 0018",
+  "timestamp": "2026-03-19T20:41:13Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/active.md",
+      "content": "queue/merge/pending/0001-0018.md\n",
+      "contentHash": "7018921C684F72A24A5506716EB6FD62FCB1C78D"
+    },
+    {
+      "action": "remove",
+      "path": "queue/merge/pending/0001-0018.md"
+    }
+  ],
+  "commit_message": "scriptorium: cleanup merge queue dequeue 0018"
+}
