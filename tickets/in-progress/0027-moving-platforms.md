@@ -15,3 +15,5 @@ Add moving platform support:
 - Characters ride moving platforms without sliding off
 - At least 3 levels use moving platforms
 - `make test` passes
+
+**Worktree:** /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0027-moving-platforms
