@@ -24,3 +24,5 @@ Keep it simple — procedural sine waves, no WAV files needed.
 - No audio glitches or pops
 - Audio can be generated without external files
 - `make test` passes
+
+**Worktree:** /var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0018-audio-sound-effects
