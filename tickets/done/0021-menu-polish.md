@@ -175,3 +175,85 @@ entation includes all 6 features:\n1. Animated character squares bobbing with si
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 4m35s
+
+## Merge Queue Success
+- Summary: Polish menu screen with animation and atmosphere: animated character squares bobbing with sine waves, floating color particles using all 6 character colors, title glow effect, pulsing prompt opacity, rotating taglines, and menuTime frame counter passed to renderMenu. All tests pass.\n
+### Quality Check Output
+```text
+h
+--- tests/test_physics.nim ---
+
+[Suite] intersects (AABB)
+  [OK] overlapping rects intersect
+  [OK] touching edge rects do not intersect
+  [OK] separated rects do not intersect
+  [OK] one rect inside another intersects
+  [OK] identical rects intersect
+  [OK] horizontal separation means no intersection
+  [OK] vertical separation means no intersection
+
+[Suite] gravity
+  [OK] vy increases with gravity each frame
+  [OK] gravity accumulates over multiple frames
+  [OK] vy is clamped to MAX_FALL_SPEED
+
+[Suite] platform collision
+  [OK] character lands on platform from above
+  [OK] grounded is false when airborne
+  [OK] character does not pass through platform floor
+  [OK] horizontal movement is blocked by wall platform
+
+[Suite] applyJump
+  [OK] jump sets vy to JUMP_VELOCITY when grounded
+  [OK] jump does nothing when not grounded
+
+[Suite] hazard collision
+  [OK] character touching hazard is marked dead
+  [OK] character not touching hazard is not dead
+
+[Suite] exit detection
+  [OK] character in their exit zone is marked exited
+  [OK] character in another character's exit is not marked
+  [OK] character not in exit zone is not marked
+
+[Suite] button/door mechanics
+  [OK] grounded character on button opens matching door
+  [OK] heavy button only responds to Bruno
+  [OK] Bruno can press heavy button
+  [OK] door closes when character leaves button
+  [OK] closed door blocks character
+
+[Suite] wall jump (Cara)
+  [OK] Cara detects wall touch when hitting wall while airborne
+  [OK] Cara wall-slide caps vy at 120
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns fullscreen false
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip fullscreen true
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] loadSave handles corrupted file gracefully
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 466
+- coding_wall_seconds: 180
+- test_wall_seconds: 1
+- attempt_count: 2
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 283983
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was hard with 2 attempt(s) in 7m46s.
