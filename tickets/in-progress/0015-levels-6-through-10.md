@@ -39,3 +39,5 @@ Each level must have valid platforms, exits for every character, appropriate haz
 - Bruno's heavy ability works with requiresHeavy buttons
 - Levels are solvable
 - `make test` passes
+
+**Worktree:** /var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0015-levels-6-through-10
