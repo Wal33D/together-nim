@@ -22,3 +22,5 @@ The music should feel contemplative and warm, like Thomas Was Alone's ambient so
 - Sound is pleasant and non-intrusive
 - Doesn't conflict with sound effects
 - `make test` passes
+
+**Worktree:** /var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0019-ambient-music
