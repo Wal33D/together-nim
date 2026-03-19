@@ -17,3 +17,8 @@ When a character dies (touches hazard or falls off screen):
 - `make test` passes
 
 **Worktree:** /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0028-death-respawn-animation
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Cross-module visual effects implementation touching character state, rendering pipeline, particle system, and screen shake across 4+ files with precise timing logic and animation state management, likely requiring 2+ attempts due to integration complexity.
