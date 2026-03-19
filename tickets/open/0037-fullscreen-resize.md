@@ -1,0 +1,16 @@
+# Implement fullscreen toggle and window resize handling
+
+**Area:** core-engine
+
+1. F11 or Alt+Enter toggles fullscreen mode
+2. When fullscreen, render to a viewport that maintains 800x500 aspect ratio (letterboxed)
+3. When windowed, allow resize — scale rendering to fit window while maintaining aspect ratio
+4. Use SDL2's `SDL_RenderSetLogicalSize` for automatic scaling
+5. Handle SDL_WINDOWEVENT_RESIZED events
+6. Save fullscreen preference in save file
+
+## Acceptance criteria
+- F11 toggles fullscreen
+- Game renders correctly at any window size
+- Aspect ratio is maintained (no stretching)
+- `make test` passes
