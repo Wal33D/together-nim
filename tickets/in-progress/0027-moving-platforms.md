@@ -17,3 +17,8 @@ Add moving platform support:
 - `make test` passes
 
 **Worktree:** /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0027-moving-platforms
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Cross-module changes across level types, physics update loop, collision/riding logic, rendering, and 3+ level data files; the platform-riding velocity inheritance has integration risk with existing physics, likely requiring 2 attempts.
