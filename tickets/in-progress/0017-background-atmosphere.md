@@ -19,3 +19,8 @@ Create atmospheric background rendering in the renderer or a new `src/systems/at
 - `make test` passes
 
 **Worktree:** /var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0017-background-atmosphere
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 20
+- reasoning: New atmosphere module with gradient, particles, and light shafts requires multi-file changes (new system file + integration into game.nim/renderer), moderate logic for particle lifecycle and rendering order, but no cross-module dependencies or complex integration risk.
