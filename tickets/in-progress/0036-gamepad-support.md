@@ -22,3 +22,8 @@ Add SDL2 gamepad support:
 - `make test` passes
 
 **Worktree:** /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0036-gamepad-support
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Cross-module changes (input.nim, together.nim, game.nim) integrating SDL2 game controller subsystem with multiple button/axis mappings, hot-plug handling, and coexistence with keyboard input; likely needs 2 attempts due to SDL2 controller API integration risk.
