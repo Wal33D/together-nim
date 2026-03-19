@@ -1,17 +1,13 @@
 {
-  "operation": "dequeue 0008-renderer",
-  "timestamp": "2026-03-19T07:53:18Z",
+  "operation": "enqueue 0009",
+  "timestamp": "2026-03-19T08:03:30Z",
   "steps": [
     {
       "action": "write",
-      "path": "queue/merge/active.md",
-      "content": "queue/merge/pending/0001-0008-renderer.md\n",
-      "contentHash": "2FE6D246C8F2ACBA88AC4FDC94E46FBC4D3B4017"
-    },
-    {
-      "action": "remove",
-      "path": "queue/merge/pending/0001-0008-renderer.md"
+      "path": "queue/merge/pending/0001-0009.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0009-camera-system.md\n**Ticket ID:** 0009\n**Branch:** scriptorium/ticket-0009\n**Worktree:** /var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0009-camera-system\n**Summary:** Implement smooth follow camera system for larger levels: added Camera type with lerp follow (factor 0.08), camera offsets applied to all rendering, clamped to level bounds, levelWidth/levelHeight added to Level type with defaults 800x500, levels 4 and 5 made wider (1000px), character bar and narration render at fixed screen positions\n",
+      "contentHash": "7C49E7AD331BA46656933E9BFC220345A17FC06C"
     }
   ],
-  "commit_message": "scriptorium: cleanup merge queue dequeue 0008-renderer"
+  "commit_message": "scriptorium: enqueue merge request 0009"
 }
