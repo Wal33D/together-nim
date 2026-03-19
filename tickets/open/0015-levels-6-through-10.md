@@ -111,3 +111,18 @@ The implementation adds 5 new levels to `src/systems/levels.nim`:
 ```text
 entation adds 5 new levels to `src/systems/levels.nim`:\n- Level 6 \"The Weight of Things\" - Bruno introduction with `requiresHeavy` button\n- Level 7 \"What Bruno Holds\" - Bruno holds button while others pass through door\n- Level 8 \"Walls\" - Cara introduction with wall-jump surfaces\n- Level 9 \"Apart\" - All 4 characters with multiple buttons/doors\n- Level 10 \"Trust\" - Faith-based button puzzle with trust theme","stop_reason":"end_turn","session_id":"cbaff5c4-e078-449f-9ca4-faf5934ab4f1","total_cost_usd":0.20939445,"usage":{"input_tokens":24,"cache_creation_input_tokens":12461,"cache_read_input_tokens":383929,"output_tokens":3161,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":12461,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-sonnet-4-6":{"inputTokens":24,"outputTokens":3161,"cacheReadInputTokens":383929,"cacheCreationInputTokens":12461,"webSearchRequests":0,"costUSD":0.20939445,"contextWindow":200000,"maxOutputTokens":32000}},"permission_denials":[],"fast_mode_state":"off","uuid":"93fad713-585f-4ba8-a271-a41f658cb3e3"}
 ```
+
+## Metrics
+- wall_time_seconds: 1163
+- coding_wall_seconds: 459
+- test_wall_seconds: 1
+- attempt_count: 3
+- outcome: reopened
+- failure_reason: stall
+- model: claude-sonnet-4-6
+- stdout_bytes: 253080
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was complex with 3 attempt(s) in 19m23s.
