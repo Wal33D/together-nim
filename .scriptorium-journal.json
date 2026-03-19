@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0016-button-door-mechanics",
+  "timestamp": "2026-03-19T20:27:12Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0016-button-door-mechanics.md",
+      "destination": "tickets/in-progress/0016-button-door-mechanics.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0016-button-door-mechanics.md",
+      "content": "# Implement button and door interaction mechanics\n\n**Area:** physics\n**Depends:** 0015\n\nIn `src/systems/physics.nim`, add button/door interaction:\n1. Check if any character is standing on a button (overlapping the button rect while grounded)\n2. If button has `requiresHeavy = true`, only Bruno (ability == heavy) can press it\n3. When a button is pressed, find the door with matching `doorId` and set `isOpen = true`\n4. When no character is on the button, set the door back to `isOpen = false`\n5. The level's doors seq needs to be mutable — change `updatePhysics` to take `var Level` or track door state in Game\n\nAlso wire wall-jump for Cara:\n- Detect when Cara is touching a platform's side while airborne\n- Allow jump when touching wall (set vy to jumpForce, flip vx direction)\n- Visual: Cara slides slowly down walls (cap vy at 120 px/s when wall-sliding)\n\n## Acceptance criteria\n- Buttons open corresponding doors when stood on\n- Heavy buttons only respond to Bruno\n- Doors close when character leaves button\n- Cara can wall-jump off platform sides\n- `make test` passes\n\n**Worktree:** /var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0016-button-door-mechanics\n",
+      "contentHash": "CB7DE0DF2C8B09562D580D6AE2D533B0BB350078"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0016-button-door-mechanics"
+}
