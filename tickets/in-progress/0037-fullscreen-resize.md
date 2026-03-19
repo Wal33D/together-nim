@@ -21,3 +21,36 @@
 - predicted_difficulty: medium
 - predicted_duration_minutes: 16
 - reasoning: Multi-file changes across together.nim, game.nim, constants.nim, and save system, but SDL2's SDL_RenderSetLogicalSize handles the hard scaling/letterboxing work — moderate integration across input handling, window events, and persistence with one attempt expected.
+
+## Agent Run
+- Model: claude-opus-4-6\n- Backend: claude-code\n- Exit Code: 0\n- Attempt: 1\n- Attempt Count: 1\n- Timeout: none\n- Log File: /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0037-fullscreen-resize/.scriptorium/logs/0037/attempt-01.jsonl\n- Last Message File: /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0037-fullscreen-resize/.scriptorium/logs/0037/attempt-01.last_message.txt\n
+### Agent Last Message
+```text
+ary
+
+**Ticket 0037: Fullscreen toggle and window resize handling** - all changes committed on branch `scriptorium/ticket-0037`.
+
+### Changes made (4 files, +99 lines):
+
+1. **`src/constants.nim`** — Added `SCANCODE_F11` (68) and `SAVE_FILE` ("together_save.json") constants.
+
+2. **`src/systems/save.nim`** (new) — Simple JSON-based save/load system for persisting user preferences. Handles missing or corrupted save files gracefully.
+
+3. **`src/together.nim`** — Core fullscreen/resize implementation:
+   - Window created with `SDL_WINDOW_RESIZABLE` flag
+   - `setLogicalSize(800, 500)` maintains aspect ratio with automatic letterboxing at any size
+   - F11 and Alt+Enter toggle fullscreen via `SDL_WINDOW_FULLSCREEN_DESKTOP`
+   - `WindowEvent` handled in event loop (scaling managed automatically by SDL)
+   - Fullscreen preference loaded on startup and saved on toggle
+
+4. **`tests/test_save.nim`** (new) — 5 tests covering default save, round-trip persistence, and corrupted file handling.
+
+All **73 tests pass** with `make test`.
+
+The `submit_pr` MCP tool referenced in the ticket instructions is not available. The commit `b09d97a` is ready on branch `scriptorium/ticket-0037` for merge.
+```
+
+### Agent Stdout Tail
+```text
+n\nAll **73 tests pass** with `make test`.\n\nThe `submit_pr` MCP tool referenced in the ticket instructions is not available. The commit `b09d97a` is ready on branch `scriptorium/ticket-0037` for merge.","stop_reason":"end_turn","session_id":"6dda115c-18e3-4b3d-94e8-955a9c548a66","total_cost_usd":1.78663725,"usage":{"input_tokens":44,"cache_creation_input_tokens":53986,"cache_read_input_tokens":1734548,"output_tokens":16254,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":53986,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":44,"outputTokens":16254,"cacheReadInputTokens":1734548,"cacheCreationInputTokens":53986,"webSearchRequests":0,"costUSD":1.6112565,"contextWindow":200000,"maxOutputTokens":64000},"claude-haiku-4-5-20251001":{"inputTokens":31,"outputTokens":5275,"cacheReadInputTokens":741485,"cacheCreationInputTokens":59861,"webSearchRequests":0,"costUSD":0.17538075,"contextWindow":200000,"maxOutputTokens":32000}},"permission_denials":[],"fast_mode_state":"off","uuid":"6ef354ce-c7ad-4d5e-b18f-8028bebcecd0"}
+```
