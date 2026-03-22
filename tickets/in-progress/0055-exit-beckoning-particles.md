@@ -43,3 +43,8 @@ Use bumpy's `Rect` for the exit zone AABB.
 Visual: stand near an exit — particles float upward at a steady rate. Walk within 100px — rate doubles noticeably. Walk away — rate halves back. Particles fade as they rise. `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0055-exit-beckoning-particles
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Two-file change adding a new particle emitter proc and per-frame timer-based emission with proximity detection in the update loop, following existing particle system patterns — one attempt expected.
