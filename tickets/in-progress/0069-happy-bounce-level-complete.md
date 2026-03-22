@@ -32,3 +32,5 @@ When all characters reach their exits, each character plays a staggered happy bo
 ## Testing
 
 Complete a level with multiple characters. Verify: bounces fire in staggered sequence (100ms apart), each character compresses then overshoots before settling. Verify mouth changes to a taller rect during the bounce if F-01 is implemented. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0069-happy-bounce-level-complete
