@@ -33,3 +33,5 @@ Verify no remaining instant state switches in `src/game.nim` for level-complete 
 - Complete a level: transition fades to active character's color, then fades in to new level
 - Die: brief white flash before respawn
 - `make test` passes
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0048-level-transition-enhancements

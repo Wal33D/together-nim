@@ -36,3 +36,5 @@ Add `emitWallSpark` to `src/systems/particles.nim`:
 ## Testing
 
 Visual: play as Cara, jump and hold toward a wall — sparks trail down from the contact point while sliding. Stop pressing toward the wall — sparks stop. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0053-wall-slide-sparks
