@@ -17,3 +17,5 @@ In `renderMidGroundSilhouettes`, change the draw loop so each shape is drawn at 
 ```nim
 drawFilledRect(renderer, cint(x), cint(y), cint(w), cint(h))
 drawFilledRect(renderer, cint(x - DEFAULT_WIDTH), cint(y), cint(w), cint(h))
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0106-visual-effects
