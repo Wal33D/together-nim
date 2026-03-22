@@ -42,3 +42,5 @@ When game state transitions to `menu`, reset all values to start state and re-tr
 ## Testing
 
 Visual: enter game — title fades in, cards slide up with stagger, button pops with elastic bounce. Navigate to pause, return to menu — entrance replays.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0044-menu-entrance-animations
