@@ -39,3 +39,5 @@ In `src/game.nim`, on activation edge: call `game.particles.emitButtonShimmer(bu
 ## Testing
 
 Step onto a pressure plate — 12 particles burst radially from plate center. Step off and back on — burst fires again. Burst does NOT continuously repeat while standing on the plate. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0054-button-activation-shimmer
