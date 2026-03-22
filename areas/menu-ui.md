@@ -2,155 +2,182 @@
 
 **Goal:** Every screen feels alive, animated, and polished. Silky + Boxy used to their full potential.
 
-**Priority:** Critical — the tween infrastructure (B-01) is a foundation that unblocks 5 other tickets.
+**Priority:** Critical — B-02 (main menu overhaul) is the highest-impact remaining ticket.
 
 ---
 
 ## Current State
 
-**UI system:** `src/systems/ui.nim` (520 lines) uses Silky for immediate-mode UI rendering on top of Boxy. Handles menu, pause, HUD, and narration display. Functional but static — no animations, no transitions, hard cuts between states.
+**UI system:** `src/systems/ui.nim` (1,004 lines) uses Silky for immediate-mode UI overlay on Boxy. Renders 7 game states: menu, playing, paused, levelWin, credits, actTitle, settings. Three tween pools (menu, pause, HUD) drive animations. Atlas-based sprite rendering via Silky.
 
-**UI assets:** `src/systems/ui_assets.nim` (67 lines) uses Pixie for atlas generation.
+**Current menu features:**
+- Title fades in (0.4s easeOutCubic)
+- 6 cast cards slide in with staggered delays (0.08s each, 0.5s duration)
+- "Begin Journey" button scales in with easeOutElastic (0.3s, delayed 0.82s)
+- Button has idle glow halo (sine pulse) and press animation (squash/bounce)
+- Cast cards show character info, role descriptions, hero lines
+- Settings link at bottom-right of menu
+- Menu atmosphere particles exist (`menuAtmosphere` in game.nim)
+- Keyboard support (1-6 keys for cast preview)
 
-**Game state machine:** `src/game.nim` manages states: menu, playing, paused, levelComplete, won. State transitions are instant.
+**What's missing vs spec vision for B-02:**
+- No animated bouncing characters background (characters drifting across screen)
+- No title glow/shimmer effect (color cycling through 6 character hues, ~8s cycle)
+- No title shimmer sweep (white highlight traveling across letterforms every 4-5s)
+- Menu uses single "Begin Journey" button instead of 4-button structure (New Game / Continue / Settings / Credits)
+- No "Continue" button with save-awareness (dimmed when no save exists)
+- No level progress indicator (act-colored blocks showing completion near Continue)
+- Cards don't breathe (no ±2% scale sine oscillation with staggered phase)
+- Cards don't have hover personality animations (Pip bounces, Luca sways, Bruno settles)
+- No "?" silhouettes for locked characters
 
-**Save system:** `src/systems/save.nim` (31 lines) — JSON save/load for level progress and preferences.
+**Tween system:** `src/systems/animation.nim` (117 lines) — `TweenPool` with 64 slots, delayed start, completion callbacks. Easing functions: linear, easeOutCubic, easeIn, easeOutElastic, easeOutBounce. Missing: easeInOutCubic from spec.
 
-**Animation system:** Does not exist yet. No `src/systems/animation.nim` file. Animation logic (squash/stretch, idle sway) is distributed across renderer/particle systems.
+**Pause menu:** Fully styled with dark overlay fade (0.2s), modal slide-down (0.25s ease-out-cubic), 4 buttons (Resume, Restart, Menu, Settings) with staggered fade-in. Keyboard and mouse navigation.
+
+**Level transitions:** `TransitionState` implemented in `src/game.nim` (939 lines). `transitionAlpha`, `transitionColor`, `transitionPool` manage fade-out/fade-in sequences. Death flash implemented.
+
+**Contextual HUD:** Character info strip slides in on switch (0.2s easeOutCubic), narration ribbon with typewriter effect (~40 chars/sec), level label fades in/out. All elements auto-dismiss.
+
+**Save system:** `src/systems/save.nim` (50 lines) — `SaveData` with fullscreen, vsync, windowPreset, levelStars `Table[int, array[3, bool]]`. jsony serialization.
+
+**Game states:** `menu`, `playing`, `paused`, `levelWin`, `credits`, `actTitle`, `settings`. No `levelSelect` state.
 
 ---
 
 ## Tickets
 
-### B-01 · Tween and easing infrastructure `[critical]`
+### B-01 · Tween and easing infrastructure `[critical]` — COMPLETE
 
-Create `src/systems/animation.nim` from scratch.
+`src/systems/animation.nim` (117 lines) provides:
+- Easing functions: `linear`, `easeOutCubic`, `easeIn`, `easeOutElastic`, `easeOutBounce`
+- `Tween` object with `startVal`, `endVal`, `duration`, `elapsed`, `easing`, `onUpdate`, `onComplete`
+- `TweenPool` with 64 fixed slots, delayed start support
+- `initTweenPool()`, `startTween()`, `updateTweens(dt)`, `cancelTween(id)`, `isActive(id)`
 
-**What to build:**
-- Easing functions: `linear`, `easeInOutCubic`, `easeOutElastic`, `easeOutBounce`, `easeOutCubic`, `easeIn` — pure `proc(t: float): float` signatures
-- `Tween` object: `startVal`, `endVal`, `duration`, `elapsed`, `easing: proc(t: float): float`, `onUpdate: proc(val: float)`, `active: bool`
-- `TweenPool` object: fixed array of 64 `Tween` slots, `activeTweens` count
-- `initTweenPool(): TweenPool`
-- `startTween(pool, startVal, endVal, duration, easing, onUpdate): int` — returns tween ID
-- `updateTweens(pool, dt: float)` — advance all active tweens, fire callbacks, deactivate completed ones
-- `cancelTween(pool, id: int)`
-- Use `object` (value type) for `Tween` since it's small and lives in a fixed array
+**Remaining:** Add `easeInOutCubic` easing function (spec lists it, code doesn't have it).
 
-**Design notes:**
-- 64 concurrent tweens is generous for UI; keeps allocation-free in hot loop
-- Easing functions are stateless — can be passed by proc reference
-- `onUpdate` callback receives interpolated value, allowing callers to set any property
-- Consider adding `onComplete: proc()` callback for chaining (B-02 needs staggered sequences)
-
-**Files:** new `src/systems/animation.nim`
-
-**Testing:** Unit test with a tween that eases from 0→1 over 1.0s, step by 0.5s, verify intermediate value matches easing curve.
+**Files:** `src/systems/animation.nim`
 
 ---
 
-### B-02 · Menu entrance animations `[critical]`
+### B-02 · Main menu overhaul `[critical]`
 
 **Depends on:** B-01
 
-Add animated entrance to the menu state in `src/systems/ui.nim`.
+Complete redesign of the main menu for emotional resonance. Thomas Was Alone-inspired: minimalist but warm.
+
+**What exists:** Title fade-in, cast card entrance animations, single "Begin Journey" button with polish, settings link, atmosphere particles, keyboard cast preview.
+
+**What to build — the full spec vision:**
+
+**Animated background:** Characters (unlocked ones from save, or all 6 as silhouettes on fresh start) drift and bounce playfully across the screen. Slow, floaty physics — gentle bounces off screen edges and each other. Muted versions of their colors (60% alpha). Subtle parallax depth: smaller characters drift slower in the back, larger ones closer to the viewer. Creates a living, breathing backdrop that says "these are your friends."
+
+**Title:** "Together" rendered large, center-top. Soft glow halo behind text (character-colored gradient, slow color cycling through all 6 character hues, ~8s full cycle). Shimmer effect: a light sweep passes across the title text every 4-5 seconds (left to right, subtle white highlight traveling across letterforms). Text fades in on menu enter (0.6s ease-out).
+
+**Menu options:** Four vertically stacked buttons, center-screen below title: "New Game", "Continue" (dimmed if no save exists), "Settings", "Credits". Clean rectangles with soft edges. Each button: hover brightens + slight scale (1.03x, 0.12s ease-out), press squash (0.97x vertical, 0.05s) then bounce (1.0x, 0.15s ease-out-elastic). Keyboard/gamepad navigation with animated selection indicator that slides between options (0.15s ease-out). 60ms stagger fade-in on menu enter.
+
+**Level progress indicator:** If save exists, show a compact progress row near the Continue button: small act-colored blocks representing levels (filled = complete, outline = unlocked incomplete, dim = locked). Non-intrusive. Fades in 0.2s after buttons appear.
+
+**Character cards:** Row of character portraits near bottom of screen. Each card: character rectangle at actual proportions with name below in small text, soft glow in character color. Unlocked characters are bright and alive; locked ones are dark silhouettes with "?" mark. Cards breathe (+-2% scale, 2s sine, staggered phase per card). On hover: card brightens, glow intensifies, brief personality animation (Pip bounces, Luca sways, Bruno settles weight).
+
+**Ambient particles:** Gentle particle field across the entire menu. Slow-drifting dots in warm colors (soft gold, pale pink, light teal). ~15 particles on screen, life 4-6s, gentle upward drift (10-20 px/s), slight sine wave on X axis. Low alpha (0.2-0.4). Creates warmth without distraction.
+
+**Overall mood:** Warm color palette — soft golds, gentle pinks, deep comforting background. The screen should feel like a cozy invitation to play. Every element breathes. Nothing is static.
+
+**Implementation delta (what needs to change):**
+- Replace single "Begin Journey" button with 4-button vertical menu (New Game, Continue, Settings, Credits)
+- Add "Continue" save-awareness: read save data to determine if progress exists, dim button if not
+- Add animated bouncing characters to menu background (separate from cast cards — these are background decoration)
+- Add title glow halo with color cycling (6 hues, 8s period) and shimmer sweep (4-5s period)
+- Add level progress indicator bar near Continue button
+- Add card breathing animation (+-2% scale sine, staggered phase)
+- Add card hover personality animations
+- Add locked character "?" silhouettes based on save progress
+- Extend title fade-in to 0.6s (currently 0.4s)
+- Move settings from bottom-right link to proper menu button
+- Menu atmosphere particles may already partially fulfill the ambient particles spec — verify and enhance
+
+**Files:** `src/systems/ui.nim`, `src/systems/render_backend.nim`, `src/systems/particles.nim`, `src/systems/save.nim`
+
+**Testing:** Visual — enter menu, verify animated background with bouncing characters, title glow/shimmer, 4-button menu, progress indicator (if save exists), breathing character cards, ambient particles. "Continue" should be dimmed on fresh start. Keyboard navigation should slide between all 4 options.
+
+---
+
+### B-03 · Character card personality detail `[high]`
+
+**Depends on:** B-02
+
+Enhance menu character cards from B-02 with richer personality expression.
 
 **What to do:**
-- On entering menu state, trigger a sequence of tweens:
-  1. Title: alpha 0→1, 0.4s, ease-out
-  2. Character cards (6 total): Y offset slides from +200→0 with 80ms stagger between cards, 0.5s each, ease-out-cubic
-  3. Begin Journey button: scale 0→1, 0.3s ease-out-elastic, starts 0.2s after last card lands
-- Store animation state (alpha, offset, scale) as fields on the menu UI state
-- On re-entering menu (e.g., from pause→menu), replay the entrance
+- Each card gets idle micro-animations unique to the character:
+  - Pip's eyes dart around curiously
+  - Luca's body tilts as if daydreaming
+  - Bruno settles and shifts weight
+  - Cara's gaze scans upward (looking for walls)
+  - Felix blinks slowly and contentedly
+  - Ivy sways with a graceful rhythm
+- On hover: show ability name and a one-line personality quote:
+  - Pip: "What's up there?"
+  - Luca: "I was just... floating."
+  - Bruno: "I'll hold this."
+  - Cara: "Watch me."
+  - Felix: "...no rush."
+  - Ivy: "Gently, now."
+- Color brightness pulse via Chroma (+-10% lightness, offset per card)
+- Hovered card has brighter glow ring (0.15s ease-in transition)
+
+**Files:** `src/systems/ui.nim`, `src/systems/render_backend.nim`
+
+**Testing:** Hover over each character card, verify unique micro-animation and personality quote. Verify color pulse is staggered per card.
+
+---
+
+### B-04 · Menu button interaction polish `[high]`
+
+**Depends on:** B-02
+
+**What to do:**
+- Focused/hovered menu button gets a glow halo behind it (additive blend, slow pulse)
+- "New Game" on first launch has a subtle beckoning glow to draw the eye
+- "Continue" button shows tiny character silhouettes of the current party at that save point
+- Button press triggers a brief warmth flash (screen-wide, very subtle gold overlay, 0.1s fade) before the state transition begins
+- Selection state has an animated underline or side indicator that slides smoothly between options on keyboard/gamepad navigation
 
 **Files:** `src/systems/ui.nim`
 
-**Testing:** Visual — enter menu, verify staggered entrance. Re-enter from pause, verify replay.
+**Testing:** Hover over menu buttons, verify glow halo. On first launch, verify "New Game" beckoning glow. Press a button, verify warmth flash. Navigate with keyboard, verify sliding selection indicator.
 
 ---
 
-### B-03 · Character card breathing and glow `[high]`
+### B-05 · Pause menu overhaul `[critical]` — COMPLETE
 
-No dependencies (uses sine oscillation, not tweens).
+**Depended on:** B-01
 
-**What to do:**
-- Each of the 6 character spotlight cards in the menu gets:
-  - Scale oscillation: `1.0 + 0.02 * sin(time * PI / period)` where period=2.0s, offset per card (card_index * 0.33s)
-  - Color brightness pulse: use Chroma to shift lightness by `sin(time) * 0.10` (±10% lightness), offset per card
-  - Hover state: on hover, render a glow ring (larger rect with low alpha in character color), transition to full brightness over 0.15s
-  - Active character card: persistent glow ring, no oscillation needed (steady glow)
+Pause menu with semi-transparent dark overlay (fade 0→0.6 alpha, 0.2s), modal slide-down (0.25s ease-out-cubic), 4 vertically stacked buttons (Resume, Restart, Settings, Return to Menu) with staggered fade-in (50ms). Keyboard and mouse hover navigation.
 
-**Files:** `src/systems/ui.nim`, `src/systems/renderer.nim` (if glow ring is rendered via Boxy)
-
-**Testing:** Visual — hover over cards, verify breathing animation and glow response.
+**Files:** `src/systems/ui.nim`, `src/systems/render_backend.nim`
 
 ---
 
-### B-04 · Begin Journey button polish `[high]`
+### B-06 · Level transition system `[critical]` — COMPLETE
 
-**Depends on:** B-01
+**Depended on:** B-01
 
-**What to do:**
-- Glow halo: draw a larger, low-alpha rect behind the button in button color, pulsing radius via sine (period 2s)
-- Hover: tween scale to 1.05 (0.15s ease-in)
-- Press: tween squash to 0.95 vertically (0.05s), then bounce to 1.0 (0.2s ease-out-elastic)
-- Optional: emit 1-2 particles per second from button edges (reuse particle system from `src/systems/particles.nim`)
-
-**Files:** `src/systems/ui.nim`
-
-**Testing:** Visual — hover and click the button, verify scale/squash/bounce feedback.
-
----
-
-### B-05 · Pause menu with background dim `[high]`
-
-**Depends on:** B-01
-
-**What to do:**
-- On pause: render a full-screen rect with color `rgba(0, 0, 0, alpha)` where alpha tweens 0→0.6 over 0.2s
-- Pause modal: Y position tweens from -300→center (0.25s ease-out-cubic)
-- Resume/Restart/Menu buttons: alpha tweens 0→1 with 50ms stagger
-- On unpause: reverse the overlay fade (0.15s), slide modal up
-- Style buttons to match main menu visual language
-
-**Files:** `src/systems/ui.nim`, `src/systems/renderer.nim`
-
-**Testing:** Visual — pause/unpause, verify dim overlay and slide animation.
-
----
-
-### B-06 · Level transition system `[critical]`
-
-**Depends on:** B-01
-
-**What to do:**
-- Add `TransitionState` enum to game: `none`, `fadeOut`, `fadeIn`
-- Add transition fields to game state: `transitionState`, `transitionAlpha`, `transitionColor`
-- Level complete → next level flow:
-  1. Set `transitionState = fadeOut`, tween alpha 0→1 (0.4s), color = active character's color
-  2. At alpha=1.0: swap to next level, set `transitionState = fadeIn`, tween alpha 1→0 (0.4s)
-- Death flow: quick white flash (alpha 0→1→0 over 0.1s total), then respawn
-- Render transition as full-screen rect with `transitionColor` at `transitionAlpha`, drawn after everything else but before UI
-- Replace all hard-cut state changes in `game.nim`
+`TransitionState` implemented in game.nim. Level complete → fade to character color (0.4s) → swap level → fade from color (0.4s). Death: flash effect. Full-screen rect with `transitionColor` at `transitionAlpha`. No hard-cut state changes remain.
 
 **Files:** `src/game.nim`, `src/systems/renderer.nim`
 
-**Testing:** Complete a level, verify fade-to-color transition. Die, verify flash. No hard cuts remain.
-
 ---
 
-### B-07 · Contextual HUD `[medium]`
+### B-07 · Contextual HUD `[medium]` — COMPLETE
 
-**Depends on:** B-01
+**Depended on:** B-01
 
-**What to do:**
-- Character info strip: on character switch, slide in from left (0.2s), show character name + color swatch, hold 2s, slide out (0.2s)
-- Narration ribbon: typewriter text reveal at 40 chars/sec. Text appears letter by letter. On complete, hold for `max(2s, text_length / 10)`, then fade out
-- Level indicator: "Level X — Act Name" fades in on level start (0.3s), holds 3s, fades out (0.5s)
-- Keep HUD minimal — no persistent elements cluttering the screen
+Character info strip slides in on character switch (0.2s easeOutCubic from -200 to 20), holds 2s, slides out. Narration ribbon with typewriter reveal (~40 chars/sec), auto-hold, fade-out. Level indicator fades in on level start (0.3s), fades out after 3s. Minimal persistent elements.
 
 **Files:** `src/systems/ui.nim`
-
-**Testing:** Switch characters, verify info strip slide. Start a level with narration, verify typewriter and fade.
 
 ---
 
@@ -159,43 +186,48 @@ No dependencies (uses sine oscillation, not tweens).
 No dependencies.
 
 **What to do:**
-- Add `levelSelect` to game state enum in `game.nim`
-- Grid layout: 6 columns, 5 rows (30 levels). Show levels 1-12 as unlocked (based on save data), rest locked
+- Add `levelSelect` to game state enum in `src/game.nim`
+- Grid or path layout showing levels 1-30 (unlocked based on save progress via `levelStars` in save data)
 - Each cell: level number, background tinted to act color, completion checkmark if beaten
-- Locked levels: dim silhouette, no interaction
+- Locked levels: dim silhouettes, no interaction
 - Keyboard/gamepad navigation: arrow keys move selection, Enter/A starts level, Escape/B returns to menu
-- Read `save.nim` for progress data (which levels are complete)
-- Accessible from main menu (add "Level Select" button) and from pause menu
+- Star display per level (from `levelStars` in `SaveData`) if H-05 star challenges are implemented
+- Accessible from main menu (add to menu buttons once B-02 is done) and from pause menu
 
 **Files:** `src/systems/ui.nim`, `src/game.nim`, `src/systems/save.nim`
 
-**Testing:** Open level select, verify grid. Navigate with keyboard. Select level 1, verify it starts. Locked levels are non-selectable.
+**Testing:** Open level select, verify grid with act-colored cells. Navigate with keyboard. Select a completed level, verify it starts. Locked levels are non-selectable. Stars display if earned.
 
 ---
 
 ## Dependency Graph
 
 ```
-B-01 (Tweens) ──┬── B-02 (Menu entrance)
-                ├── B-04 (Button polish)
-                ├── B-05 (Pause dim)
-                ├── B-06 (Level transitions)
-                └── B-07 (Contextual HUD)
+B-01 (Tweens) ✓ ──┬── B-02 (Main menu overhaul) ──┬── B-03 (Card personality)
+                   │                                └── B-04 (Button polish)
+                   ├── B-05 (Pause menu) ✓
+                   ├── B-06 (Level transitions) ✓
+                   └── B-07 (Contextual HUD) ✓
 
-B-03 (Card breathing) — no deps
-B-08 (Level select)   — no deps
+B-08 (Level select) — no deps
 ```
 
-B-01 is the critical path. B-03 and B-08 can start immediately in parallel with everything.
+**Remaining work:** B-02 (critical), B-03 (high), B-04 (high), B-08 (medium). B-01 needs easeInOutCubic addition.
 
 ## Cross-Area Dependencies
 
-- B-06 (level transitions) interacts with C-07 (death dissolve) — both modify death/respawn flow. C-07 should layer on top of B-06's flash, not replace it.
-- B-07 (contextual HUD) complements C-09 (character switch flourish) — the HUD strip and the visual flourish fire on the same event.
+- **B-02** (main menu) uses save data from `save.nim` for Continue button awareness and level progress indicator. Compatible with **H-05** (star challenges) which also uses `levelStars`.
+- **B-06** (level transitions, complete) interacts with **C-07** (death dissolve) — both modify death/respawn flow.
+- **B-07** (contextual HUD, complete) complements **C-09** (character switch flourish) — both fire on character switch.
+- **B-08** (level select) displays star ratings from **H-05** (star challenges).
+- **B-02** menu buttons include "Settings" — coordinates with **I-01** (settings screen, complete).
 
 ## Technical Notes
 
-- Silky is immediate-mode: animation state must be stored externally and applied each frame during `drawUI()`.
-- The tween pool should be a module-level singleton or passed through the game state — avoid allocating tweens per frame.
-- Existing squash/stretch logic in the renderer should eventually use the tween system, but that's a follow-up refactor, not part of these tickets.
-- Use Chroma's `lighten()` / `darken()` for color brightness effects rather than manual RGB math.
+- Silky is immediate-mode: animation state must be stored externally and applied each frame during `renderOverlay()`.
+- The three tween pools (menu, pause, HUD) are already in ui.nim — B-02 can extend the menu pool.
+- The animated bouncing characters background (B-02) should be rendered in `renderer.nim`'s `renderMenu()` proc (Boxy layer), not in the Silky overlay — they're world-space decorations, not UI elements.
+- Use Chroma's `lighten()` / `darken()` for color brightness effects.
+- Title shimmer effect: render the title text to a Pixie image, then draw a moving highlight band over it using additive blending.
+- The 4-button menu structure should preserve keyboard/gamepad navigation. Track `menuCursor: int` (0-3) for button selection.
+- "Continue" button save-awareness: check if any level in `levelStars` has completion data, or if the save file exists with progress. If no progress, dim the Continue button and skip it in keyboard navigation.

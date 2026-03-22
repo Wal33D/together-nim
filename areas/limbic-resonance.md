@@ -8,9 +8,9 @@
 
 ## Current State
 
-**Character glow:** `src/systems/renderer.nim` (408 lines) already renders a 3-pass additive glow halo around each character. The glow uses the character's color at low alpha, with pulsing intensity (`sin(time)` modulation). The active character has a brighter glow. However, glows do not interact — when two characters are adjacent, their glows don't blend or intensify. Each glow is rendered independently.
+**Character glow:** `src/systems/renderer.nim` (601 lines) renders a 3-pass additive glow halo around each character. The glow uses the character's color at low alpha, with pulsing intensity (sine modulation). Active character has brighter glow. Color warms toward gold based on contentment. However, glow radius and alpha are not proximity-aware — each glow is rendered independently of other characters' positions. When two characters are adjacent, their additive glows overlap naturally but the glow doesn't dynamically expand or contract based on proximity.
 
-**Render backend:** `src/systems/render_backend.nim` (147 lines) supports `BlendMode` enum (None, Blend, Add). Additive blending is available via `setDrawBlendMode(Add)` and is already used for glow rendering. This means glow overlap will naturally brighten when two characters' glow rects overlap — but only if the glow is drawn with enough radius to reach adjacent characters.
+**Render backend:** `src/systems/render_backend.nim` supports `BlendMode` enum (None, Blend, Add). Additive blending is available and used for glow rendering.
 
 **Audio system:** `src/systems/audio.nim` (469 lines) uses CoreAudio (AudioQueue FFI) with procedural sine wave synthesis. It has:
 - `TonalPalette` type with base frequencies per act (5 palettes: C major, F major, D minor, A minor, C open fifth)
@@ -20,11 +20,11 @@
 - Crossfading between act palettes (2.5s transition)
 - Sound effects: jump, land, death, level complete, character switch, exit reached, menu hover/select/back, transition swoosh
 
-The music system currently plays a fixed two-layer ambient bed. There are no per-character oscillators and no distance-based harmonic layering.
+The music system plays a fixed two-layer ambient bed. There are no per-character oscillators and no distance-based harmonic layering.
 
-**Proximity data:** No proximity calculation exists between characters. `src/game.nim` updates characters individually. The proximity sparkle particles in `particles.nim` are exit-proximity based, not character-proximity based.
+**Proximity data:** No 6x6 distance matrix is precomputed. Proximity effects in the renderer (lean, eye tracking, connection lines) calculate distance per-character in the render pass. No shared proximity data structure.
 
-**Color manipulation:** Chroma is a project dependency (per AGENTS.md) and is already imported in multiple modules for color operations.
+**Color manipulation:** Chroma is imported in multiple modules for color operations.
 
 ---
 
@@ -32,98 +32,96 @@ The music system currently plays a fixed two-layer ambient bed. There are no per
 
 ### G-01 · Proximity glow blending `[high]`
 
-**Depends on:** C-01 (character glow rendering — ensures glows exist and are rendered with additive blending)
+**Depends on:** C-01 (character glow rendering — complete)
 
-**What exists:** The renderer draws a 3-pass glow per character with additive blending. Each glow has a fixed size and doesn't consider other characters.
+**What exists:** 3-pass glow per character with additive blending, fixed size, no proximity awareness.
 
 **What to do:**
 - Modify the glow rendering pass in `src/systems/renderer.nim` to be proximity-aware:
-  - **Loneliness state (no character within 120px):** glow radius shrinks to 1.2× character size (currently 1.8×), alpha drops to 0.08 (currently ~0.15). Thin, dim, lonely.
-  - **Companionship state (any character within 120px):** glow radius scales up based on proximity:
-    - `glowScale = 1.8 + 1.0 * (1.0 - minDistance / 120.0)` — ranges from 1.8× (at 120px) to 2.8× (touching)
-    - Alpha increases: `0.15 + 0.10 * (1.0 - minDistance / 120.0)` — ranges from 0.15 to 0.25
-  - **Full group (all active level characters within 120px of at least one other):** additional warmth boost — glow alpha multiplied by 1.3, color shifted warmer via Chroma `mix()` with a warm gold (#FFD700) at 15% blend
-- The additive blending in `render_backend.nim` handles the overlap naturally — when two characters' expanded glows overlap, the overlapping region becomes brighter (additive white-toward)
-- Calculate `minDistanceToAnyCharacter` for each character in the rendering pass (or precompute in game update and store on character)
-- Smooth transitions: glow radius and alpha should lerp toward target values at 4.0/s to avoid flickering when characters move in and out of range
+  - **Loneliness state (no character within 120px):** glow radius shrinks to 1.2x character size (from current 1.8x), alpha drops to 0.08. Thin, dim, lonely.
+  - **Companionship state (any character within 120px):** glow radius scales up: `glowScale = 1.8 + 1.0 * (1.0 - minDistance / 120.0)` (1.8x at 120px to 2.8x at touching). Alpha increases: `0.15 + 0.10 * (1.0 - minDistance / 120.0)` (0.15 to 0.25).
+  - **Full group (all active characters within 120px of at least one other):** additional warmth boost — glow alpha multiplied by 1.3, color shifted warmer via Chroma `mix()` with warm gold (#FFD700) at 15% blend.
+- Additive blending handles overlap naturally — overlapping region becomes brighter.
+- Calculate `minDistanceToAnyCharacter` per character (precompute in game update, store on character).
+- Smooth transitions: glow radius and alpha lerp toward target at 4.0/s to avoid flickering.
 
-**Files:** `src/systems/renderer.nim`, `src/entities/character.nim` (add `glowRadius: float` and `glowAlpha: float` for smooth interpolation state)
+**Files:** `src/systems/renderer.nim`, `src/entities/character.nim` (add `glowRadius: float` and `glowAlpha: float` for smooth interpolation)
 
-**Testing:** Place two characters far apart — dim, thin glows. Move them together — glows expand and brighten as they approach. Place all 6 together — rich, warm overlapping light fills the space.
+**Testing:** Two characters far apart — dim, thin glows. Move together — glows expand and brighten. All 6 together — rich, warm overlapping light.
 
 ---
 
 ### G-02 · Harmonic proximity audio `[high]`
 
-**Depends on:** A-01 (CoreAudio backend — already complete based on codebase state)
+**Depends on:** A-01 (CoreAudio — complete)
 
-**What exists:** The audio system has a two-track ambient music bed with per-act tonal palettes. There are no per-character audio voices.
+**What exists:** Two-track ambient music bed with per-act tonal palettes. No per-character audio voices.
 
 **What to do:**
 - Assign each character a note within the act's tonal palette:
-  - **Pip:** highest note (e.g., C5 in Act 1 = 523.3Hz) — bright, curious
+  - **Pip:** highest note (C5 in Act 1 = 523.3Hz) — bright, curious
   - **Luca:** upper-mid note (E4 = 329.6Hz) — dreamy, floating
   - **Bruno:** lowest note (C3 = 130.8Hz) — grounding, steady
   - **Cara:** mid-high note (B4 = 493.9Hz) — nimble, quick
   - **Felix:** mid note (D4 = 293.7Hz) — patient, centered
   - **Ivy:** lower-mid note (A4 = 440.0Hz) — graceful, calming
-- Store character note assignments as offsets from the act palette's root, so they transpose automatically when the act palette changes
-- Add 6 character oscillators to the audio mixer (extend beyond the current 2 music tracks):
-  - Each oscillator: sine wave at the character's assigned frequency
-  - **Alone (no character within 200px):** amplitude = 0.03, thin and sparse. Play intermittently (on for 2s, off for 4s, with fade)
-  - **Approaching (character within 200px):** amplitude scales inversely with distance: `0.03 + 0.07 * (1.0 - distance / 200.0)` — max 0.10 at touching
-  - **Harmonic layers:** 2 characters together play their interval (e.g., C+E = major third). 3+ characters form triads/chords. 6 together = full warm chord at full amplitude.
-- Smooth amplitude changes: lerp amplitude at 2.0/s to avoid audio pops
-- Character oscillators layer on top of the existing ambient music bed, not replacing it
-- Each oscillator should have a slight vibrato (±2Hz at 5Hz rate) for organic feel
+- Store character note assignments as offsets from act palette root, auto-transposing on palette change
+- Add 6 character oscillators to the audio mixer (extend beyond current 2 music tracks):
+  - Each: sine wave at character's frequency
+  - **Alone (>200px):** amplitude = 0.03, intermittent (on 2s, off 4s, with fade)
+  - **Approaching (<200px):** `0.03 + 0.07 * (1.0 - distance / 200.0)` — max 0.10 at touching
+  - **Harmonic layers:** 2 together = interval, 3 = triad, 6 = full chord
+- Smooth amplitude: lerp at 2.0/s to avoid pops
+- Character oscillators layer on top of ambient bed, not replacing it
+- Slight vibrato per oscillator (+-2Hz at 5Hz rate) for organic feel
 
 **Files:** `src/systems/audio.nim`, `src/constants.nim` (character note offsets per palette)
 
-**Testing:** Single character alone — thin, sparse note. Bring two characters together — interval emerges. All 6 together — full chord. Move characters apart — chord thins. Verify no audio pops during transitions.
+**Testing:** Single character — thin, sparse note. Two together — interval emerges. All 6 — full chord. Separate — chord thins. No audio pops.
 
 ---
 
 ### G-03 · Emotional arc audio progression `[medium]`
 
-**Depends on:** G-02 (needs per-character harmonic oscillators)
+**Depends on:** G-02
 
 **What to do:**
-- Evolve the audio character across acts to mirror the friendship narrative arc:
-  - **Act 1 (Awakening):** character oscillators play at 50% of their proximity-scaled amplitude. Long silences between intermittent notes (on 1.5s, off 6s). Only 1-3 characters present. Loneliness: isolated tones searching in darkness.
-  - **Act 2 (Belonging):** oscillators at 70% amplitude. Notes find each other more readily (on 2s, off 3s). 4 characters now. Curiosity: intervals forming, tentative harmony.
-  - **Act 3 (Challenge):** oscillators at 90% amplitude. Rhythmic confidence — reduce silence gaps (on 3s, off 2s). All 6 characters. Friendship: triads and fuller voicing.
-  - **Act 4 (Separation):** oscillators at 100% amplitude but use suspended/unresolved intervals (add a tritone or minor 7th to the palette). Characters are split across the level — distance naturally thins the harmony. Tension: notes pulling apart.
-  - **Act 5 (Transcendence):** oscillators at 100% amplitude, intervals resolve to perfect consonance (root + fifth + octave). When all 6 are together in the final levels: full warm chord at maximum richness. Coming home: every note belongs.
-- Implement as per-act amplitude multipliers and interval adjustments stored in `constants.nim` alongside the existing `TonalPalette` data
-- Act 4's unresolved quality: shift one character's note by a semitone (e.g., Luca plays E4 instead of E♭4 in D minor context, creating dissonance)
+- Music evolves across acts to mirror the friendship arc:
+  - **Act 1 (Awakening):** oscillators at 50% amplitude. Long silences (on 1.5s, off 6s). 1-3 characters. Loneliness.
+  - **Act 2 (Belonging):** 70% amplitude. Notes find each other (on 2s, off 3s). 4 characters. Curiosity.
+  - **Act 3 (Challenge):** 90% amplitude. Rhythmic confidence (on 3s, off 2s). All 6. Friendship.
+  - **Act 4 (Separation):** 100% amplitude with suspended/unresolved intervals (tritone or minor 7th). Characters split — distance naturally thins harmony. Tension.
+  - **Act 5 (Transcendence):** 100% amplitude, intervals resolve to consonance (root + fifth + octave). All 6 together = full warm chord. Coming home.
+- Per-act amplitude multipliers and interval adjustments in `constants.nim` alongside `TonalPalette`
+- Act 4's dissonance: shift one character's note by a semitone
 
 **Files:** `src/systems/audio.nim`, `src/constants.nim`
 
-**Testing:** Play through levels in each act, listening for the emotional progression. Act 1 should feel sparse and lonely. Act 5 should feel warm and resolved. The transition should be gradual, not jarring.
+**Testing:** Play through each act, listening for emotional progression. Act 1 sparse and lonely, Act 5 warm and resolved.
 
 ---
 
 ## Dependency Graph
 
 ```
-C-01 (Character glow) ── G-01 (Proximity glow blending)
+C-01 (Character glow) ✓ ── G-01 (Proximity glow blending)
 
-A-01 (CoreAudio) ── G-02 (Harmonic proximity audio) ── G-03 (Emotional arc)
+A-01 (CoreAudio) ✓ ── G-02 (Harmonic proximity audio) ── G-03 (Emotional arc)
 ```
 
-G-01 depends only on C-01 (glow rendering exists). G-02 depends on A-01 (CoreAudio, which is already implemented). G-03 builds on G-02's oscillators.
+G-01 depends on C-01 (complete). G-02 depends on A-01 (complete). G-03 builds on G-02.
 
 ## Cross-Area Dependencies
 
-- **G-01** enhances the visual layer established by **C-01** (character glow rendering). C-01 creates the individual glow; G-01 makes glows proximity-aware.
-- **G-02** and **G-03** extend the audio system from Area A and Area D. They coexist with **D-02** (per-act tonal palettes) — the character oscillators use the same palette data.
-- **G-01** and **F-03** (proximity awareness reactions) both respond to character distance. They should use the same proximity calculation (compute once per frame in `game.nim`, share the data).
-- **G-03** (emotional arc) aligns narratively with **H-04** (Act 5 homecoming narrative) — the audio resolution should peak at the same moment the narrative does.
+- **G-01** enhances the glow established by **C-01** (complete). C-01 creates individual glow; G-01 makes it proximity-aware.
+- **G-02** and **G-03** extend the audio system. They coexist with **D-02** (per-act tonal palettes, complete) — character oscillators use the same palette data.
+- **G-01** and **F-03** (proximity awareness) both respond to character distance. They should use the same proximity calculation (compute once per frame in `game.nim`, share the data).
+- **G-03** (emotional arc) aligns narratively with **H-04** (Act 5 homecoming) — audio resolution should peak when the narrative does.
 
 ## Technical Notes
 
-- The audio system already runs at 44.1kHz with 512-sample buffers and 16 effect instances. Adding 6 character oscillators increases the per-sample computation. Each oscillator is a single sine wave — at 44.1kHz, this is ~265k additional multiplications per second total, which is trivial.
-- Proximity calculations for G-01 and G-02: precompute a 6×6 distance matrix once per frame in `game.nim` (15 unique pairs). Store `minDistanceToAny: float` per character for glow/audio scaling. This avoids duplicating distance calculations across systems.
-- Additive glow blending (G-01): when 6 characters cluster, additive alpha can accumulate above 1.0 and blow out to white. Cap the per-pixel contribution or reduce individual glow alpha when many characters are nearby: `perCharAlpha = baseAlpha / sqrt(nearbyCount)`.
-- Audio crossfading between acts (existing 2.5s crossfade in audio.nim) should also crossfade the character oscillator frequencies when changing palettes. Use the same crossfade timer.
-- The "vibrato" in G-02 (±2Hz modulation) is implemented as frequency modulation: `freq = baseFreq + 2.0 * sin(time * 5.0 * TWO_PI)`. This must be applied per-sample in the audio callback.
+- Adding 6 character oscillators: each is a single sine wave — ~265k additional multiplications per second total at 44.1kHz. Trivial.
+- Proximity calculations: precompute a 6x6 distance matrix once per frame in `game.nim` (15 unique pairs). Store `minDistanceToAny: float` per character. Avoids duplicating distance math across renderer/audio systems.
+- Additive glow blending (G-01): when 6 characters cluster, additive alpha can blow out to white. Cap with: `perCharAlpha = baseAlpha / sqrt(nearbyCount)`.
+- Audio crossfading between acts (existing 2.5s) should also crossfade character oscillator frequencies on palette change.
+- Vibrato in G-02 (+-2Hz): `freq = baseFreq + 2.0 * sin(time * 5.0 * TWO_PI)`. Applied per-sample in audio callback.
