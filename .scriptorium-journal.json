@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0060-per-act-tonal-palettes",
+  "timestamp": "2026-03-22T05:11:03Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0060-per-act-tonal-palettes.md",
+      "destination": "tickets/in-progress/0060-per-act-tonal-palettes.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0060-per-act-tonal-palettes.md",
+      "content": "# Per-act tonal palettes for ambient music\n\n**Area:** audio-gameplay\n**Depends:** 0039\n\nParameterize the ambient music system so each act plays in a distinct musical key, with crossfades between acts.\n\n## What to do\n\n### Define tonal palettes\n\nAdd to `src/constants.nim`:\n```nim\ntype\n  TonalPalette* = object\n    baseFreqs*: array[3, float]   # root, third, fifth (or equivalent intervals)\n    name*: string\n\nconst ActPalettes*: array[5, TonalPalette] = [\n  TonalPalette(baseFreqs: [261.6, 329.6, 392.0], name: \"C major\"),     # Act 1\n  TonalPalette(baseFreqs: [349.2, 440.0, 523.3], name: \"F major\"),     # Act 2\n  TonalPalette(baseFreqs: [293.7, 349.2, 440.0], name: \"D minor\"),     # Act 3\n  TonalPalette(baseFreqs: [220.0, 261.6, 329.6], name: \"A minor\"),     # Act 4\n  TonalPalette(baseFreqs: [261.6, 392.0, 0.0],   name: \"C open fifth\"),# Act 5\n]\n```\n\n### Audio system integration\n\nIn `src/systems/audio.nim`:\n- Add `currentPalette: TonalPalette` and `targetPalette: TonalPalette` and `paletteCrossfadeT: float` to audio state\n- Modify the music bed synthesis to use `currentPalette.baseFreqs` for the oscillator frequencies instead of fixed constants\n- Add `setActPalette(palette: TonalPalette)` proc: if palette differs from current, set `targetPalette = palette` and start crossfade (`paletteCrossfadeT = 0.0`)\n- During crossfade: interpolate frequencies `lerp(currentPalette.baseFreqs[i], targetPalette.baseFreqs[i], paletteCrossfadeT)` and amplitudes (fade old out, new in) over 2–3 seconds (`paletteCrossfadeT += dt / 2.5`)\n- When `paletteCrossfadeT >= 1.0`: set `currentPalette = targetPalette`\n\n### Level load integration\n\nIn `src/game.nim` or `src/systems/levels.nim`, on level load:\n- Compute act from level number (1–6=1, 7–12=2, 13–18=3, 19–24=4, 25–30=5)\n- Call `audio.setActPalette(ActPalettes[actIndex])`\n\n## Files\n\n`src/systems/audio.nim`, `src/constants.nim`, `src/game.nim`\n\n## Testing\n\nPlay levels 1 and 7 back-to-back: music noticeably shifts tone between acts. Cross an act boundary mid-session: smooth 2–3s crossfade rather than an abrupt switch. `make test` passes.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0060-per-act-tonal-palettes\n",
+      "contentHash": "D5BF48012E0DF9FAB58BCB14EEB8012D387EB978"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0060-per-act-tonal-palettes"
+}
