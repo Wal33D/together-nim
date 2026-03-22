@@ -30,3 +30,5 @@ files.
 - `nim c src/together.nim` compiles without error.
 - `nim c -r tests/test_gamepad.nim` passes all tests.
 - No remaining use of `AXIS_DEADZONE` anywhere in the repo.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0093-sdl2-removal
