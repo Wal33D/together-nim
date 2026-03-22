@@ -34,3 +34,8 @@ Replace the SDL2 audio callback in `src/systems/audio.nim` with macOS AudioToolb
 - `make test` must still pass (tests compile without `-d:withAudio`)
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0039-coreaudio-backend
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Single-file change but requires precise Nim FFI bindings for AudioToolbox C types, correct AudioQueue triple-buffer management, and callback threading — likely needs 2 attempts to get buffer re-enqueueing and type declarations right.
