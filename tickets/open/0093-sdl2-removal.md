@@ -113,3 +113,34 @@ standard","inference_geo":"not_available"},"context_management":null},"parent_to
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 12s
+
+## Merge Queue Failure
+- Summary: Renamed AXIS_DEADZONE to AxisDeadzone in src/systems/gamepad.nim and tests/test_gamepad.nim to comply with AGENTS.md PascalCase constant convention. All tests pass, project compiles, no remaining references to the old name.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Already up to date.
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 81
+- coding_wall_seconds: 47
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 107327
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted trivial, actual was hard with 1 attempt(s) in 1m21s.
