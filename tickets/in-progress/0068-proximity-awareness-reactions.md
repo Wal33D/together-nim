@@ -36,3 +36,8 @@ Characters have `contentment: float` which currently only responds to exit proxi
 Move two characters within 80px: verify they lean slightly toward each other and eyes track toward each other. Move them apart: verify lean smoothly returns to 0. Test with 3+ characters: verify each faces the closest one.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0068-proximity-awareness-reactions
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Three-file change with well-specified proximity math, lerping, and renderer adjustments; logic is straightforward but touches game loop integration and eye-direction override which adds moderate complexity — one attempt expected.
