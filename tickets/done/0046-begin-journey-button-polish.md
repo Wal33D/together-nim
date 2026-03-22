@@ -75,3 +75,83 @@ Done. Changes in `src/systems/ui.nim`:
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 54s
+
+## Merge Queue Success
+- Summary: Added hover, press, and idle glow animations to the Begin Journey button in src/systems/ui.nim. Idle: pulsing glow halo using sin-driven alpha drawn before the button. Hover: tween scales button to 1.05x on enter, back to 1.0x on leave. Press: squash to 0.95x then elastic bounce back to 1.0x. All animations use the existing menuTweenPool from ticket 0043.\n
+### Quality Check Output
+```text
+[OK] vertical separation means no intersection
+
+[Suite] gravity
+  [OK] vy increases with gravity each frame
+  [OK] gravity accumulates over multiple frames
+  [OK] vy is clamped to MAX_FALL_SPEED
+
+[Suite] platform collision
+  [OK] character lands on platform from above
+  [OK] grounded is false when airborne
+  [OK] character does not pass through platform floor
+  [OK] horizontal movement is blocked by wall platform
+
+[Suite] applyJump
+  [OK] jump sets vy to JUMP_VELOCITY when grounded
+  [OK] jump does nothing when not grounded
+
+[Suite] hazard collision
+  [OK] character touching hazard is marked dead
+  [OK] character not touching hazard is not dead
+
+[Suite] exit detection
+  [OK] character in their exit zone is marked exited
+  [OK] character in another character's exit is not marked
+  [OK] character not in exit zone is not marked
+
+[Suite] button/door mechanics
+  [OK] grounded character on button opens matching door
+  [OK] heavy button only responds to Bruno
+  [OK] Bruno can press heavy button
+  [OK] door closes when character leaves button
+  [OK] closed door blocks character
+
+[Suite] wall jump (Cara)
+  [OK] Cara detects wall touch when hitting wall while airborne
+  [OK] Cara wall-slide caps vy at 120
+
+[Suite] moving platforms
+  [OK] moving platform position updates with time
+  [OK] moving platform ping-pongs at end
+  [OK] moving platform ping-pongs at start
+  [OK] character lands on moving platform
+  [OK] character rides moving platform horizontally
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns fullscreen false
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip fullscreen true
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] loadSave handles corrupted file gracefully
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 565
+- coding_wall_seconds: 124
+- test_wall_seconds: 11
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 247694
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: accurate
+- brief_summary: Predicted easy, actual was easy with 1 attempt(s) in 9m25s.
