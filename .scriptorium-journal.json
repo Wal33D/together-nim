@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0063",
+  "timestamp": "2026-03-22T07:38:52Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0063.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0063-character-character-collision.md\n**Ticket ID:** 0063\n**Branch:** scriptorium/ticket-0063\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0063-character-character-collision\n**Summary:** Add character-character AABB collision pass to updatePhysics(). After existing platform/door collision, iterates all unique character pairs (i < j), skips dying/respawning characters, computes penetration on each axis, and resolves with 50/50 push preferring vertical resolution (4px tolerance). Includes 4 unit tests covering horizontal separation, landing-on-top grounding, and dying/respawning skip.\n",
+      "contentHash": "8585C3FDB37BC2F320486B41A9E53100D185DA26"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0063"
+}
