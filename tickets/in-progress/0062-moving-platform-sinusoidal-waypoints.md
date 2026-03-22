@@ -63,3 +63,5 @@ In `src/systems/renderer.nim`, render small dots or tick marks along the travel 
 - `make test` passes (existing moving platform physics tests should still pass; update expected values if interpolation changes positions)
 - Manual: platforms move smoothly with gentle ease-in/ease-out at each endpoint instead of constant-speed linear motion
 - Multi-waypoint (add a test platform with 3+ waypoints to one level) works correctly
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0062-moving-platform-sinusoidal-waypoints
