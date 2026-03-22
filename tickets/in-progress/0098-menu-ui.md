@@ -24,3 +24,5 @@ var
   titleGlowHue: float = 0.0     # 0.0..1.0, wraps — driven by menuTime
   titleShimmerX: float = -1.0   # normalised 0..1, -1 = hidden
   titleShimmerTimer: float = 0.0
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0098-menu-ui
