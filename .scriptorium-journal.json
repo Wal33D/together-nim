@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0079",
+  "timestamp": "2026-03-22T09:03:31Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0079.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0079-settings-screen.md\n**Ticket ID:** 0079\n**Branch:** scriptorium/ticket-0079\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0079-settings-screen\n**Summary:** Add settings screen accessible from main menu (Esc or click \"Settings\") and pause menu (4th button). Three option rows: Window Size (4 presets cycled with Left/Right), Fullscreen (On/Off toggle), and VSync (On/Off toggle). Arrow keys navigate, Escape returns to previous screen. All preferences persist to save file. Changes span 6 files: constants.nim (WindowPresets array), game.nim (settings state + fields), save.nim (vsync persistence), ui.nim (settings rendering + pause/menu integration), renderer.nim (settings background), together.nim (input handling + settings application).\n",
+      "contentHash": "129E67DB8077E56F8F22C9BBD6ADA11C6C9BC966"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0079"
+}
