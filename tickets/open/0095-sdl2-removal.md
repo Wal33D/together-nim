@@ -48,3 +48,34 @@ All 23 tests pass.
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 38s
+
+## Merge Queue Failure
+- Summary: Export normalizeAxis (added `*` export marker) and added 6 unit tests covering min/max boundaries, near-zero midpoint, zero/negative span, and non-zero-based ranges.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Already up to date.
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 147
+- coding_wall_seconds: 83
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 138065
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 2m27s.
