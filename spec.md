@@ -141,6 +141,162 @@ The menu and UI are functional but ugly and static. They need:
 
 ---
 
+## Areas & Tickets (v0.4.0)
+
+Each ticket is independently mergeable and testable. Dependency arrows show required ordering; tickets without dependencies can be worked in parallel.
+
+### Area A — SDL2 Removal
+
+Goal: zero SDL2 dependency. Pure treeform stack + native macOS APIs.
+
+**A-01 · CoreAudio audio backend** `[critical]`
+Replace SDL2 audio callback in `systems/audio.nim` with macOS AudioQueue (AudioToolbox framework) via Nim `{.importc.}` / `{.header.}` FFI. Keep the existing procedural sine wave synthesis, envelope shaping, and 16-voice mixer unchanged. Maintain the `-d:withAudio` compile flag so test builds still get silent stubs. Deliverable: `playSound()`, `startMusic()`, `stopMusic()` work identically but through CoreAudio. Files: `systems/audio.nim`.
+
+**A-02 · IOKit gamepad backend** `[critical]`
+Replace SDL2 gamecontroller in `systems/gamepad.nim` with IOKit HID Manager (`IOHIDManager`) via Nim FFI. Preserve the existing button/axis mapping, 8000-unit deadzone, and `applyControllerSnapshot()` test interface. Hot-plug connect/disconnect callbacks. Files: `systems/gamepad.nim`.
+
+**A-03 · Replace SDL2 scancodes in input** `[critical]`
+`systems/input.nim` imports sdl2 only for SCANCODE constants. Replace with Windy `ButtonKey` equivalents (Windy already handles keyboard in `together.nim`). Remove the sdl2 import. Files: `systems/input.nim`.
+
+**A-04 · Purge SDL2 from project** `[critical]` · depends on: A-01, A-02, A-03
+Remove `import sdl2` and `sdl2.init()` from `together.nim`. Remove `requires "sdl2"` from `together.nimble`. Verify `nim c -d:release -d:withAudio src/together.nim` builds and runs with zero SDL2 references. Files: `together.nim`, `together.nimble`, `Makefile`.
+
+```
+A-01 ──┐
+A-02 ──┼── A-04
+A-03 ──┘
+```
+
+---
+
+### Area B — Menu & UI Overhaul
+
+Goal: every screen feels alive, animated, and polished. Silky + Boxy used to their full potential.
+
+**B-01 · Tween and easing infrastructure** `[critical]`
+Create `systems/animation.nim` with: easing functions (linear, ease-in-out-cubic, ease-out-elastic, ease-out-bounce), a `Tween` object (start/end value, duration, easing, callback), a `TweenPool` (max 64 active tweens), and `updateTweens(dt)`. This is the foundation for all UI motion. Files: new `systems/animation.nim`.
+
+**B-02 · Menu entrance animations** `[critical]` · depends on: B-01
+On entering menu state: title fades in (0.4s ease-out), character cards slide up from below with 80ms stagger (0.5s ease-out-cubic each), Begin Journey button scales from 0→1 (0.3s ease-out-elastic, 0.2s delay after last card). Files: `systems/ui.nim`.
+
+**B-03 · Character card breathing and glow** `[high]`
+Character spotlight cards get: subtle scale oscillation (±2%, 2s period, sine), color brightness pulse via Chroma (±10% lightness, offset per card), hover state with brighter glow ring (0.15s ease-in). Active card has persistent glow. Files: `systems/ui.nim`, `systems/renderer.nim`.
+
+**B-04 · Begin Journey button polish** `[high]` · depends on: B-01
+Glow halo behind button (additive blend, slow pulse). On hover: scale to 1.05 (0.15s). On press: squash to 0.95 vertically (0.05s), then bounce to 1.0 (0.2s ease-out-elastic). Subtle particle emission from button edges. Files: `systems/ui.nim`.
+
+**B-05 · Pause menu with background dim** `[high]` · depends on: B-01
+On pause: draw semi-transparent dark overlay (fade from 0→0.6 alpha, 0.2s). Pause modal slides down from top (0.25s ease-out-cubic). Resume/Restart/Menu buttons fade in with 50ms stagger. Match visual style of main menu panels. Files: `systems/ui.nim`, `systems/renderer.nim`.
+
+**B-06 · Level transition system** `[critical]` · depends on: B-01
+Add `TransitionState` to game: `none`, `fadeOut`, `fadeIn`. On level complete → next level: fade to character color (0.4s), swap level, fade from color (0.4s). On death: quick flash (0.1s white), then respawn. Replace all hard-cut state changes. Files: `game.nim`, `systems/renderer.nim`.
+
+**B-07 · Contextual HUD** `[medium]` · depends on: B-01
+HUD shows character info strip on character switch (slide-in, hold 2s, slide-out). Narration ribbon uses typewriter text reveal (40 chars/sec). Level indicator fades in on level start, fades out after 3s. Minimal persistent elements. Files: `systems/ui.nim`.
+
+**B-08 · Level select screen** `[medium]`
+New game state `levelSelect`. Grid or path layout showing levels 1-12 (unlocked based on save progress). Each cell: level number, act color, completion checkmark. Locked levels show as dim silhouettes. Keyboard/gamepad navigation. Select → start level. Files: `systems/ui.nim`, `game.nim`, `systems/save.nim`.
+
+```
+B-01 ──┬── B-02
+       ├── B-04
+       ├── B-05
+       ├── B-06
+       └── B-07
+
+B-03 (no deps)
+B-08 (no deps)
+```
+
+---
+
+### Area C — Visual Effects & Particle Juice
+
+Goal: every interaction has visual feedback. The game should feel alive.
+
+**C-01 · Character glow rendering** `[high]`
+Each character renders a soft color glow behind them: draw a larger, transparent, blurred rectangle (Pixie blur or scaled-up rect with low alpha) in character color. Active character glow radius is 1.5× others. Glow intensity pulses gently (sine, 3s period). Use additive blend mode. Files: `systems/renderer.nim`, `systems/render_backend.nim`.
+
+**C-02 · Enhanced parallax depth layers** `[high]`
+Add 2 more parallax layers to each backdrop theme: mid-ground silhouettes (trees/columns/rocks at 0.4× scroll speed) and near-ground detail (grass tufts/debris at 0.8× scroll speed). Per-act color palette via Chroma `mix()` for smooth act transitions. Files: `systems/backdrop.nim`.
+
+**C-03 · Jump burst particles** `[medium]`
+On jump: emit 6-8 particles downward from character feet. Fan angle 120°, velocity 80-150 px/s, life 0.3s. Color matches character with slight white tint. Double-jump burst is larger (10 particles, wider spread). Files: `systems/particles.nim`.
+
+**C-04 · Wall slide spark particles** `[medium]`
+When Cara is wall-sliding: emit 2 spark particles per frame from contact edge. Tiny (2-3px), bright white/yellow, life 0.15s, downward drift. Files: `systems/particles.nim`, `systems/physics.nim` (detect wall-slide state).
+
+**C-05 · Button activation shimmer** `[medium]`
+When a pressure plate activates: emit 12 particles in a ring burst. Color matches button/door link color. Particles rise slowly with slight outward drift, life 0.5s. Files: `systems/particles.nim`, `game.nim`.
+
+**C-06 · Exit beckoning particles** `[medium]`
+Exit zones continuously emit slow-drifting particles: 1 particle every 0.3s, character-colored, float upward (30 px/s), gentle sine drift on X, life 2s, fade out over final 0.5s. When character is nearby (<100px), emission rate doubles. Files: `systems/particles.nim`.
+
+**C-07 · Death dissolve and respawn reform** `[high]`
+On death: character fragments into 15-20 particles that burst outward from center, each a small rect in character color, with gravity. Takes 0.4s. On respawn: particles converge from random positions toward spawn point, reform into character shape over 0.3s. Character is invulnerable during reform. Files: `systems/particles.nim`, `systems/renderer.nim`, `game.nim`.
+
+**C-08 · Screen shake on death** `[medium]`
+On character death: camera offset impulse (±6px random, 0.25s duration, decay to zero). Use damped sine wave for natural shake feel. Don't shake during respawn animation. Files: `systems/camera.nim`.
+
+**C-09 · Character switch flourish** `[medium]`
+On switching active character: brief white flash ring expanding outward from new active character (0.2s, fade out). Outgoing character dims slightly (0.8 brightness, 0.3s). Play `soundCharSwitch`. Files: `systems/renderer.nim`, `systems/particles.nim`.
+
+**C-10 · Ambient lighting overlay** `[low]`
+Render a full-screen gradient overlay after world, before UI. Per-act color palette: Act 1 warm gold, Act 2 soft blue, Act 3 muted purple, Act 4 deep indigo, Act 5 white/prismatic. Vignette effect (darken edges). Use multiply or soft-light blend. Files: `systems/renderer.nim`, `systems/render_backend.nim`.
+
+```
+C-01 through C-10: all independent, no cross-dependencies
+(C-07 touches multiple files but is self-contained)
+```
+
+---
+
+### Area D — Audio & Gameplay Polish
+
+**D-01 · UI sound effects** `[medium]` · depends on: A-01
+Add procedural sounds: menu hover (200Hz click, 15ms), menu select (400→600Hz sweep, 40ms), menu back (300→200Hz sweep, 40ms), transition swoosh (white noise with bandpass sweep, 200ms). Files: `systems/audio.nim`.
+
+**D-02 · Per-act tonal palettes** `[medium]` · depends on: A-01
+Each act's ambient music uses different base frequencies/intervals: Act 1 C major (warm), Act 2 F major (flowing), Act 3 D minor (tense), Act 4 A minor (melancholy), Act 5 C major → open fifth (resolution). Files: `systems/audio.nim`, `constants.nim`.
+
+**D-03 · Control curve tuning** `[medium]`
+Review acceleration (currently instant?), add acceleration ramp (0→max in 0.08s), deceleration friction (stop in 0.05s), and air control damping (60% of ground accel). Make movement feel responsive but not twitchy. Files: `systems/physics.nim`, `constants.nim`.
+
+**D-04 · Moving platforms** `[medium]`
+Platform type with waypoints and speed. Smooth sinusoidal motion between points. Visual: subtle directional arrows or track marks. Characters ride platforms (add platform velocity to character). Collision: treat as moving AABB. Files: `entities/level.nim`, `systems/physics.nim`, `systems/levels.nim`, `systems/renderer.nim`.
+
+```
+D-01 ── A-01
+D-02 ── A-01
+D-03 (no deps)
+D-04 (no deps)
+```
+
+---
+
+### Suggested Work Order
+
+**Phase 1 — Foundation (parallel tracks):**
+- Track 1: A-01, A-02, A-03 → A-04 (SDL2 removal)
+- Track 2: B-01 (tween infrastructure)
+
+**Phase 2 — UI & Visuals (after Phase 1):**
+- B-02, B-06 (menu animations, level transitions — highest impact)
+- C-01, C-07 (character glow, death dissolve — most visible juice)
+- B-03, B-04, B-05 (remaining menu polish)
+
+**Phase 3 — Particle Juice (parallel with Phase 2):**
+- C-03, C-04, C-05, C-06 (all new particle types — independent)
+- C-08, C-09 (screen shake, switch flourish)
+
+**Phase 4 — Polish:**
+- B-07, B-08 (HUD, level select)
+- D-01, D-02 (audio evolution)
+- D-03, D-04 (gameplay feel)
+- C-02, C-10 (parallax depth, ambient lighting)
+
+---
+
 ## Game Mechanics
 
 ### Physics
