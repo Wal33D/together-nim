@@ -27,3 +27,5 @@ In `src/game.nim`, in the `Game* = object` block, add:
 
 ```nim
 prevFullGroup*: bool  # tracks fullGroup state for rising-edge detection
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0091-limbic-resonance
