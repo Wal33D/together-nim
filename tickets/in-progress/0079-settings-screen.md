@@ -132,3 +132,10 @@ ray with 4 size options: 800x500, 1120x700, 1440x900, 1920x1200
 ```text
 * — Added platform-specific `setVSync` proc (CGL on macOS, wglSwapIntervalEXT on Windows, glXSwapIntervalMESA on Linux); added `applySettingsChange` for window resize/fullscreen/VSync; added settings state input handling with Up/Down/Left/Right/Escape/Enter; Escape on main menu opens settings; synced fullscreen/vsync state between save data and game object; VSync applied on startup from saved preference","stop_reason":"end_turn","session_id":"fd12602a-3e5d-4ded-8717-18ef6e6224c0","total_cost_usd":3.176830000000002,"usage":{"input_tokens":54,"cache_creation_input_tokens":98366,"cache_read_input_tokens":4043795,"output_tokens":21595,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":98366,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":54,"outputTokens":21595,"cacheReadInputTokens":4043795,"cacheCreationInputTokens":98366,"webSearchRequests":0,"costUSD":3.176830000000002,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"ab1d7199-eefa-43d6-a2ab-00b5b7b4761a"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m14s
