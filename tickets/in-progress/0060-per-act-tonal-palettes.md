@@ -47,3 +47,5 @@ In `src/game.nim` or `src/systems/levels.nim`, on level load:
 ## Testing
 
 Play levels 1 and 7 back-to-back: music noticeably shifts tone between acts. Cross an act boundary mid-session: smooth 2–3s crossfade rather than an abrupt switch. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0060-per-act-tonal-palettes
