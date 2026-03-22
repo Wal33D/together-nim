@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0082-audio-gameplay",
+  "timestamp": "2026-03-22T21:59:46Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0082-audio-gameplay.md",
+      "destination": "tickets/in-progress/0082-audio-gameplay.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0082-audio-gameplay.md",
+      "content": "---\nid: \"0082\"\ntitle: \"Add moving platforms to select Act 4–5 levels\"\nfilename: \"0082-moving-platforms-acts4-5.md\"\narea: audio-gameplay\npriority: medium\nstatus: ready\n---\n\n**Area:** audio-gameplay\n\n## Context\n\nActs 4 and 5 (levels 16–30) contain no moving platforms. This ticket adds them to four strategically chosen levels across the final two acts, reinforcing theme escalation. The infrastructure is complete — see ticket 0081 for the data format.\n\n```nim\nmovingPlatforms: @[\n  MovingPlatform(\n    waypoints: @[(x: <startX>, y: <startY>), (x: <endX>, y: <endY>)],\n    width: <w>, height: 20.0, speed: <px/s>,\n    pingPong: true, forward: true,\n    x: <startX>, y: <startY>, prevX: <startX>, prevY: <startY>\n  ),\n],\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0082-audio-gameplay\n",
+      "contentHash": "389C2378517914DF39610D9F9993C5F866D88499"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0082-audio-gameplay"
+}
