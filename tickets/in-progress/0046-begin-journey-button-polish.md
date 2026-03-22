@@ -47,3 +47,8 @@ In `onComplete`, chain the bounce:
 Visual: idle button has a pulsing glow halo. Hover — scales up slightly. Click — squashes down then bounces back with elastic feel.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0046-begin-journey-button-polish
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Single-file change in ui.nim with well-specified tween calls and simple sine math; the tween API from dependency 0043 is already built, so this is mostly wiring up callbacks and adding a glow rect draw call.
