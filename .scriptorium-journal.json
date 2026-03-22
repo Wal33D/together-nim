@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0051-enhanced-parallax-depth",
+  "timestamp": "2026-03-22T04:15:29Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0051-enhanced-parallax-depth.md",
+      "destination": "tickets/in-progress/0051-enhanced-parallax-depth.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0051-enhanced-parallax-depth.md",
+      "content": "# Enhanced parallax depth layers\n\n**Area:** visual-effects\n\nAdd two new procedurally generated parallax layers to `src/systems/backdrop.nim` for mid-ground and near-ground depth.\n\n## What to do\n\nThe existing backdrop system has one parallax layer. Add two more:\n\n### Mid-ground silhouettes (0.4× scroll speed)\n\nProcedurally generated column shapes (rectangles of varying heights suggesting trees/columns/rocks):\n- Generate 8–12 silhouette rects per screen width at fixed X positions (seeded per act)\n- Heights: random 60–180px, widths: random 20–50px\n- Color: `chroma.darken(actColor, 0.4)` — dark shade of the act palette color\n- Scroll at 0.4× camera X offset\n\n### Near-ground detail (0.8× scroll speed)\n\nSmall rect clusters (grass tufts / debris):\n- Generate 20–30 small rects per screen width\n- Heights: 4–12px, widths: 6–20px\n- Positioned at ground level (bottom 15% of screen)\n- Color: slightly lighter than mid-ground: `chroma.lighten(actColor, 0.1)`\n- Scroll at 0.8× camera X offset\n\n### Per-act color palette\n\nUse chroma's `mix()` to derive act colors. Define act base colors as constants:\n- Act 1: warm amber `(220, 160, 60)`\n- Act 2: soft cyan `(80, 160, 200)`\n- Act 3: muted purple `(140, 100, 180)`\n- Act 4: deep indigo `(60, 60, 160)`\n- Act 5: near-white `(220, 220, 240)`\n\nLook up act from current level number (levels 1–6 = Act 1, 7–12 = Act 2, etc.) and apply to both new layers.\n\n### Act boundary transitions\n\nWhen crossing an act boundary, `mix()` the current and next act's color over a 2s window.\n\nUse chroma for all color operations. Use vmath's Vec2 for any position math.\n\n## Files\n\n`src/systems/backdrop.nim`\n\n## Testing\n\nVisual: play levels in different acts — distinct parallax depth (3 layers of parallax motion), with color changing per act. Cross an act boundary and verify smooth color blend in the background layers.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0051-enhanced-parallax-depth\n",
+      "contentHash": "EF2E58CA08F3C60ACCA5419AD83CB24563A9812A"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0051-enhanced-parallax-depth"
+}
