@@ -89,3 +89,77 @@ death triggers `screenEffects.triggerShake(camera, 4.0, 0.3)`, level complete tr
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 41s
+
+## Merge Queue Success
+- Summary: Created src/systems/screenEffects.nim with all three effects: triggerShake (delegates to camera), triggerFlash (fading color overlay), and vignetteActive (accessor for edge darkening). Wired shake on death (4px, 0.3s) and white flash on level complete (0.5s) through the new module. Flash renders at full alpha (255) in renderer. Added 10 tests covering all effects. All existing tests pass.\n
+### Quality Check Output
+```text
+ti-waypoint platform traverses segments
+
+[Suite] dying character physics
+  [OK] dying character skips gravity
+  [OK] dying character is invulnerable to hazards
+
+[Suite] character-character collision
+  [OK] overlapping characters are pushed apart horizontally
+  [OK] character lands on top of another character
+  [OK] dying characters are skipped in collision
+  [OK] respawning characters are skipped in collision
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns fullscreen false
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip fullscreen true
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 383
+- coding_wall_seconds: 183
+- test_wall_seconds: 1
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 489175
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: overestimated
+- brief_summary: Predicted medium, actual was easy with 1 attempt(s) in 6m23s.
