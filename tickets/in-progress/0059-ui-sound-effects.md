@@ -38,3 +38,5 @@ In `src/systems/ui.nim`:
 ## Testing
 
 Navigate menus: each directional move produces a quiet hover tick. Press Enter: ascending confirm tone. Press Escape: descending tone. Complete a level: swoosh sound plays as screen fades. Sounds are clean — no clicks or pops at start/end. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0059-ui-sound-effects
