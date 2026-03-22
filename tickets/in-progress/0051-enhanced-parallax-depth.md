@@ -49,3 +49,5 @@ Use chroma for all color operations. Use vmath's Vec2 for any position math.
 ## Testing
 
 Visual: play levels in different acts — distinct parallax depth (3 layers of parallax motion), with color changing per act. Cross an act boundary and verify smooth color blend in the background layers.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0051-enhanced-parallax-depth
