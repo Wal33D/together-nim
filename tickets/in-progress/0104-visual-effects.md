@@ -38,3 +38,8 @@ Follow existing `BackdropScene`/`BackdropTheme` naming patterns in the file. All
 Temporarily change `levelBackdropScene` to return `aetherPlane` for level 25, launch the game, and play level 25 to verify the sky looks bright and prismatic, distinct from `nightSky`.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0104-visual-effects
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 15
+- reasoning: Single-file change but requires adding cases in 7 different procs following existing BackdropScene patterns — straightforward pattern-following with moderate volume, one attempt expected.
