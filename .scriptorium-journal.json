@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0064-character-stacking-riding",
+  "timestamp": "2026-03-22T07:43:58Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0064-character-stacking-riding.md",
+      "destination": "tickets/in-progress/0064-character-stacking-riding.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0064-character-stacking-riding.md",
+      "content": "# Character stacking and riding\n\n**Area:** character-collision\n**Depends:** 0063\n\nAfter characters can collide (0063), make a character standing on another character ride that character when it moves.\n\n## What exists\n\nAfter 0063, characters can land on each other and `grounded` is set correctly. But a character standing on another character does not follow it when the base moves horizontally — there is no riding relationship tracked.\n\n## What to do\n\n**Add field to `Character`:**\n- `ridingCharacterId: int` — index into `game.characters` of the character being stood on; -1 means not riding anyone.\n\n**Detect riding relationships** (after the character-character collision pass in `updatePhysics()`):\n- Clear `ridingCharacterId = -1` for all characters each frame.\n- For each unique pair, a character is \"riding\" another when:\n  1. Its `grounded = true` (was pushed upward in the collision pass).\n  2. Its bottom edge (`y + height`) is within 2px of the other character's top edge (`y`).\n  3. Their horizontal extents overlap (`x < other.x + other.width` and `x + width > other.x`).\n- Set the upper character's `ridingCharacterId` to the lower character's index.\n\n**Carry riders:**\nAfter resolving physics for all characters, apply horizontal carry:\n- Process characters sorted by Y descending (highest Y = lowest on screen = base first).\n- For each character that moved horizontally this frame (|dx| > 0), find any character whose `ridingCharacterId` equals this character's index and apply the same dx to that rider.\n- This propagates up multi-level stacks: if Pip rides Luca who rides Bruno, moving Bruno → Luca dx applied, then Luca → Pip dx applied (because Luca's ridingCharacterId is now updated and Pip rides Luca).\n\n**Grounded state:** A character whose `ridingCharacterId != -1` is considered grounded (can jump, resets jump count).\n\n**Files:** `src/systems/physics.nim`, `src/entities/character.nim`\n\n## Testing\n\n`make test` — add unit tests:\n1. Stack Pip on Bruno, move Bruno right 50px this frame; verify Pip also moved right 50px and `ridingCharacterId` is set.\n2. Three-character stack (Pip on Luca on Bruno): move Bruno, verify all three move together.\n3. Pip on Bruno, Pip jumps: verify `ridingCharacterId` clears and Pip is no longer riding.\n4. Characters standing side-by-side (not on top): verify no riding relationship is set.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0064-character-stacking-riding\n",
+      "contentHash": "6E46CFCD4488D3C489FB321DA3BEC3E429A567C3"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0064-character-stacking-riding"
+}
