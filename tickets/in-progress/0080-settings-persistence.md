@@ -95,3 +95,10 @@ Done. Changes submitted for merge:
 ```text
 w fields) and applies sane defaults (preset 1, vsync on).\n- **`src/together.nim`**: Startup applies saved window preset (clamped, with screen-size fallback), sets `g.settingsWindowPreset` from saved data, and calls `saveWindowPreset()` immediately on settings change.\n- **`tests/test_save.nim`**: 10 tests covering defaults, round-trip, individual save procs, old-save migration, and corrupted file handling.","stop_reason":"end_turn","session_id":"de9a01c4-385b-4c2d-9883-a90ecdf0494f","total_cost_usd":0.6366089999999999,"usage":{"input_tokens":21,"cache_creation_input_tokens":34786,"cache_read_input_tokens":488233,"output_tokens":6999,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":34786,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":21,"outputTokens":6999,"cacheReadInputTokens":488233,"cacheCreationInputTokens":34786,"webSearchRequests":0,"costUSD":0.6366089999999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"5cc78a7f-8fd5-4df2-9de4-158b6553ba03"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m3s
