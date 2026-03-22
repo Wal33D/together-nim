@@ -140,3 +140,8 @@ Merge with strategy ort failed.
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 1m36s.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 15
+- reasoning: Code change is trivial (one export marker + 6 unit tests), but two prior attempts failed identically on a dirty-worktree merge conflict in gamepad.nim — the agent must stash or reconcile uncommitted local changes before merging, adding operational complexity beyond the simple code task.
