@@ -107,3 +107,8 @@ suite "proximity glow":
     check g.characters[1].glowGoldMix < 0.02
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0090-two-characters-300px-apart-well-beyond-proximityglowrange-120px
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file test addition with all test code provided verbatim in the ticket; only risk is minor compilation mismatches with field names or constructors requiring a quick fix attempt.
