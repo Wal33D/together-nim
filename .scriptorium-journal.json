@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0040",
+  "timestamp": "2026-03-22T04:00:43Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0040.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0040-iokit-gamepad-backend.md\n**Ticket ID:** 0040\n**Branch:** scriptorium/ticket-0040\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0040-iokit-gamepad-backend\n**Summary:** Replaced SDL2 game controller APIs (sdl2, sdl2/gamecontroller, sdl2/joystick) with IOKit HID Manager via Nim FFI in src/systems/gamepad.nim. Device connect/disconnect and input reading now use IOKit callbacks. Removed SDL2 imports from tests/test_gamepad.nim. All 17 gamepad tests pass. Pure-Nim game logic (button mapping, deadzone, d-pad/stick coexistence, applyControllerSnapshot test seam) preserved unchanged.\n",
+      "contentHash": "52147E2E4836CE6BC451A4E1949CD80C7B5A44A2"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0040"
+}
