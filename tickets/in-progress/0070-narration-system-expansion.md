@@ -34,3 +34,5 @@ Expand the narration model to support inter-level story beats, contextual trigge
 ## Testing
 
 Complete level 4; verify story-beat screen appears with typewriter text. Press space once: text completes instantly. Press space again: level 5 loads. Complete level 5: verify no story beat (no `interLevelNarration` on level 6 by default). `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0070-narration-system-expansion
