@@ -57,3 +57,5 @@ Draw: top-center briefly after level start.
 ## Testing
 
 Visual: switch characters — name strip slides in, holds, slides out. Start level with narration — typewriter reveal then fade. Level label appears and fades after 3s.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0049-contextual-hud
