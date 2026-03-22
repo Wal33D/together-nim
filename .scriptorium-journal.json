@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0032",
+  "timestamp": "2026-03-22T07:31:31Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0032.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0032-character-proximity.md\n**Ticket ID:** 0032\n**Branch:** scriptorium/ticket-0032\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0032-character-proximity\n**Summary:** Implement character proximity emotional system: characters build contentment when near each other (within 80px), decay contentment faster when far apart (>200px), track anticipation when moving toward others, sway more when lonely, display faint connection lines between close characters, and shift glow color toward warm yellow based on contentment. All 4 new proximity tests pass along with existing suite.\n",
+      "contentHash": "F9230A832CCC7503352B3907DC50384CB0EE9720"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0032"
+}
