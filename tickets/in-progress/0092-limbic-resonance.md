@@ -19,3 +19,5 @@ In `src/systems/renderer.nim` (lines 256–282), connection lines between nearby
 if dist < ProximityNear:
   let fade = uint8(15.0 + 5.0 * (1.0 - dist / ProximityNear))
   renderConnectionLine(...)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0092-limbic-resonance
