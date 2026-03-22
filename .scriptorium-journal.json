@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0033-scripted-moments",
+  "timestamp": "2026-03-22T07:26:41Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0033-scripted-moments.md",
+      "destination": "tickets/in-progress/0033-scripted-moments.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0033-scripted-moments.md",
+      "content": "# Implement scripted emotional moments\n\n**Area:** narration\n**Depends:** 0023\n\nAdd special scripted moments triggered by gameplay events:\n1. Level 7 (Bruno introduction): When Bruno first presses a button, all characters do a small celebration bounce (vy = -100 briefly)\n2. Level 13 (all 6 together): When the last character reaches their exit, trigger special narration: \"Together. Finally, together.\"\n3. Level 19 (Pip alone then reunion): When Pip reaches the other characters, trigger narration: \"They were waiting. They had always been waiting.\"\n4. Level 30 (finale): When all characters enter the single exit, hold for 2 seconds with screen slowly brightening before transitioning to credits\n5. Implement as a `checkScriptedMoments(game, level)` proc called after physics each frame\n6. Track which moments have triggered to avoid repeats (`triggeredMoments: set[int]`)\n\n## Acceptance criteria\n- At least 4 scripted moments trigger correctly\n- Moments enhance emotional experience\n- Don't re-trigger on replay\n- `make test` passes\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0033-scripted-moments\n",
+      "contentHash": "C71ED7287B1808C2B94798FC3A6346FA4EFBBCB7"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0033-scripted-moments"
+}
