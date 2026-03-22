@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0034",
+  "timestamp": "2026-03-22T07:47:15Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0034.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0034-screen-effects.md\n**Ticket ID:** 0034\n**Branch:** scriptorium/ticket-0034\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0034-screen-effects\n**Summary:** Created src/systems/screenEffects.nim with all three effects: triggerShake (delegates to camera), triggerFlash (fading color overlay), and vignetteActive (accessor for edge darkening). Wired shake on death (4px, 0.3s) and white flash on level complete (0.5s) through the new module. Flash renders at full alpha (255) in renderer. Added 10 tests covering all effects. All existing tests pass.\n",
+      "contentHash": "452850385BCC04FB2800FDA5987A6A931E4B8354"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0034"
+}
