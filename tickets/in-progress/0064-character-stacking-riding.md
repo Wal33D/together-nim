@@ -71,3 +71,34 @@ Done. Here's what was implemented:
 ```text
 izontal overlap\n3. Carries riders: processes characters sorted by Y descending (base first), propagating horizontal dx to riders — handles multi-level stacks naturally\n\n**`tests/test_physics.nim`** — 4 new tests:\n1. Pip on Bruno moves with Bruno\n2. Three-character stack (Pip→Luca→Bruno) moves together\n3. Jumping clears `ridingCharacterId`\n4. Side-by-side characters have no riding relationship","stop_reason":"end_turn","session_id":"613855a3-740f-47a4-bf91-00427340fedb","total_cost_usd":1.0428074999999999,"usage":{"input_tokens":23,"cache_creation_input_tokens":57444,"cache_read_input_tokens":964585,"output_tokens":8055,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":57444,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":23,"outputTokens":8055,"cacheReadInputTokens":964585,"cacheCreationInputTokens":57444,"webSearchRequests":0,"costUSD":1.0428074999999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"a8be63c3-9f51-467e-92a4-65bc6187d577"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 3m33s
+
+**Review Feedback:** ## Critical Bug: `prevX` snapshot is in the wrong position
+
+The `prevX` snapshot is taken **after** the per-character physics loop (line 261), which means it captures positions **after** characters have already applied their own velocity/input movement for this frame. As a result:
+
+```nim
+let dx = characters[idx].x - prevX[idx]
+```
+
+…only measures the delta from the **char-char collision pass**, which is near-zero for a vertical stack (Pip on top of Bruno is resolved vertically, not horizontally — Bruno's X doesn't change in the collision pass). So the carry never fires for the character's own movement.
+
+**To fix:** Move the `prevX` snapshot to before the per-character physics loop — immediately after `updateMovingPlatforms` — so that `dx` captures the character's full displacement this frame (own movement + collision resolution).
+
+## The tests silently mask this bug
+
+The tests start Bruno from rest (`vx = 0`, `inputDir = 1`) and run a single `FIXED_TIMESTEP`. In one frame:
+
+- `accel = 92.0 / 0.08 = 1150 px/s²`  
+- `vx = 1150 × (1/60) ≈ 19.2 px/s`  
+- `brunoDx = 19.2 × (1/60) ≈ 0.32 px`
+
+The check is `abs(pipDx - brunoDx) < 1.0`. Since `pipDx = 0` (carry never fired) and `brunoDx ≈ 0.32 px`, `0.32 < 1.0` — the test **passes despite the feature being broken**.
+
+**To fix the tests:** Either (a) pre-set a non-zero `vx` on Bruno (e.g. `chars[1].vx = 50.0`) so the displacement in one frame is clearly detectable, or (b) run multiple physics steps before checking, or (c) tighten the tolerance to something like `< 0.05`. The spirit of the test ("move Bruno right 50px") would be best served by using an initial velocity large enough to produce unambiguous displacement.
