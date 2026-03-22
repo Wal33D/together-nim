@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0088",
+  "timestamp": "2026-03-22T22:15:51Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0088.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0088-detect-new-proximity-contact.md\n**Ticket ID:** 0088\n**Branch:** scriptorium/ticket-0088\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0088-detect-new-proximity-contact\n**Summary:** Added prevProximityTarget field to Character and sparkle particle emission on first proximity contact. When proximityTarget transitions from -1 to a valid index, 5 warm sparkle particles burst from the midpoint between the two characters. Also added emitSparkle proc to the particle system.\n",
+      "contentHash": "AD0AE43E375089CE61F61F7693FE69C3BE4E59D6"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0088"
+}
