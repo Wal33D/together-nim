@@ -39,3 +39,8 @@ Use chroma's color utilities to pulse lightness:
 Visual: all cards gently breathe (scale + color pulse) with per-card timing offset. Hover/navigate to a card — glow ring appears. Active character card has a steady glow.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0045-character-card-breathing
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Single-file change in ui.nim but involves multiple interacting visual effects (scale breathing, HSL color pulse, hover glow with alpha ramp), per-card state management, and Chroma API integration — well-specified math reduces risk to one attempt.
