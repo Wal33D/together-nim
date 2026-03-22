@@ -19,3 +19,5 @@ Add a level select screen accessible from the menu:
 - Completed levels are visually distinct from locked ones
 - Can jump to any unlocked level
 - `make test` passes
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0030-level-select
