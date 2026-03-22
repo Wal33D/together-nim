@@ -20,3 +20,8 @@ Display a cinematic title card when transitioning between acts:
 - `make test` passes
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0029-act-title-cards
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Multi-file change adding a new GameState variant, act definition data, fade-in/out animation logic, and title card rendering — well-specified but touches state management, rendering, and level transition flow across 3-4 modules.
