@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0026",
+  "timestamp": "2026-03-22T18:17:15Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0026.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0026-levels-26-to-30.md\n**Ticket ID:** 0026\n**Branch:** scriptorium/ticket-0026\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0026-levels-26-to-30\n**Summary:** Add levels 26-30 completing the 30-level game. Level 26 \"Colors\" has color-zone platforms, Level 27 \"Shapes\" has varied platform widths, Level 28 \"Consciousness\" has a brain/heart-shaped layout, Level 29 \"Family\" is an intense cooperative challenge, and Level 30 \"Together\" has a single shared exit position for all 6 characters. Updated allLevels to 30 entries and fixed test assertion.\n",
+      "contentHash": "E14818A1F13C21C3D7319848F2E1316C1FDB6A0D"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0026"
+}
