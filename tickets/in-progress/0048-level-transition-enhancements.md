@@ -35,3 +35,8 @@ Verify no remaining instant state switches in `src/game.nim` for level-complete 
 - `make test` passes
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0048-level-transition-enhancements
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 15
+- reasoning: Builds on existing transition system from ticket 0043, requiring targeted changes in 2 files to swap transition color and add a chained death-flash tween — moderate logic but low integration risk with one attempt expected.
