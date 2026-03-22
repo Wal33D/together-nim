@@ -60,3 +60,8 @@ Verify Pip (fast, floaty), Bruno (slow, heavy), Cara (wall-jump), Luca, Mia, Fen
 - Jump and steer mid-air — less responsive than ground (60% accel), but still controllable
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0061-control-curve-tuning
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Two-file change with clearly specified constants and a straightforward velocity ramp replacement in physics update — minimal integration risk, one attempt expected.
