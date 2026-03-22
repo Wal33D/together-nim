@@ -29,3 +29,8 @@ var
   bgCharsInit: bool = false
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0097-menu-ui
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Requires new data structure, initialization, per-frame update loop with bounce physics, and Boxy-layer rendering across 1-2 files — straightforward but multi-component; one attempt expected.
