@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0092-limbic-resonance",
+  "timestamp": "2026-03-22T22:28:39Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0092-limbic-resonance.md",
+      "destination": "tickets/in-progress/0092-limbic-resonance.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0092-limbic-resonance.md",
+      "content": "---\nid: \"0089\"\ntitle: \"Extend connection line fade to glow proximity range\"\nfilename: \"0089-connection-line-fade-range.md\"\narea: limbic-resonance\n---\n\n**Area:** limbic-resonance\n\n## Goal\n\nExtend the connection line visual from its current hard cutoff at `ProximityNear` (80px) to a soft fade beginning at `ProximityGlowRange` (120px), so the visual proximity system feels continuous rather than abrupt.\n\n## Context\n\nIn `src/systems/renderer.nim` (lines 256–282), connection lines between nearby characters are drawn only when `dist < ProximityNear` (80px):\n\n```nim\nif dist < ProximityNear:\n  let fade = uint8(15.0 + 5.0 * (1.0 - dist / ProximityNear))\n  renderConnectionLine(...)\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0092-limbic-resonance\n",
+      "contentHash": "88760F2D7162636884F8BCCD28AF6B4192020463"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0092-limbic-resonance"
+}
