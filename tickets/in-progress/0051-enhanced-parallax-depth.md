@@ -75,3 +75,10 @@ Done. The implementation adds to `src/systems/backdrop.nim`:
 ```text
  seeded column rects per act, `chroma.darken(actColor, 0.4)`, scrolling at 0.4× camX\n- **`renderNearGroundDetail`** — 20-30 small rects in the bottom 15% of screen, `chroma.lighten(actColor, 0.1)`, scrolling at 0.8× camX\n- **Act boundary transitions** — `chroma.mix()` blends previous and current act colors over a 2-second window\n- Deterministic `seededVal` for procedural generation seeded per act","stop_reason":"end_turn","session_id":"ba9020d5-9833-4464-9417-04054dda1b4b","total_cost_usd":0.9379090000000001,"usage":{"input_tokens":19,"cache_creation_input_tokens":46436,"cache_read_input_tokens":620678,"output_tokens":13490,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":46436,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":19,"outputTokens":13490,"cacheReadInputTokens":620678,"cacheCreationInputTokens":46436,"webSearchRequests":0,"costUSD":0.9379090000000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"75c385af-1e04-4067-a9a7-14e66cc8fd42"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m6s
