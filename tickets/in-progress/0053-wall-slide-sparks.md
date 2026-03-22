@@ -59,3 +59,10 @@ Done. Changes across 3 files:
 ```text
 r`, initialized to `false`.\n- **`src/systems/particles.nim`** — Added `emitWallSpark` proc: 2 particles per call, color `(255, 255, 204)`, size 2–3px, lifetime 0.15s, downward drift at 120 px/s with ±15 px/s horizontal scatter.\n- **`src/game.nim`** — After physics update, sets `wallSliding` based on `wallTouching` + input direction toward wall, then calls `emitWallSpark` at the contact edge each frame while sliding.","stop_reason":"end_turn","session_id":"a1d6bc0d-1344-469b-ad2b-9525e40d1385","total_cost_usd":0.4434005,"usage":{"input_tokens":13,"cache_creation_input_tokens":31818,"cache_read_input_tokens":308746,"output_tokens":3604,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":31818,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":13,"outputTokens":3604,"cacheReadInputTokens":308746,"cacheCreationInputTokens":31818,"webSearchRequests":0,"costUSD":0.4434005,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"af63e307-934e-4b1b-ac69-1ca395624b02"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m22s
