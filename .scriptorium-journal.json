@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0052",
+  "timestamp": "2026-03-22T04:33:18Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0052.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0052-jump-burst-particles.md\n**Ticket ID:** 0052\n**Branch:** scriptorium/ticket-0052\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0052-jump-burst-particles\n**Summary:** Reworked emitJump to produce a downward-fanning burst (6-8 particles, 120° arc, 80-150 px/s, 0.3s fade, whitened color). Added emitDoubleJump (10 particles, 160° arc) for Pip's second jump. Updated game.nim caller to detect double-jump via jumpCount >= 2.\n",
+      "contentHash": "6171782A229544DB8EE2672722E8B9D446571B2F"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0052"
+}
