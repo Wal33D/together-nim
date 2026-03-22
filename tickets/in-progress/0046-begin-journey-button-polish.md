@@ -68,3 +68,10 @@ Done. Changes in `src/systems/ui.nim`:
 ```text
  with alpha `20 + 15 * sin(time * PI)` (2s period), rendered before the button itself.\n- **Hover scale**: Tweens `btnScale` to 1.05 on hover enter (easeIn, 0.15s) and back to 1.0 on leave (easeOutCubic, 0.15s). Combined with `menuButtonScale` for the entrance animation.\n- **Press bounce**: On click, squashes to 0.95 over 0.05s (linear), then chains an elastic bounce back to 1.0 over 0.2s (easeOutElastic).","stop_reason":"end_turn","session_id":"8be16f6a-8ccb-423e-b8c4-7e34a7415625","total_cost_usd":0.6782967499999999,"usage":{"input_tokens":23,"cache_creation_input_tokens":34115,"cache_read_input_tokens":665576,"output_tokens":5287,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":34115,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":23,"outputTokens":5287,"cacheReadInputTokens":665576,"cacheCreationInputTokens":34115,"webSearchRequests":0,"costUSD":0.6782967499999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"a6e154f4-f922-4240-822d-11ecfa2c3433"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 54s
