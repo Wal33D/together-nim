@@ -32,3 +32,8 @@ Remove `import sdl2` from `src/systems/input.nim` and replace SDL2 scancode cons
 - Manual: all keyboard controls work — movement (arrows/WASD), jump (space), character switch (1-6), pause (Esc), restart (R), fullscreen (F11)
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0041-replace-sdl2-scancodes
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 15
+- reasoning: Three-file mechanical refactor replacing SDL2 scancode constants with Windy Button equivalents in a tiny 56-line module, plus call-site and test updates; straightforward mapping but multi-file coordination needed, one attempt expected.
