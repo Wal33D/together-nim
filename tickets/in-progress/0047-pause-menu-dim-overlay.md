@@ -96,3 +96,8 @@ Similarly, `game.pauseDimAlpha` is only used in `renderPaused` (SDL layer), whic
 ## Minor: `pauseAnimActive` is never reset to false
 
 Once set to `true`, it stays true forever, causing `updateTweens` to be called every frame even after animations complete. Add a reset after the pool drains, or tie it to a completion callback. This is a minor inefficiency, not a correctness issue.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change (ui.nim, renderer.nim) with straightforward tween calls depending on existing B-01 infrastructure, but requires correct render ordering and staggered animation sequencing that may need visual iteration.
