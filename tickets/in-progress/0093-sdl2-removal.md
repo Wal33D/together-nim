@@ -32,3 +32,8 @@ files.
 - No remaining use of `AXIS_DEADZONE` anywhere in the repo.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0093-sdl2-removal
+
+## Prediction
+- predicted_difficulty: trivial
+- predicted_duration_minutes: 4
+- reasoning: Simple find-and-replace rename of a single constant across two files with no logic changes, guaranteed to succeed in one attempt.
