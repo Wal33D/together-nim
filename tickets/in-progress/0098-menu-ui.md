@@ -26,3 +26,8 @@ var
   titleShimmerTimer: float = 0.0
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0098-menu-ui
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file change in ui.nim with two distinct visual effects; glow hue cycling is straightforward chroma math, but the shimmer sweep requires Pixie image compositing with additive blending which adds moderate complexity and may need minor iteration.
