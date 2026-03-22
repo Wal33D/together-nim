@@ -19,3 +19,8 @@ drawFilledRect(renderer, cint(x), cint(y), cint(w), cint(h))
 drawFilledRect(renderer, cint(x - DEFAULT_WIDTH), cint(y), cint(w), cint(h))
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0106-visual-effects
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in backdrop.nim adding a duplicate draw call at a wrapped x-offset in two procs — straightforward, minimal logic, one attempt expected.
