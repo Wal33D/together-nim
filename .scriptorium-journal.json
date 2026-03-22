@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0089-precompute-pairwise-distances-reused-by-all-proximity-systems",
+  "timestamp": "2026-03-22T22:19:13Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0089-precompute-pairwise-distances-reused-by-all-proximity-systems.md",
+      "destination": "tickets/in-progress/0089-precompute-pairwise-distances-reused-by-all-proximity-systems.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0089-precompute-pairwise-distances-reused-by-all-proximity-systems.md",
+      "content": "---\nid: \"0086\"\ntitle: \"Unify proximity distance computation in game.nim\"\nfilename: \"0086-unify-proximity-matrix.md\"\narea: limbic-resonance\n---\n\n**Area:** limbic-resonance\n\n## Goal\n\nPrecompute a single distance matrix once per frame and reuse it across all proximity-driven systems (contentment, lean, glow, audio), eliminating the duplicate O(n²) loop.\n\n## Context\n\n`src/game.nim` currently runs the O(n²) character-distance calculation twice per update:\n\n1. **Lines 772–827** — proximity emotional system (contentment, lean, anticipation). Walks all character pairs using two nested loops, computing `sqrt(dx²+dy²)` each time.\n2. **Lines 829–890** — proximity glow blending. Repeats the same nested loops to compute `minDists[]` and `nearbyCounts[]`.\n\nThe area technical notes explicitly call for: \"Precompute a 6×6 distance matrix once per frame in game.nim (15 unique pairs). Store `minDistanceToAny: float` per character. Avoids duplicating distance math across renderer/audio systems.\"\n\n## What to do\n\nIn `src/game.nim`, in the `playing` state update block:\n\n1. Before both proximity loops, compute a distance matrix once:\n\n```nim\n# Precompute pairwise distances — reused by all proximity systems.\nlet n = game.characters.len\nvar distMatrix = newSeq[float](n * n)\nfor i in 0..<n:\n  for j in 0..<n:\n    if i == j:\n      distMatrix[i * n + j] = 0.0\n    elif i < j:\n      let ci = game.characters[i]\n      let cj = game.characters[j]\n      let dx = (cj.x + float(cj.width) * 0.5) - (ci.x + float(ci.width) * 0.5)\n      let dy = (cj.y + float(cj.height) * 0.5) - (ci.y + float(ci.height) * 0.5)\n      let d = sqrt(dx * dx + dy * dy)\n      distMatrix[i * n + j] = d\n      distMatrix[j * n + i] = d\n    # j > i: already filled from i < j pass\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0089-precompute-pairwise-distances-reused-by-all-proximity-systems\n",
+      "contentHash": "AF4712AC1F8DEB92CFDF0224C1FD031DE7172945"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0089-precompute-pairwise-distances-reused-by-all-proximity-systems"
+}
