@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0094-sdl2-removal",
+  "timestamp": "2026-03-22T22:29:53Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0094-sdl2-removal.md",
+      "destination": "tickets/in-progress/0094-sdl2-removal.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0094-sdl2-removal.md",
+      "content": "```markdown\n---\nid: \"0094\"\ntitle: \"Fix quoted import paths in test_gamepad.nim\"\nfilename: \"0094-fix-gamepad-test-imports.md\"\nstatus: ready\npriority: low\n---\n\n**Area:** sdl2-removal\n\n## Context\n\n`tests/test_gamepad.nim` imports project modules using quoted relative paths:\n\n```nim\nimport \"../src/game\"\nimport \"../src/constants\"\nimport \"../src/systems/gamepad\"\nimport \"../src/entities/character\"\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0094-sdl2-removal\n",
+      "contentHash": "7507426792AC8F8D902C7335CBB9B6D9CC03EB3E"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0094-sdl2-removal"
+}
