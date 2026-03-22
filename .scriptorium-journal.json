@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0104",
+  "timestamp": "2026-03-22T22:47:08Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0104.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0104-visual-effects.md\n**Ticket ID:** 0104\n**Branch:** scriptorium/ticket-0104\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0104-visual-effects\n**Summary:** Add aetherPlane BackdropScene for Act 5 (levels 25-30) with a bright near-white prismatic palette. Added cases in all 7 rendering procs (themeForScene, renderCelestialBody, renderStars, renderAurora, renderHorizonBands, renderMist, renderAmbientStrata) and updated levelBackdropScene to map levels 25-30 to the new scene. Includes test coverage.\n",
+      "contentHash": "1A64D98620F7FABE319A6F930C5E6D0190942A8C"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0104"
+}
