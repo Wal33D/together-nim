@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0024-levels-16-to-20",
+  "timestamp": "2026-03-22T06:27:17Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0024-levels-16-to-20.md",
+      "destination": "tickets/in-progress/0024-levels-16-to-20.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0024-levels-16-to-20.md",
+      "content": "# Add levels 16-20 (Act 4: Separation)\n\n**Area:** entities\n**Depends:** 0023\n\nLevel 16 \"Apart\" (All 6, split into two groups):\n- Level split by a wall. Characters 1-3 on left, 4-6 on right.\n- Each group must reach exits on their side independently.\n- Narration: \"For the first time, they couldn't see each other.\"\n\nLevel 17 \"Trust Fall\" (Pip + Bruno):\n- Bruno must stand on a button on faith — he can't see what it opens for Pip.\n- Pip's path is hidden behind a wall from Bruno's perspective.\n- Narration: \"Trust was not a feeling. Trust was a choice.\"\n\nLevel 18 \"Bridges\" (Luca + Cara + Felix):\n- Three characters must use each other as stepping stones (stand on buttons).\n- Chain of doors: each character opens the next character's path.\n- Narration: \"They were bridges for each other. They always had been.\"\n\nLevel 19 \"Missing\" (Pip alone, then rejoins):\n- Pip starts alone. Midway through, finds all other characters waiting.\n- Emotional beat — reunion after separation.\n- Narration: \"'Where were you?' Pip asked. 'Here,' said Bruno. 'Waiting.'\"\n\nLevel 20 \"Home\" (All 6):\n- Complex cooperative puzzle. All abilities needed.\n- Multiple buttons and doors in sequence.\n- Narration: \"Home was not a place. Home was who you were with.\"\n\n## Acceptance criteria\n- 5 new levels completing Act 4\n- Emotional narration for each level\n- allLevels updated (now 20 total)\n- `make test` passes\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0024-levels-16-to-20\n",
+      "contentHash": "F4A88D7C4274503036E0305249ADE679FC85CC46"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0024-levels-16-to-20"
+}
