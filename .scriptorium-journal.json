@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0086",
+  "timestamp": "2026-03-22T21:59:34Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0086.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0086-emotional-expression.md\n**Ticket ID:** 0086\n**Branch:** scriptorium/ticket-0086\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0086-emotional-expression\n**Summary:** Add smooth pupil revert on proximity loss (F-03). Added `pupilOffset` float field to Character, lerped toward the proximity target when near and smoothly reverted to facing direction over ~0.3s when the target leaves 80px range. The renderer thresholds the float into -1/0/+1 pixel offset instead of snapping.\n",
+      "contentHash": "4307CBCAF7D2E6C7CF43338E2D7387689DB0BFA7"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0086"
+}
