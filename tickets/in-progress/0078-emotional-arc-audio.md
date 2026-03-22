@@ -43,3 +43,8 @@ CharOscActConfigs*: array[5, CharOscillatorActConfig] = [
 Play through levels in different acts. Act 1 should feel sparse and lonely. Act 4 should have a slight dissonant quality when characters are separated. Act 5 should feel warm and resolved when all 6 are together. `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0078-emotional-arc-audio
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Three-file change with well-specified formulas and data structures; the dependent oscillator infrastructure already exists, so this is mostly wiring per-act config values into existing audio callbacks with low integration risk.
