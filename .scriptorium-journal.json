@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0056",
+  "timestamp": "2026-03-22T05:04:37Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0056.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0056-death-dissolve-respawn-reform.md\n**Ticket ID:** 0056\n**Branch:** scriptorium/ticket-0056\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0056-death-dissolve-respawn-reform\n**Summary:** Two-phase death/respawn animation: 0.4s dissolve (15-20 outward particles with gravity) followed by 0.3s reform (15-20 converging particles toward spawn). Character hidden and invulnerable during both phases. Added homing particle support, skip physics for dissolving/respawning characters, updated test.\n",
+      "contentHash": "A9712968F59B6399891B51558B626B5B102F0F96"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0056"
+}
