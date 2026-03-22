@@ -17,3 +17,5 @@ Use screen shake on death (4px, 0.3s), screen flash white on level complete (0.5
 - Vignette adds subtle depth
 - Effects triggered at correct moments
 - `make test` passes
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0034-screen-effects
