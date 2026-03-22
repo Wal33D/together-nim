@@ -45,3 +45,5 @@ In `onComplete`, chain the bounce:
 ## Testing
 
 Visual: idle button has a pulsing glow halo. Hover — scales up slightly. Click — squashes down then bounces back with elastic feel.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0046-begin-journey-button-polish

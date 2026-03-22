@@ -30,3 +30,5 @@ Remove `import sdl2` from `src/systems/input.nim` and replace SDL2 scancode cons
 
 - `make test` must pass
 - Manual: all keyboard controls work — movement (arrows/WASD), jump (space), character switch (1-6), pause (Esc), restart (R), fullscreen (F11)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0041-replace-sdl2-scancodes
