@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0062",
+  "timestamp": "2026-03-22T05:32:12Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0062.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0062-moving-platform-sinusoidal-waypoints.md\n**Ticket ID:** 0062\n**Branch:** scriptorium/ticket-0062\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0062-moving-platform-sinusoidal-waypoints\n**Summary:** Upgraded moving platforms from linear two-point ping-pong to sinusoidal interpolation with multi-waypoint support. Changed MovingPlatform type to use waypoints seq instead of startX/Y + endX/Y fields. Added sinusoidal ease (cos-based smooth accel/decel) in physics update. Updated all 5 levels with moving platforms to new format; level 9 uses 3 waypoints. Added directional indicator dots along waypoint paths in renderer. Migration constructor preserved for backward compatibility. All tests pass including new multi-waypoint test.\n",
+      "contentHash": "3F6F69A4DBCC84E453CEAD76B41B6D3D5261D389"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0062"
+}
