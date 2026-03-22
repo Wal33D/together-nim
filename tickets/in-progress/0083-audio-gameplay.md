@@ -76,3 +76,8 @@ check abs(chars[0].x - jumpX) < 1.0
 Since `vx == 0` and there is no horizontal input, an airborne character should not move horizontally at all. This assertion fails when platform displacement is incorrectly applied and passes when it is not.
 
 Test 2 is correct and needs no changes.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change appending two test cases to an existing suite with clear patterns to follow; the review feedback requires only tightening one assertion, which is a trivial fix — one attempt expected.
