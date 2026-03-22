@@ -32,3 +32,5 @@ Replace the SDL2 audio callback in `src/systems/audio.nim` with macOS AudioToolb
 - Run with audio: ambient music plays on startup; jump/land/death sounds fire
 - Build without flag: `nim c -d:release src/together.nim` — compiles silently without audio
 - `make test` must still pass (tests compile without `-d:withAudio`)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0039-coreaudio-backend

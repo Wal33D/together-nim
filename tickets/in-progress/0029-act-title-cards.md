@@ -18,3 +18,5 @@ Display a cinematic title card when transitioning between acts:
 - Smooth fade in/out transitions
 - Act names and numbers are correct
 - `make test` passes
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0029-act-title-cards
