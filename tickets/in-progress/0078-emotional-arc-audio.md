@@ -64,3 +64,32 @@ Done. Changes across three files:
 ```text
 dded `gCharOscActConfig` state and `setCharOscActConfig` proc. `setCharacterDistance` now applies `ampMultiplier` and config-driven on/off durations. `mixCharOscillators` uses config-driven intermittent cycle and applies `intervalShift` as a semitone frequency multiplier via `pow(2.0, shift / 12.0)`.\n- **`src/game.nim`**: `loadLevel` calls `setCharOscActConfig(CharOscActConfigs[ai])` after `setActPalette`.","stop_reason":"end_turn","session_id":"4a69ab78-215e-418d-b905-cca34a19aabd","total_cost_usd":0.8229230000000001,"usage":{"input_tokens":27,"cache_creation_input_tokens":35406,"cache_read_input_tokens":818701,"output_tokens":7686,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":35406,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":27,"outputTokens":7686,"cacheReadInputTokens":818701,"cacheCreationInputTokens":35406,"webSearchRequests":0,"costUSD":0.8229230000000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"6b256814-bf8f-4ff6-bba4-e70aa47611dd"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m2s
+
+**Review Feedback:** **Bug: `intervalShift` applied to all oscillators instead of Luca's only**
+
+In `src/systems/audio.nim` (`mixCharOscillators`), the interval shift is applied to every oscillator unconditionally:
+
+```nim
+# Apply interval shift (semitone offset for Luca in Act 4).
+if gCharOscActConfig.intervalShift != 0.0:
+  baseFreq *= pow(2.0, gCharOscActConfig.intervalShift / 12.0)
+```
+
+The comment correctly identifies the intent ("semitone offset for Luca in Act 4"), but there is no `idx == 1` guard, so all 6 oscillators shift together. When all voices shift by the same semitone, they remain in tune with each other — no dissonance is produced. The intended emotional effect for Act 4 (Luca's note clashing against the other 5 characters) is completely lost.
+
+**Fix:** restrict the shift to Luca's oscillator index (1):
+
+```nim
+# Apply interval shift to Luca only (Act 4 dissonance).
+if gCharOscActConfig.intervalShift != 0.0 and idx == 1:
+  baseFreq *= pow(2.0, gCharOscActConfig.intervalShift / 12.0)
+```
+
+Everything else (constants values, `setCharOscActConfig` proc, mutex protection, stub, `ampMultiplier` scaling, on/off duration logic, `game.nim` call site) is correct.
