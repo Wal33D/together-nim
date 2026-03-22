@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0051",
+  "timestamp": "2026-03-22T04:19:38Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0051.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0051-enhanced-parallax-depth.md\n**Ticket ID:** 0051\n**Branch:** scriptorium/ticket-0051\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0051-enhanced-parallax-depth\n**Summary:** Added two new procedurally generated parallax layers to backdrop.nim: mid-ground silhouettes (0.4x scroll, darkened act color, 8-12 column rects) and near-ground detail (0.8x scroll, lightened act color, 20-30 small rects in bottom 15%). Includes per-act color palette (5 acts mapped from level IDs) using chroma darken/lighten/mix, with smooth 2-second color blending at act boundaries.\n",
+      "contentHash": "922441710B1F2E08CFAA75927CD3B72153C05788"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0051"
+}
