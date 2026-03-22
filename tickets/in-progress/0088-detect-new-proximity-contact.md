@@ -33,3 +33,5 @@ if game.characters[i].proximityTarget >= 0 and
     emitSparkle(game.particles, midX, midY, sparkColor)
 
 game.characters[i].prevProximityTarget = game.characters[i].proximityTarget
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0088-detect-new-proximity-contact
