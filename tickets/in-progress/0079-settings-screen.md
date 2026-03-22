@@ -77,3 +77,36 @@ d submitted. Here's a summary of the changes:
 ```text
 src/systems/renderer.nim`** — Added `settings` case that renders appropriate background based on `previousState`\n- **`src/together.nim`** — Reordered procs for forward declaration; added `applySettingsChange` for window resize/fullscreen/VSync; added settings state input handling with Up/Down/Left/Right/Escape; Esc on main menu opens settings; synced fullscreen state between save data and game object","stop_reason":"end_turn","session_id":"8eddc347-a9e0-46b0-919c-a8193336dd47","total_cost_usd":4.658354999999999,"usage":{"input_tokens":86,"cache_creation_input_tokens":98960,"cache_read_input_tokens":6420250,"output_tokens":33172,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":98960,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":86,"outputTokens":33172,"cacheReadInputTokens":6420250,"cacheCreationInputTokens":98960,"webSearchRequests":0,"costUSD":4.658354999999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"afa37e12-5c9c-4254-940b-2b1e5bc66cc2"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m11s
+
+**Review Feedback:** **VSync toggle is non-functional — the core requirement is not implemented.**
+
+The ticket explicitly requires: *"On VSync toggle: call OpenGL swap interval. Windy may expose this; if not, use `wglSwapIntervalEXT`/`glXSwapIntervalEXT` directly."*
+
+Currently, `applySettingsChange` case 2 in `src/together.nim` only flips `game.vsyncEnabled` and calls `saveVsync()`, but never calls any swap interval function. Likewise, when the save data is loaded on startup (`g.vsyncEnabled = savedData.vsync`), the saved VSync preference is stored but never applied to the OpenGL context. The setting appears to work (displays On/Off, persists across restarts) but has zero effect on actual rendering.
+
+**Required fix:**
+
+1. **On toggle** — in `applySettingsChange` case 2, after setting `game.vsyncEnabled`, call the appropriate swap interval function:
+   ```nim
+   of 2:
+     game.vsyncEnabled = not game.vsyncEnabled
+     saveVsync(game.vsyncEnabled)
+     glSwapInterval(if game.vsyncEnabled: 1 else: 0)  # or platform-specific variant
+     playSound(soundMenuHover)
+   ```
+   On macOS, Windy may expose `window.vsync` or similar; check the Windy API first. If not, use `wglSwapIntervalEXT` (Windows) / `glXSwapIntervalEXT` (Linux) via OpenGL extensions already loaded by `loadExtensions()`.
+
+2. **On startup** — after `g.vsyncEnabled = savedData.vsync`, apply the saved value:
+   ```nim
+   glSwapInterval(if g.vsyncEnabled: 1 else: 0)
+   ```
+   This ensures the saved preference actually takes effect when the game launches.
+
+Everything else looks correct: the `settings` state, `previousState` tracking, three option rows, Back button, pause menu 4th button, main menu Settings link, window resize with content scale, fullscreen toggle reusing the existing proc, and save/load of all preferences.
