@@ -18,3 +18,5 @@ Characters should respond emotionally to nearby characters:
 - Connection lines appear between close characters
 - Emotional state affects visual rendering
 - `make test` passes
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0032-character-proximity
