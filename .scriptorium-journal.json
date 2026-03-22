@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0092",
+  "timestamp": "2026-03-22T22:29:57Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0092.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0092-limbic-resonance.md\n**Ticket ID:** 0092\n**Branch:** scriptorium/ticket-0092\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0092-limbic-resonance\n**Summary:** Extended connection line visibility from ProximityNear (80px) to ProximityGlowRange (120px) with a soft fade. Within 80px the existing alpha formula is unchanged; between 80–120px alpha fades linearly from 15 to 0, eliminating the hard visual cutoff.\n",
+      "contentHash": "B0FC246B7D6816104F23CF53AAA46F8C999A9AB2"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0092"
+}
