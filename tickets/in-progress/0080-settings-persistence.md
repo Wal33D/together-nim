@@ -51,3 +51,8 @@ if not save.vsync:
 Change window size and fullscreen settings in the settings screen, quit, restart — verify settings are preserved. Delete save file, restart — verify defaults (1120×700, no fullscreen, VSync on). Old save file with only `fullscreen` field — verify it loads correctly. `make test` passes (update save tests to use jsony).
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0080-settings-persistence
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 17
+- reasoning: Two-file change with json→jsony migration, SaveData extension, migration logic, and startup application; well-specified with code snippets but moderate integration risk around window sizing fallback and VSync platform calls.
