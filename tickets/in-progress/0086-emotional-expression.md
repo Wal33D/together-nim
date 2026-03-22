@@ -24,3 +24,8 @@ In `src/systems/renderer.nim`, replace the existing binary `pupilOffset: cint` l
 let pupilOffset: cint = if ch.pupilOffset >= 0.33: 1 elif ch.pupilOffset <= -0.33: -1 else: 0
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0086-emotional-expression
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 11
+- reasoning: Well-scoped 2-file change adding a float field and replacing a binary pupil offset with a lerp, following the same pattern already used by proximityLean — one attempt expected.
