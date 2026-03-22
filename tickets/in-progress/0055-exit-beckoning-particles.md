@@ -109,3 +109,10 @@ Done. Changes across 3 files:
 ```text
 articles with `fadeTime > 0` stay fully opaque until `life < fadeTime`, then fade linearly. Existing particles (`fadeTime: 0.0`) fall back to full-lifetime fade unchanged.\n\n- **`src/game.nim`**: Added `exitEmitTimers: seq[float]` to `Game`, initialized in `loadLevel`. Update loop accumulates `dt` per exit and emits a beckoning particle every 0.3s (halved to 0.15s when any character center is within 100px of exit center).","stop_reason":"end_turn","session_id":"fded95fe-3130-4d71-b0a4-ac7ea3be2699","total_cost_usd":0.86563775,"usage":{"input_tokens":24,"cache_creation_input_tokens":43475,"cache_read_input_tokens":853948,"output_tokens":6673,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":43475,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":24,"outputTokens":6673,"cacheReadInputTokens":853948,"cacheCreationInputTokens":43475,"webSearchRequests":0,"costUSD":0.86563775,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"2b2745a2-4653-4a0a-a70b-4f79444c205d"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 57s
