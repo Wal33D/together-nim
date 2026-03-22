@@ -36,3 +36,8 @@ Make character glows proximity-aware: glows expand and brighten when characters 
 Two characters far apart: glows are dim and small. Move them together: glows expand and brighten smoothly as they approach. All 6 together: warm gold tint appears, rich overlapping light. Separate them: glows smoothly shrink back. `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0076-proximity-glow-blending
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Three-file change with well-specified formulas and thresholds; moderate logic for proximity calculation, three-state lerp, and blow-out prevention, but the detailed spec and existing additive blending infrastructure reduce ambiguity to likely one attempt.
