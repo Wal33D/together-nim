@@ -36,3 +36,5 @@ Follow existing `BackdropScene`/`BackdropTheme` naming patterns in the file. All
 ## Testing
 
 Temporarily change `levelBackdropScene` to return `aetherPlane` for level 25, launch the game, and play level 25 to verify the sky looks bright and prismatic, distinct from `nightSky`.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0104-visual-effects
