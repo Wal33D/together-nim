@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0039",
+  "timestamp": "2026-03-22T03:36:09Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0039.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0039-coreaudio-backend.md\n**Ticket ID:** 0039\n**Branch:** scriptorium/ticket-0039\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0039-coreaudio-backend\n**Summary:** Replace SDL2 audio backend with macOS CoreAudio AudioQueue. Added minimal AudioToolbox FFI bindings (AudioQueueRef, AudioQueueBufferRef, AudioStreamBasicDescription, and the required AudioQueue procs). The AudioQueue callback uses triple-buffered output with a pthread mutex replacing SDL2's lockAudio/unlockAudio. All synthesis, mixer, envelope, and SoundKind code is unchanged. The -d:withAudio guard is preserved, and OSStatus codes replace sdl2.getError() in error paths.\n",
+      "contentHash": "15C9125E217491E02C203F2B4915AE9AC202DEA0"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0039"
+}
