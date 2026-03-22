@@ -39,3 +39,8 @@ In `src/game.nim` (or wherever jump events are dispatched), call `emitJump` or `
 - `make test` passes
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0052-jump-burst-particles
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change (particles.nim + game.nim) with well-specified particle math, extending an existing small system with new emitter procs and caller wiring — straightforward but requires coordinating spawn positions and fan angles correctly.
