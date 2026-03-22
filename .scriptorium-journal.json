@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0106",
+  "timestamp": "2026-03-22T22:54:00Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0106.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0106-visual-effects.md\n**Ticket ID:** 0106\n**Branch:** scriptorium/ticket-0106\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0106-visual-effects\n**Summary:** Draw each parallax shape at both x and x - DEFAULT_WIDTH in renderMidGroundSilhouettes and renderNearGroundDetail to eliminate visible gaps at screen edge wrap seams.\n",
+      "contentHash": "823D4B2D91078EA4C9851CF2E860B68E9FFC2810"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0106"
+}
