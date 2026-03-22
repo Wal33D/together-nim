@@ -79,3 +79,19 @@ All 11 save tests and the full test suite pass.
 - predicted_difficulty: medium
 - predicted_duration_minutes: 18
 - reasoning: Two-file change with json→jsony migration, SaveData extension, migration logic for old saves, and startup window-size application; well-specified with code snippets but moderate integration risk around window sizing fallback and platform-specific VSync handling.
+
+## Agent Run
+- Model: claude-opus-4-6\n- Backend: claude-code\n- Exit Code: 0\n- Attempt: 1\n- Attempt Count: 1\n- Timeout: none\n- Log File: /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0080-settings-persistence/.scriptorium/logs/0080/attempt-01.jsonl\n- Last Message File: /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0080-settings-persistence/.scriptorium/logs/0080/attempt-01.last_message.txt\n
+### Agent Last Message
+```text
+Done. Changes submitted for merge:
+
+- **`src/systems/save.nim`**: Added `windowPreset: int` to `SaveData`, `saveWindowPreset()` proc, and migration logic in `loadSave()` that detects old saves (missing new fields) and applies sane defaults (preset 1, vsync on).
+- **`src/together.nim`**: Startup applies saved window preset (clamped, with screen-size fallback), sets `g.settingsWindowPreset` from saved data, and calls `saveWindowPreset()` immediately on settings change.
+- **`tests/test_save.nim`**: 10 tests covering defaults, round-trip, individual save procs, old-save migration, and corrupted file handling.
+```
+
+### Agent Stdout Tail
+```text
+w fields) and applies sane defaults (preset 1, vsync on).\n- **`src/together.nim`**: Startup applies saved window preset (clamped, with screen-size fallback), sets `g.settingsWindowPreset` from saved data, and calls `saveWindowPreset()` immediately on settings change.\n- **`tests/test_save.nim`**: 10 tests covering defaults, round-trip, individual save procs, old-save migration, and corrupted file handling.","stop_reason":"end_turn","session_id":"de9a01c4-385b-4c2d-9883-a90ecdf0494f","total_cost_usd":0.6366089999999999,"usage":{"input_tokens":21,"cache_creation_input_tokens":34786,"cache_read_input_tokens":488233,"output_tokens":6999,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":34786,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":21,"outputTokens":6999,"cacheReadInputTokens":488233,"cacheCreationInputTokens":34786,"webSearchRequests":0,"costUSD":0.6366089999999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"5cc78a7f-8fd5-4df2-9de4-158b6553ba03"}
+```
