@@ -1,0 +1,29 @@
+{
+  "operation": "assign 0063-character-character-collision, 0066-character-faces",
+  "timestamp": "2026-03-22T07:36:11Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0063-character-character-collision.md",
+      "destination": "tickets/in-progress/0063-character-character-collision.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0063-character-character-collision.md",
+      "content": "# Character-character AABB collision\n\n**Area:** character-collision\n\nAdd a character-character collision pass to `updatePhysics()` so characters cannot pass through each other.\n\n## What exists\n\n`updatePhysics()` in `src/systems/physics.nim` resolves character-vs-platform collisions per character but has no character-character pass. Characters currently pass through each other.\n\nThe existing `intersects(a, b: Rect)` helper and `resolveCollision()` logic are reusable, but `resolveCollision` is written for one mutable character against a fixed rect — a new symmetric variant is needed.\n\n## What to do\n\nAfter the existing platform and moving-platform collision pass in `updatePhysics()`, add a character-character collision pass:\n\n- Iterate all unique pairs (i, j) where i < j (N*(N-1)/2 checks, max 15 for 6 characters).\n- Skip pairs where either character `isDying()` or `isRespawning()`.\n- Characters with `atExit = true` remain solid — do not skip them.\n- For each overlapping pair, compute penetration on each axis:\n  - `overlapX = min(a.x+a.w - b.x, b.x+b.w - a.x)`\n  - `overlapY = min(a.y+a.h - b.y, b.y+b.h - a.y)`\n- Prefer vertical resolution when `overlapY <= overlapX + 4.0` (4px tolerance): this makes characters land on top rather than slide sideways.\n- Push each character by half the penetration in opposite directions (50/50 split).\n- After vertical resolution upward: if a character was pushed up (its new y < old y), set `grounded = true`, `vy = 0`, `jumpCount = 0`, `coyoteTimer = 0`.\n- Iterate pairs in consistent order (by character index i < j) to avoid jitter.\n- One pass only — no iterative solver.\n\n**Files:** `src/systems/physics.nim`\n\n## Testing\n\n`make test` — add unit tests:\n1. Place two characters overlapping horizontally, run one physics step, verify they no longer intersect and are side by side.\n2. Place character A directly above character B with downward velocity; run one physics step; verify A lands on B (`grounded = true`), characters are no longer overlapping.\n3. Verify dying/respawning characters are skipped (no collision resolution applied to them).\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0063-character-character-collision\n",
+      "contentHash": "885378765DD01BD333B43957B3BB68A72BAF5197"
+    },
+    {
+      "action": "move",
+      "source": "tickets/open/0066-character-faces.md",
+      "destination": "tickets/in-progress/0066-character-faces.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0066-character-faces.md",
+      "content": "# Character faces\n\n**Area:** emotional-expression\n\nAdd tiny dot eyes and a subtle mouth to each character's rendered rectangle.\n\n## What exists\n\n`src/systems/renderer.nim` renders characters as solid filled colored rectangles with squash/stretch, glow, and contentment overlays. No facial features exist. Characters have `facingRight: bool` and `drawX()`, `drawY()`, `drawWidth()`, `drawHeight()` procs for squash/stretch-correct positions.\n\nChroma is available as a project dependency for color manipulation (darken, lighten, mix).\n\n## What to do\n\nIn the character render loop in `src/systems/renderer.nim`, after drawing the character body rect and before drawing the active border, add eye and mouth rendering. Use `drawFilledRect()` from `render_backend.nim`.\n\n**Eyes:**\n- Radius: `max(2, ch.width div 12)` (integer; 2px for small characters, 3px for Bruno).\n- A 2px-radius eye is approximated as a 4×4 filled rect; 3px as a 6×6 rect.\n- Horizontal separation: `ch.width / 3` between eye centers, centered on `drawX() + drawWidth() / 2`.\n- Vertical position: `drawY() + drawHeight() * 0.25`.\n- White fill, then a 1px smaller dark pupil rect offset 1px in the facing direction.\n- Pupil color: `(r: 30, g: 30, b: 30)`.\n\n**Mouth:**\n- Position: `drawY() + drawHeight() * 0.72`.\n- Width: `drawWidth() * 0.25`, height: 2px.\n- Center horizontally on the character.\n- Color: darken the character's color by 30% using Chroma's `darken()` on the ColorHSL representation, then convert back.\n- Default expression: flat horizontal line (neutral).\n\n**Depth order:** eyes and mouth render on top of the character body but under the active white border and glow. Insert them after the character body fill block, before `drawOutlineRect()`.\n\n**During death/respawn:** skip face rendering (the `continue` before decorations already handles this).\n\n**Files:** `src/systems/renderer.nim`\n\n## Testing\n\nVisual: all 6 characters show visible eyes and a mouth. Eyes shift direction when facing changes. Features scale with character size (Bruno has larger eyes than Cara). Squash/stretch deformation moves features with the character body.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0066-character-faces\n",
+      "contentHash": "B8D7B5BE84D45E8BFA219E04883DE4E13FC46F93"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0063-character-character-collision, 0066-character-faces"
+}
