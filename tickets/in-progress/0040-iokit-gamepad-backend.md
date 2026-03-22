@@ -39,3 +39,5 @@ Replace SDL2 game controller APIs in `src/systems/gamepad.nim` and `tests/test_g
 - Manual: connect Xbox/PS controller, verify button mapping (A=jump, B=restart, Start=pause, LB/RB=character switch)
 - Verify connect/disconnect does not crash
 - Verify d-pad and analog stick work without fighting each other
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0040-iokit-gamepad-backend
