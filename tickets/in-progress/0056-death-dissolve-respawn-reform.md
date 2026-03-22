@@ -87,3 +87,10 @@ All done. Here's a summary of the changes across 5 files:
 ```text
 ases (invulnerability).\n\n**`src/game.nim`** — Death handling now starts a dissolve phase instead of instant respawn. Timer ticking transitions dissolve→reform→visible. Added `emitRespawnParticles` helper.\n\n**`src/systems/renderer.nim`** — Skip character sprite rendering when `dissolving` or `respawning`.\n\n**`tests/test_game.nim`** — Updated death test to account for the two-phase timing.","stop_reason":"end_turn","session_id":"8cd91aa8-213c-4567-a611-3a78cc796dc8","total_cost_usd":1.6647030000000005,"usage":{"input_tokens":31,"cache_creation_input_tokens":79366,"cache_read_input_tokens":1812121,"output_tokens":10498,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":79366,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":31,"outputTokens":10498,"cacheReadInputTokens":1812121,"cacheCreationInputTokens":79366,"webSearchRequests":0,"costUSD":1.6647030000000005,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"59ab8248-9f23-41ce-91e3-9957851f96e2"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m18s
