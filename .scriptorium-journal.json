@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0028",
+  "timestamp": "2026-03-22T06:27:08Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0028.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0028-death-respawn-animation.md\n**Ticket ID:** 0028\n**Branch:** scriptorium/ticket-0028\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0028-death-respawn-animation\n**Summary:** Implement death/respawn visual effects: red flash (3x 50ms on/off), 8-10 particle burst, screen shake (4px, 300ms), and respawn fade-in (alpha 0→255 over 300ms). Added deathTimer, respawnTimer, deathFlashCount to Character. Characters non-interactive during animation. All 107 tests pass.\n",
+      "contentHash": "490F3F7AD0D5FEFFC2132B784F849758C44A4F6A"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0028"
+}
