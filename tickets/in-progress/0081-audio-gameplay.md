@@ -51,3 +51,27 @@ All physics tests pass. PR submitted to merge queue.
 ```text
 ":15,"result":"Done. Added moving platforms to levels 13–15:\n\n- **Level 13** — horizontal shuttle (speed 70, width 100) bridging the two gaps between ground sections\n- **Level 14** — platform (speed 55, width 90) over the second spike gap for safe crossing\n- **Level 15** — vertical elevator (speed 80, width 80) along the right side to help ascend the tower\n\nAll physics tests pass. PR submitted to merge queue.","stop_reason":"end_turn","session_id":"988a2e23-7f0f-4b1f-b42b-0b7558c8e65a","total_cost_usd":0.45691425,"usage":{"input_tokens":17,"cache_creation_input_tokens":25589,"cache_read_input_tokens":327396,"output_tokens":5328,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":25589,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":17,"outputTokens":5328,"cacheReadInputTokens":327396,"cacheCreationInputTokens":25589,"webSearchRequests":0,"costUSD":0.45691425,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"e6119d7e-3ae1-4df0-8fdc-b9bac5133663"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m27s
+
+**Review Feedback:** **Blocker: Compiled binary accidentally committed**
+
+`src/systems/levels` (a Mach-O 64-bit arm64 executable, mode 100755) was added to the repository alongside `src/systems/levels.nim`. This is a compiled Nim artifact that must not be tracked in git. Remove this file and ensure it (and similar build outputs) are covered by `.gitignore` before merging.
+
+---
+
+**Secondary: Level 14 moving platform may intersect the closed door**
+
+- Door: `x=540, width=20, y=380, height=80` → occupies x=540–560, y=380–460
+- Moving platform path: x=470→570 at y=430, height=20 → platform surface spans y=430–450
+
+The platform's travel path passes squarely through the door's bounding box when the door is closed. If the physics system resolves moving-platform vs door collisions, the platform may get stuck or behave unexpectedly before the button is pressed to open the door. Please verify the intended interaction: either the platform should start/end outside the door's x-range, or the design intent (platform blocked until door opens) should be confirmed and documented with a comment.
+
+---
+
+The `levels.nim` data additions for all three levels are otherwise correct: all fields match the required format, starting positions match waypoint[0], dimensions are within level bounds, and the pattern from levels 5/7/9 is followed faithfully.
