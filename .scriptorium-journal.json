@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0050-character-glow-rendering",
+  "timestamp": "2026-03-22T04:11:34Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0050-character-glow-rendering.md",
+      "destination": "tickets/in-progress/0050-character-glow-rendering.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0050-character-glow-rendering.md",
+      "content": "# Character glow rendering\n\n**Area:** visual-effects\n\nAdd a soft colored halo behind each character rect. Active characters glow brighter and larger.\n\n## What to do\n\nIn `src/systems/renderer.nim`, in the character render loop, draw a glow layer **before** the character body rect:\n\n```nim\nlet glowScale = if isActive: 2.7 else: 1.8\nlet glowAlpha = if isActive: 0.25 else: 0.15\nlet pulse = glowAlpha + 0.05 * sin(time * TWO_PI / 3.0)  # 3s period\nlet glowW = charW * glowScale\nlet glowH = charH * glowScale\nlet glowX = charX - (glowW - charW) / 2.0\nlet glowY = charY - (glowH - charH) / 2.0\n```\n\nDraw the glow rect using the character's color from `src/constants.nim` at `uint8(pulse * 255)` alpha.\n\nIf Boxy supports blend modes, use additive blending for the glow pass. Otherwise, draw multiple low-alpha overlapping rects (2–3 passes) to approximate the soft falloff.\n\nUse vmath's Vec2 for position math if needed. Character colors come from constants — do not hardcode hex values.\n\n## Files\n\n`src/systems/renderer.nim`, `src/systems/render_backend.nim` (if blend mode support needed)\n\n## Testing\n\nVisual: all 6 characters have a soft colored halo. The active character's halo is noticeably larger and brighter. Halo intensity slowly pulses (3s period). Switching active character moves the bright glow.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0050-character-glow-rendering\n",
+      "contentHash": "775E4ECC75DB564DC98D888912B912AE8C3EAF61"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0050-character-glow-rendering"
+}
