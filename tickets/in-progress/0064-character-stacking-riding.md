@@ -102,3 +102,8 @@ The tests start Bruno from rest (`vx = 0`, `inputDir = 1`) and run a single `FIX
 The check is `abs(pipDx - brunoDx) < 1.0`. Since `pipDx = 0` (carry never fired) and `brunoDx ≈ 0.32 px`, `0.32 < 1.0` — the test **passes despite the feature being broken**.
 
 **To fix the tests:** Either (a) pre-set a non-zero `vx` on Bruno (e.g. `chars[1].vx = 50.0`) so the displacement in one frame is clearly detectable, or (b) run multiple physics steps before checking, or (c) tighten the tolerance to something like `< 0.05`. The spirit of the test ("move Bruno right 50px") would be best served by using an initial velocity large enough to produce unambiguous displacement.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change with well-specified riding detection and carry propagation logic; existing moving-platform riding pattern to follow reduces risk, but multi-level stack propagation ordering and 4 unit tests add moderate complexity.
