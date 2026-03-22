@@ -105,3 +105,5 @@ suite "proximity glow":
 
     check g.characters[0].glowGoldMix < 0.02
     check g.characters[1].glowGoldMix < 0.02
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0090-two-characters-300px-apart-well-beyond-proximityglowrange-120px
