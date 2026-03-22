@@ -70,3 +70,83 @@ prevActive` and resets `active` each frame; marks buttons `active = true` when p
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 1m24s
+
+## Merge Queue Success
+- Summary: Added button activation shimmer particles. When a pressure plate transitions from inactive to active, a ring burst of 12 particles radiates outward from the plate center. Changes: added active/prevActive fields to Button type for edge detection, added emitButtonShimmer proc to particles.nim (12 particles at 30° increments, 60-100 px/s speed, 0.5s lifetime, 4-6px size), and wired up the activation edge detection in game.nim's update loop. All tests pass.\n
+### Quality Check Output
+```text
+[OK] vertical separation means no intersection
+
+[Suite] gravity
+  [OK] vy increases with gravity each frame
+  [OK] gravity accumulates over multiple frames
+  [OK] vy is clamped to MAX_FALL_SPEED
+
+[Suite] platform collision
+  [OK] character lands on platform from above
+  [OK] grounded is false when airborne
+  [OK] character does not pass through platform floor
+  [OK] horizontal movement is blocked by wall platform
+
+[Suite] applyJump
+  [OK] jump sets vy to JUMP_VELOCITY when grounded
+  [OK] jump does nothing when not grounded
+
+[Suite] hazard collision
+  [OK] character touching hazard is marked dead
+  [OK] character not touching hazard is not dead
+
+[Suite] exit detection
+  [OK] character in their exit zone is marked exited
+  [OK] character in another character's exit is not marked
+  [OK] character not in exit zone is not marked
+
+[Suite] button/door mechanics
+  [OK] grounded character on button opens matching door
+  [OK] heavy button only responds to Bruno
+  [OK] Bruno can press heavy button
+  [OK] door closes when character leaves button
+  [OK] closed door blocks character
+
+[Suite] wall jump (Cara)
+  [OK] Cara detects wall touch when hitting wall while airborne
+  [OK] Cara wall-slide caps vy at 120
+
+[Suite] moving platforms
+  [OK] moving platform position updates with time
+  [OK] moving platform ping-pongs at end
+  [OK] moving platform ping-pongs at start
+  [OK] character lands on moving platform
+  [OK] character rides moving platform horizontally
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns fullscreen false
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip fullscreen true
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] loadSave handles corrupted file gracefully
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 242
+- coding_wall_seconds: 149
+- test_wall_seconds: 1
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 304236
+
+## Post-Analysis
+- actual_difficulty: trivial
+- prediction_accuracy: overestimated
+- brief_summary: Predicted medium, actual was trivial with 1 attempt(s) in 4m2s.
