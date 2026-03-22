@@ -122,3 +122,10 @@ Done. Here's a summary of the changes across 2 files:
 ```text
 useExit`: fades overlay to 0 (0.15s linear), slides modal to -300 (0.15s easeIn), resets `pauseExiting` on completion\n- `renderPauseModal`: uses `pauseModalY` offset for all positions; buttons gated by their alpha values\n- `renderOverlay`: detects pause state transitions, updates pause tweens, and **renders exit animation overlay even after state leaves `paused`** — fixing the instant-cut bug from the previous review","stop_reason":"end_turn","session_id":"a3376762-80f1-4624-8186-124a6145a845","total_cost_usd":1.7353245,"usage":{"input_tokens":31,"cache_creation_input_tokens":69174,"cache_read_input_tokens":1526364,"output_tokens":21586,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":69174,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":31,"outputTokens":21586,"cacheReadInputTokens":1526364,"cacheCreationInputTokens":69174,"webSearchRequests":0,"costUSD":1.7353245,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"42e846ea-a243-4c29-9788-a56a6c2512d7"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 56s
