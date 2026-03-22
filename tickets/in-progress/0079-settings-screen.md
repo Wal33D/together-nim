@@ -51,3 +51,8 @@ WindowPresets*: array[4, tuple[w, h: int]] = [
 Open settings from main menu: verify all 3 options display. Change window size preset: verify window resizes. Toggle fullscreen: verify it works. Press Back: verify return to menu. Open settings from pause: verify return to pause after Back. Navigate with arrow keys: verify cursor moves correctly. `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0079-settings-screen
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Touches 4 files with new game state, full settings UI rendering, multi-directional input handling, platform-specific VSync control, and integration into both main menu and pause menu navigation cycles — likely needs 2 attempts due to UI/input integration risk.
