@@ -49,3 +49,8 @@ jsony handles missing fields with zero defaults, so old save files load correctl
 Complete level 1 under time target — verify time star. Complete without any death — verify no-death star. Collect the secret orb — verify secret star. Quit and reload — verify stars persisted. Start level 1 again and fail the time challenge — verify that star is not awarded but others can still be earned. `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0074-star-challenges
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Five-file change with well-specified additions (new type, level data for 15 levels, game state tracking, save migration from json to jsony, collectible rendering, and HUD display), moderate integration complexity but clear specs and code snippets reduce risk to one attempt.
