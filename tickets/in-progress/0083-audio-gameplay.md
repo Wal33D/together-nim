@@ -23,3 +23,8 @@ Append two new tests to the `"moving platforms"` suite in `tests/test_physics.ni
 ### Test 1: jumping off a moving platform stops rider displacement
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0083-audio-gameplay
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Appending two focused test cases to an existing test suite in a single file, with clear specifications and existing test patterns to follow — straightforward single-file change, one attempt expected.
