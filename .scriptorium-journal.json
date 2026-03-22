@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0056-death-dissolve-respawn-reform",
+  "timestamp": "2026-03-22T05:00:18Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0056-death-dissolve-respawn-reform.md",
+      "destination": "tickets/in-progress/0056-death-dissolve-respawn-reform.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0056-death-dissolve-respawn-reform.md",
+      "content": "# Death dissolve and respawn reform animation\n\n**Area:** visual-effects\n\nReplace the instant character death/respawn with a two-phase particle animation: dissolve on death, reform on respawn.\n\n## What to do\n\n### Character state additions\n\nAdd to the character type (wherever it lives, likely `src/entities/character.nim` or `src/game.nim`):\n```nim\nrespawning*: bool\nrespawnTimer*: float\ndissolving*: bool\ndissolveTimer*: float\n```\n\n### Phase 1 — Death dissolve (0.4s)\n\nWhen a character is marked dead:\n1. Set `dissolving = true`, `dissolveTimer = 0.4`\n2. Hide character sprite (skip drawing when `dissolving`)\n3. Emit 15–20 particles at character center via new `emitDeathDissolve` proc:\n   - Size: 4–8px per particle\n   - Color: character color\n   - Velocity: random outward direction, 100–250 px/s\n   - Subject to gravity: use existing gravity `280 px/s²` in particle update\n   - Lifetime: 0.4s\n4. After 0.4s (`dissolveTimer <= 0`): set `dissolving = false`, trigger respawn (move character to spawn point), start respawn reform\n\n### Phase 2 — Respawn reform (0.3s)\n\nOn respawn start:\n1. Set `respawning = true`, `respawnTimer = 0.3`\n2. Emit 15–20 particles scattered within 150px radius around spawn point via `emitRespawnReform` proc:\n   - Particles converge toward spawn center using lerp: `vx = (spawnX - p.x) * 3.0 * t²` per frame (t = elapsed/total), or approximate with strong homing velocity\n   - Color: character color\n   - Lifetime: 0.3s\n3. Character sprite hidden while `respawning = true`\n4. Character is invulnerable while `respawning` (skip hazard collision checks)\n5. After 0.3s: set `respawning = false`, character appears\n\n### New particle procs\n\nAdd to `src/systems/particles.nim`:\n- `emitDeathDissolve(system, x, y, color)` — 15–20 outward particles with gravity\n- `emitRespawnReform(system, spawnX, spawnY, color)` — 15–20 converging particles\n\nThe converging behavior can be implemented by setting `vx/vy` toward the target in the update loop (check for a `homing: bool` flag on `Particle`, or use a separate converging particle pool).\n\n## Files\n\n`src/systems/particles.nim`, `src/systems/renderer.nim`, `src/game.nim`\n\n## Testing\n\nDie on spikes: character vanishes, 15–20 particles burst outward and fall. Character reappears at spawn with particles converging. During the 0.3s reform, walk into spikes — character is invulnerable. `make test` passes.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0056-death-dissolve-respawn-reform\n",
+      "contentHash": "3E0994C14977D6BAB5BE7FD25572156B85D3DB4C"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0056-death-dissolve-respawn-reform"
+}
