@@ -19,3 +19,5 @@ Remove all remaining SDL2 references after the three backend replacements are co
 - `nim c -d:release src/together.nim` builds silently
 - `make test` passes with zero failures
 - `grep -r "sdl2" src/ tests/ together.nimble` returns no output
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0042-purge-sdl2
