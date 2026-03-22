@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0030",
+  "timestamp": "2026-03-22T18:06:03Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0030.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0030-level-select.md\n**Ticket ID:** 0030\n**Branch:** scriptorium/ticket-0030\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0030-level-select\n**Summary:** Add level select screen: new `levelSelect` GameState with 6-column grid grouped by act, menu updated with \"New Game\"/\"Level Select\" options, color-coded cells (locked/completed/current), arrow key + gamepad navigation, `highestCompletedLevel` persistence in save file, 16 new tests.\n",
+      "contentHash": "7EEE782BECF85538791BF26BBD3C44BE1FAD7E97"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0030"
+}
