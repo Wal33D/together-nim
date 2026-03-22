@@ -41,3 +41,5 @@ When game state is paused:
 ## Testing
 
 Visual: press Escape during gameplay — background dims smoothly, pause modal slides in from top, buttons fade in staggered. Press Escape again — modal slides back up, dim fades out.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0047-pause-menu-dim-overlay
