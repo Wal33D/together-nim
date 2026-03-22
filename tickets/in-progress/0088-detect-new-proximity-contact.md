@@ -35,3 +35,8 @@ if game.characters[i].proximityTarget >= 0 and
 game.characters[i].prevProximityTarget = game.characters[i].proximityTarget
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0088-detect-new-proximity-contact
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Two-file change with minimal logic — adds one field to Character and a small conditional block in the proximity loop using an already-existing emitSparkle function, with the exact code provided in the ticket.
