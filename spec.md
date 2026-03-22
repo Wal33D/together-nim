@@ -185,8 +185,8 @@ Character spotlight cards get: subtle scale oscillation (±2%, 2s period, sine),
 **B-04 · Begin Journey button polish** `[high]` · depends on: B-01
 Glow halo behind button (additive blend, slow pulse). On hover: scale to 1.05 (0.15s). On press: squash to 0.95 vertically (0.05s), then bounce to 1.0 (0.2s ease-out-elastic). Subtle particle emission from button edges. Files: `systems/ui.nim`.
 
-**B-05 · Pause menu with background dim** `[high]` · depends on: B-01
-On pause: draw semi-transparent dark overlay (fade from 0→0.6 alpha, 0.2s). Pause modal slides down from top (0.25s ease-out-cubic). Resume/Restart/Menu buttons fade in with 50ms stagger. Match visual style of main menu panels. Files: `systems/ui.nim`, `systems/renderer.nim`.
+**B-05 · Pause menu overhaul** `[critical]` · depends on: B-01
+Proper structure and alignment. On pause: draw semi-transparent dark overlay (fade from 0→0.6 alpha, 0.2s). Pause modal slides down from top (0.25s ease-out-cubic), perfectly centered. Four buttons stacked vertically with even spacing: Resume, Restart, Settings, Return to Menu. Each button: clean aligned rectangle with text, hover state (brighten + slight scale), press feedback (squash). Buttons fade in with 50ms stagger. Professional polish — this is the most-seen UI in the game. Files: `systems/ui.nim`, `systems/render_backend.nim`.
 
 **B-06 · Level transition system** `[critical]` · depends on: B-01
 Add `TransitionState` to game: `none`, `fadeOut`, `fadeIn`. On level complete → next level: fade to character color (0.4s), swap level, fade from color (0.4s). On death: quick flash (0.1s white), then respawn. Replace all hard-cut state changes. Files: `game.nim`, `systems/renderer.nim`.
@@ -274,25 +274,155 @@ D-04 (no deps)
 
 ---
 
+### Area E — Character-Character Collision
+
+Goal: characters are solid to each other. Stacking enables new vertical puzzles.
+
+**E-01 · Character-character AABB collision** `[critical]`
+After the platform collision pass in `systems/physics.nim`, add a character-character collision pass. For each pair of characters, check AABB overlap using bumpy. Resolve by pushing along the smallest penetration axis (prefer vertical resolution so characters land on top of each other rather than sliding sideways). Characters are solid rectangles — they cannot walk through one another. Files: `systems/physics.nim`.
+
+**E-02 · Stacking and riding** `[critical]` · depends on: E-01
+A character standing on top of another character is grounded (can jump again). When a character moves horizontally, add their velocity to any character riding on top. Detect "riding" via a thin downward raycast or overlap check each frame. Bruno (50x50) is the natural base. Pip (30x30) rides on top. Support multi-level stacks (3+ characters). Files: `systems/physics.nim`, `entities/character.nim`.
+
+**E-03 · Stacking puzzle levels** `[medium]` · depends on: E-02
+Add 2-3 levels in Acts 3-4 that require character stacking. At least one level needs Bruno as a stepping stone to reach a high platform. At least one requires a 3-character stack. Level design should teach the mechanic gradually. Files: `systems/levels.nim`.
+
+```
+E-01 ── E-02 ── E-03
+```
+
+---
+
+### Area F — Emotional Expression & Cuteness
+
+Goal: characters feel alive and adorable. Personality through animation.
+
+**F-01 · Character faces** `[high]`
+Add tiny dot eyes and subtle mouth to character rectangles. Eyes: 2 small filled circles (2-3px radius) positioned in the upper third of the rectangle. Mouth: thin arc or horizontal line in the lower third. Rendered via Pixie or directly in the render pass. Proportional to character size — Bruno's eyes are slightly larger, Pip's are tiny. Files: `systems/render_backend.nim`.
+
+**F-02 · Idle personality animations** `[high]`
+When a character is idle for >2s, play a personality-specific fidget animation. Pip: bounces in place (small hop). Luca: sways dreamily side-to-side. Bruno: shifts weight (subtle lean left/right). Cara: looks left then right (eyes shift). Felix: slow blink (eyes close briefly). Ivy: gentle breathing (height oscillation ±1px). Each loops on a staggered timer. Files: `systems/animation.nim`, `systems/render_backend.nim`.
+
+**F-03 · Proximity awareness reactions** `[medium]` · depends on: F-01
+Characters within 80px of another character react: lean 1-2px toward the nearest character, eyes look toward them, color brightens slightly via Chroma (+5% lightness). When multiple characters are nearby, face the closest. Revert smoothly over 0.3s when characters separate. Files: `systems/animation.nim`, `systems/render_backend.nim`.
+
+**F-04 · Happy bounce on level complete** `[medium]`
+When all characters reach their exits: each character does a happy bounce animation (small vertical hop with squash/stretch) with 100ms stagger before the level-complete transition fires. Eyes become happy arcs. Files: `systems/animation.nim`, `game.nim`.
+
+```
+F-01 ── F-03
+
+F-02 (no deps)
+F-04 (no deps)
+```
+
+---
+
+### Area G — Limbic Resonance
+
+Goal: proximity = warmth, separation = loneliness. Players feel the friendship through sight and sound.
+
+**G-01 · Proximity glow blending** `[high]` · depends on: C-01
+When two characters are within 120px, their glow auras overlap and blend to create warm combined light. Use additive color blending via Chroma `mix()`. Closer proximity = brighter, warmer overlap region. Fully separated characters have dim, thin glows (loneliness). All 6 together = rich, warm, overlapping light that fills the space. Files: `systems/render_backend.nim`.
+
+**G-02 · Harmonic proximity audio** `[high]` · depends on: A-01
+Each character maps to a note in a chord (e.g., Pip=C5, Luca=E4, Bruno=G3, Cara=B4, Felix=D4, Ivy=A4). When a character is alone on screen, their note plays thin and sparse (low amplitude, simple sine). As characters approach each other (<200px), harmonic layers blend in: 2 together = interval, 3 = triad, 6 = full warm chord. Amplitude scales inversely with distance. Use existing procedural synthesis with per-character oscillators. Files: `systems/audio.nim`, `constants.nim`.
+
+**G-03 · Emotional arc audio progression** `[medium]` · depends on: G-02
+Music evolves across acts to mirror the friendship arc. Act 1: isolated single notes, long silences (loneliness). Act 2: tentative intervals, two notes finding each other (curiosity). Act 3: triads, rhythmic confidence (friendship). Act 4: suspended/unresolved chords, notes pulling apart (separation anxiety). Act 5: full warm resolution, all notes together (coming home). Files: `systems/audio.nim`, `constants.nim`.
+
+```
+G-01 ── C-01
+G-02 ── A-01
+G-02 ── G-03
+```
+
+---
+
+### Area H — Friendship Narrative & Difficulty
+
+Goal: narration about finding your people. Difficulty that makes Act 5 earn its emotional payoff.
+
+**H-01 · Narration system expansion** `[high]`
+Expand narration beyond per-level text. Support: inter-level story beats (brief text shown between levels), character thought triggers (contextual text based on proximity/idle), first-meeting flags (track which characters have been introduced). Narration themes: isolation → curiosity → friendship → trust → unity. Files: `systems/ui.nim`, `entities/level.nim`.
+
+**H-02 · First-meeting moments** `[high]` · depends on: H-01, B-06
+When a new character appears for the first time (Luca in L2, Bruno in L4, Cara in L7, Felix in L13, Ivy in L14): brief gameplay pause, spotlight glow-in on the new character, introduction narration capturing their personality, then resume. These are the emotional anchors of the story. Each meeting should feel meaningful. Files: `systems/ui.nim`, `game.nim`, `systems/levels.nim`.
+
+**H-03 · Character thought bubbles** `[medium]` · depends on: H-01
+When two characters are idle and within 80px for >3s, show a small thought text above one of them. Context-sensitive to the pair: Pip near Bruno → "He's so big... I feel safe." Bruno near Pip → "Must be gentle. She's so small." 10-15 unique thoughts per character pair. Thoughts fade in/out gently. Files: `systems/ui.nim`, `entities/character.nim`.
+
+**H-04 · Act 5 homecoming narrative** `[high]` · depends on: H-01
+Act 5 narration theme: "coming home." Final level (L30): single shared exit for all 6 characters — they must arrive together. Narration builds to emotional climax about belonging, being seen, and finding your people. Post-completion: special ending screen with all characters together in warm overlapping glow, resolved music, fade to white. Make the player cry happy tears. Files: `systems/levels.nim`, `systems/ui.nim`, `game.nim`.
+
+**H-05 · Star challenges per level** `[medium]`
+Each level has 3 optional star challenges: time target (complete under X seconds — tuned per level), no deaths (complete without any character dying), secret (hidden collectible or hard-to-reach area per level). Stars tracked in save file and displayed on level select screen (B-08). Adds replayability and rewards mastery. Files: `systems/levels.nim`, `entities/level.nim`, `systems/save.nim`.
+
+**H-06 · Acts 3-5 difficulty design** `[high]` · depends on: E-02, D-04
+Acts 3-4 require real thought: tighter timing windows, precise jumps, puzzles requiring characters used in specific sequence, stacking mechanics. Act 5 is genuinely hard but fair — complex multi-character cooperation where every character's ability matters. Design notes per act: Act 3 teaches stacking and moving platforms under pressure. Act 4 separates characters across the level — trust the team. Act 5 demands mastery of every mechanic simultaneously. Files: `systems/levels.nim`.
+
+```
+H-01 ──┬── H-02
+       ├── H-03
+       └── H-04
+
+H-02 ── B-06
+H-05 (no deps)
+H-06 ── E-02, D-04
+```
+
+---
+
+### Area I — Settings & Resolution
+
+Goal: professional settings experience. Real game feel.
+
+**I-01 · Settings screen** `[high]`
+New game state `settings`, accessible from both main menu and pause menu. Clean layout: title "Settings" at top, options listed vertically with labels left-aligned and controls right-aligned. Window size presets: 800x500, 1120x700, 1440x900, 1920x1200. Fullscreen toggle. VSync toggle. Each option: keyboard/gamepad navigable, hover highlight, left/right to change value. Back button returns to previous screen. Files: `systems/ui.nim`, `game.nim`.
+
+**I-02 · Settings persistence and application** `[medium]` · depends on: I-01
+Persist resolution, fullscreen, and vsync to the JSON save file. On startup: read preferences and apply. Window resize via Windy API for presets. Fullscreen toggle via existing Windy pseudo-fullscreen. VSync toggle via OpenGL swap interval. If saved resolution is unavailable, fall back to 1120x700. Files: `systems/save.nim`, `together.nim`.
+
+```
+I-01 ── I-02
+```
+
+---
+
 ### Suggested Work Order
 
 **Phase 1 — Foundation (parallel tracks):**
 - Track 1: A-01, A-02, A-03 → A-04 (SDL2 removal)
 - Track 2: B-01 (tween infrastructure)
+- Track 3: E-01, E-02 (character-character collision — foundational mechanic)
 
-**Phase 2 — UI & Visuals (after Phase 1):**
+**Phase 2 — Core Systems (after Phase 1):**
 - B-02, B-06 (menu animations, level transitions — highest impact)
-- C-01, C-07 (character glow, death dissolve — most visible juice)
-- B-03, B-04, B-05 (remaining menu polish)
+- B-05 (pause menu overhaul — most-seen UI)
+- C-01 (character glow rendering — needed for G-01)
+- F-01 (character faces — small but transformative)
 
-**Phase 3 — Particle Juice (parallel with Phase 2):**
-- C-03, C-04, C-05, C-06 (all new particle types — independent)
-- C-08, C-09 (screen shake, switch flourish)
+**Phase 3 — Emotional Layer (after Phase 2):**
+- G-01 (proximity glow blending)
+- G-02, G-03 (harmonic proximity audio, emotional arc)
+- F-02, F-03, F-04 (idle animations, proximity awareness, happy bounce)
+- H-01, H-02 (narration expansion, first-meeting moments)
 
-**Phase 4 — Polish:**
-- B-07, B-08 (HUD, level select)
-- D-01, D-02 (audio evolution)
-- D-03, D-04 (gameplay feel)
+**Phase 4 — Visual Juice (parallel with Phase 3):**
+- C-03, C-04, C-05, C-06 (particle types — all independent)
+- C-07, C-08, C-09 (death dissolve, screen shake, switch flourish)
+- B-03, B-04 (card breathing, button polish)
+
+**Phase 5 — Settings & Campaign:**
+- I-01, I-02 (settings screen, persistence)
+- B-07, B-08 (contextual HUD, level select)
+- H-05 (star challenges)
+- D-01, D-02 (UI sounds, tonal palettes)
+
+**Phase 6 — Campaign Completion & Polish:**
+- H-03, H-04 (thought bubbles, Act 5 homecoming)
+- H-06, E-03 (difficulty design, stacking levels)
+- D-03, D-04 (control curves, moving platforms)
 - C-02, C-10 (parallax depth, ambient lighting)
 
 ---
@@ -304,6 +434,9 @@ D-04 (no deps)
 - Jump velocity: -450 px/s
 - AABB collision for all entities
 - Time scale: 0.83 (contemplative feel)
+
+### Character-Character Collision
+Characters are solid AABB rectangles that collide with each other like platforms — they cannot walk through one another. After the platform collision pass in `physics.nim`, a character-character collision pass checks each pair for AABB overlap and resolves by pushing along the smallest penetration axis. A character standing on top of another is grounded (can jump). A moving character carries any riders on top. This enables stacking: Bruno (50x50) becomes a stepping stone, Pip (30x30) rides on top. Multi-character stacks unlock vertical reach for harder puzzles in Acts 3-5.
 
 ### Per-Character Physics
 - **Pip** — double jump allowed once mid-air
@@ -320,6 +453,7 @@ D-04 (no deps)
 - **Exits** — per-character zones; all characters must reach their exit to complete a level
 - **Hazards (spikes)** — kill on contact; respawn character at level start
 - **Moving platforms** — introduced in Act 3
+- **Star challenges** — 3 optional stars per level: time target (complete under X seconds), no deaths (no character dies), secret (hidden collectible or hard-to-reach area)
 
 ---
 
@@ -327,11 +461,11 @@ D-04 (no deps)
 
 | Act | Levels | Title | Focus |
 |-----|--------|-------|-------|
-| 1 | 1-6 | Awakening | Introduce Pip alone, then Luca, then Bruno. Simple platforming. |
-| 2 | 7-12 | Belonging | Add Cara. Multi-character cooperation with buttons and doors. |
-| 3 | 13-18 | Challenge | Add Felix and Ivy. Hazards, moving platforms, harder puzzles. |
-| 4 | 19-24 | Separation | Split paths requiring trust. Characters separated across the level. |
-| 5 | 25-30 | Transcendence | All 6 characters. Complex cooperation. Final level: one exit for all. |
+| 1 | 1-6 | Awakening | Introduce Pip alone, then Luca, then Bruno. Tutorial pace. First-meeting moments for each new character. |
+| 2 | 7-12 | Belonging | Add Cara. Multi-character cooperation with buttons and doors. Friendship forming. Gentle teamwork. |
+| 3 | 13-18 | Challenge | Add Felix and Ivy. Tighter timing, precise jumps, stacking puzzles requiring all available characters. Real challenge begins. |
+| 4 | 19-24 | Separation | Split paths requiring trust. Characters separated. Puzzles require all 6 in sequence. Difficulty ramps hard. |
+| 5 | 25-30 | Transcendence | All 6 characters. Genuinely hard but fair. Complex multi-character sequences. Final level: one shared exit. Coming home. |
 
 ---
 
@@ -349,6 +483,10 @@ D-04 (no deps)
 - **Treeform ecosystem first** — use Windy, Boxy, Silky, Pixie, Chroma, vmath, bumpy. No SDL2.
 - **Beautiful and emotional** — every visual and audio detail should serve the mood
 - **Juice everywhere** — animations, particles, transitions, feedback on every interaction
+- **Friendship is the mechanic** — proximity = warmth, separation = loneliness. Cooperation isn't just puzzle design, it's the emotional core
+- **Cuteness through minimalism** — tiny dot eyes, subtle mouths, personality fidgets. Rectangles that feel alive without being over-designed
+- **Limbic resonance** — overlapping glows, harmonic layers, warmth that players feel before they understand why
+- **Earn the tears** — Act 5's emotional payoff requires real difficulty in Acts 3-4. Hard but fair. The reunion means more when it was hard to get there
 - **Small mergeable tickets** — each change should be independently testable and shippable
 - **Performance matters** — 60fps minimum, batched rendering, no allocations in hot loops
 - **Accessibility** — colorblind support, keyboard-first UI, clear visual language
