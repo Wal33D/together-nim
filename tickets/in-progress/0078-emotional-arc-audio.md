@@ -93,3 +93,8 @@ if gCharOscActConfig.intervalShift != 0.0 and idx == 1:
 ```
 
 Everything else (constants values, `setCharOscActConfig` proc, mutex protection, stub, `ampMultiplier` scaling, on/off duration logic, `game.nim` call site) is correct.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Three-file change with well-specified formulas and data structures; the dependent oscillator infrastructure already exists, so this is mostly wiring per-act config values into existing audio callbacks with low integration risk.
