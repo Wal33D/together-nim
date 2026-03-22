@@ -39,3 +39,5 @@ After resolving physics for all characters, apply horizontal carry:
 2. Three-character stack (Pip on Luca on Bruno): move Bruno, verify all three move together.
 3. Pip on Bruno, Pip jumps: verify `ridingCharacterId` clears and Pip is no longer riding.
 4. Characters standing side-by-side (not on top): verify no riding relationship is set.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0064-character-stacking-riding
