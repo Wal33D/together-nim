@@ -41,3 +41,8 @@ Replace SDL2 game controller APIs in `src/systems/gamepad.nim` and `tests/test_g
 - Verify d-pad and analog stick work without fighting each other
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0040-iokit-gamepad-backend
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Replacing SDL2 gamepad with IOKit HID Manager requires extensive platform-specific FFI declarations, multiple C callback implementations with correct interop signatures, and non-trivial HID value interpretation (hat switches, axis ranges, usage pages) across 2 files — likely needs 2+ attempts due to FFI subtleties and hardware-dependent integration risk.
