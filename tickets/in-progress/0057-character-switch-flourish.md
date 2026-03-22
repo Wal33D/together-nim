@@ -71,3 +71,10 @@ Done. Changes across three files:
 ```text
 haracterIndex` fields to `Game`. Both `selectActiveCharacter` and `cycleActiveCharacter` now emit the white ring, set the dim timer to 0.3s, and play `soundCharSwitch`. The dim timer decrements each frame in the `playing` update.\n- **renderer.nim**: Ring particles render as expanding rect outlines (1x→2x) with fading alpha after the character loop. A dark overlay dims the previous character while `charDimTimer > 0`.","stop_reason":"end_turn","session_id":"13f54103-702a-4dcb-9737-da952c6ea975","total_cost_usd":1.34761525,"usage":{"input_tokens":23,"cache_creation_input_tokens":71501,"cache_read_input_tokens":1235538,"output_tokens":11314,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":71501,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":23,"outputTokens":11314,"cacheReadInputTokens":1235538,"cacheCreationInputTokens":71501,"webSearchRequests":0,"costUSD":1.34761525,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"bb989633-869e-47c9-9969-e9bb8c2fd5c4"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 49s
