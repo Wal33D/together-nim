@@ -93,10 +93,12 @@ Replace with:
 Goal: zero SDL2 dependency. Pure treeform stack + native macOS APIs.
 
 #### 2. MENU AND UI OVERHAUL (Critical)
-The menu and UI are functional but ugly and static. They need:
+The menu and UI are functional but flat and lifeless. They need a complete emotional overhaul — Thomas Was Alone quality, minimalist but emotionally resonant:
+- **Main menu atmosphere** — animated background with characters bouncing playfully, beautiful title with glow/shimmer, warm inviting feel about friendship
+- **Proper menu structure** — New Game, Continue (with progress), Settings, Credits. Not just a single button.
+- **Character presence** — prominent character cards with personality, breathing animations, hover details
+- **Particles and warmth** — subtle ambient particles, soft glows, warm color palette that says "come play with us"
 - **Smooth animations** — fade-ins, slide transitions, eased motion on every state change
-- **Character spotlight** — the 6 character cards should feel alive (subtle breathing, color pulse, hover glow)
-- **Begin Journey button** — needs visual weight, press feedback, glow effect
 - **Pause menu** — styled to match, with blur/dim background effect
 - **Level transitions** — cinematic fade/wipe between levels, not hard cuts
 - **HUD** — minimal, elegant, unobtrusive. Show info contextually.
@@ -176,14 +178,30 @@ Goal: every screen feels alive, animated, and polished. Silky + Boxy used to the
 **B-01 · Tween and easing infrastructure** `[critical]`
 Create `systems/animation.nim` with: easing functions (linear, ease-in-out-cubic, ease-out-elastic, ease-out-bounce), a `Tween` object (start/end value, duration, easing, callback), a `TweenPool` (max 64 active tweens), and `updateTweens(dt)`. This is the foundation for all UI motion. Files: new `systems/animation.nim`.
 
-**B-02 · Menu entrance animations** `[critical]` · depends on: B-01
-On entering menu state: title fades in (0.4s ease-out), character cards slide up from below with 80ms stagger (0.5s ease-out-cubic each), Begin Journey button scales from 0→1 (0.3s ease-out-elastic, 0.2s delay after last card). Files: `systems/ui.nim`.
+**B-02 · Main menu overhaul** `[critical]` · depends on: B-01
+Complete redesign of the main menu for emotional resonance. Thomas Was Alone-inspired: minimalist but warm.
 
-**B-03 · Character card breathing and glow** `[high]`
-Character spotlight cards get: subtle scale oscillation (±2%, 2s period, sine), color brightness pulse via Chroma (±10% lightness, offset per card), hover state with brighter glow ring (0.15s ease-in). Active card has persistent glow. Files: `systems/ui.nim`, `systems/renderer.nim`.
+**Animated background:** Characters (unlocked ones from save, or all 6 as silhouettes on fresh start) drift and bounce playfully across the screen. Slow, floaty physics — gentle bounces off screen edges and each other. Muted versions of their colors (60% alpha). Subtle parallax depth: smaller characters drift slower in the back, larger ones closer to the viewer. Creates a living, breathing backdrop that says "these are your friends."
 
-**B-04 · Begin Journey button polish** `[high]` · depends on: B-01
-Glow halo behind button (additive blend, slow pulse). On hover: scale to 1.05 (0.15s). On press: squash to 0.95 vertically (0.05s), then bounce to 1.0 (0.2s ease-out-elastic). Subtle particle emission from button edges. Files: `systems/ui.nim`.
+**Title:** "Together" rendered large, center-top. Soft glow halo behind text (character-colored gradient, slow color cycling through all 6 character hues, ~8s full cycle). Shimmer effect: a light sweep passes across the title text every 4-5 seconds (left to right, subtle white highlight traveling across letterforms). Text fades in on menu enter (0.6s ease-out).
+
+**Menu options:** Four vertically stacked buttons, center-screen below title: "New Game", "Continue" (dimmed if no save exists), "Settings", "Credits". Clean rectangles with soft edges. Each button: hover brightens + slight scale (1.03×, 0.12s ease-out), press squash (0.97× vertical, 0.05s) then bounce (1.0×, 0.15s ease-out-elastic). Keyboard/gamepad navigation with animated selection indicator that slides between options (0.15s ease-out). 60ms stagger fade-in on menu enter.
+
+**Level progress indicator:** If save exists, show a compact progress row near the Continue button: small act-colored blocks representing levels (filled = complete, outline = unlocked incomplete, dim = locked). Non-intrusive. Fades in 0.2s after buttons appear.
+
+**Character cards:** Row of character portraits near bottom of screen. Each card: character rectangle at actual proportions with name below in small text, soft glow in character color. Unlocked characters are bright and alive; locked ones are dark silhouettes with "?" mark. Cards breathe (±2% scale, 2s sine, staggered phase per card). On hover: card brightens, glow intensifies, brief personality animation (Pip bounces, Luca sways, Bruno settles weight).
+
+**Ambient particles:** Gentle particle field across the entire menu. Slow-drifting dots in warm colors (soft gold, pale pink, light teal). ~15 particles on screen, life 4-6s, gentle upward drift (10-20 px/s), slight sine wave on X axis. Low alpha (0.2-0.4). Creates warmth without distraction.
+
+**Overall mood:** Warm color palette — soft golds, gentle pinks, deep comforting background. The screen should feel like a cozy invitation to play. Every element breathes. Nothing is static.
+
+Files: `systems/ui.nim`, `systems/render_backend.nim`, `systems/particles.nim`, `systems/save.nim`.
+
+**B-03 · Character card personality detail** `[high]` · depends on: B-02
+Enhance menu character cards from B-02 with richer personality expression. Each card gets idle micro-animations unique to the character: Pip's eyes dart around curiously, Luca's body tilts as if daydreaming, Bruno settles and shifts weight, Cara's gaze scans upward (looking for walls), Felix blinks slowly and contentedly, Ivy sways with a graceful rhythm. On hover: show ability name and a one-line personality quote (Pip: "What's up there?", Bruno: "I'll hold this.", etc.). Color brightness pulse via Chroma (±10% lightness, offset per card). Hovered card has brighter glow ring (0.15s ease-in transition). Files: `systems/ui.nim`, `systems/render_backend.nim`.
+
+**B-04 · Menu button interaction polish** `[high]` · depends on: B-02
+Focused/hovered menu button gets a glow halo behind it (additive blend, slow pulse). "New Game" on first launch has a subtle beckoning glow to draw the eye. "Continue" button shows tiny character silhouettes of the current party at that save point. Button press triggers a brief warmth flash (screen-wide, very subtle gold overlay, 0.1s fade) before the state transition begins. Selection state has an animated underline or side indicator that slides smoothly between options on keyboard/gamepad navigation. Files: `systems/ui.nim`.
 
 **B-05 · Pause menu overhaul** `[critical]` · depends on: B-01
 Proper structure and alignment. On pause: draw semi-transparent dark overlay (fade from 0→0.6 alpha, 0.2s). Pause modal slides down from top (0.25s ease-out-cubic), perfectly centered. Four buttons stacked vertically with even spacing: Resume, Restart, Settings, Return to Menu. Each button: clean aligned rectangle with text, hover state (brighten + slight scale), press feedback (squash). Buttons fade in with 50ms stagger. Professional polish — this is the most-seen UI in the game. Files: `systems/ui.nim`, `systems/render_backend.nim`.
@@ -198,13 +216,12 @@ HUD shows character info strip on character switch (slide-in, hold 2s, slide-out
 New game state `levelSelect`. Grid or path layout showing levels 1-12 (unlocked based on save progress). Each cell: level number, act color, completion checkmark. Locked levels show as dim silhouettes. Keyboard/gamepad navigation. Select → start level. Files: `systems/ui.nim`, `game.nim`, `systems/save.nim`.
 
 ```
-B-01 ──┬── B-02
-       ├── B-04
+B-01 ──┬── B-02 ──┬── B-03
+       │          └── B-04
        ├── B-05
        ├── B-06
        └── B-07
 
-B-03 (no deps)
 B-08 (no deps)
 ```
 
@@ -411,7 +428,7 @@ I-01 ── I-02
 **Phase 4 — Visual Juice (parallel with Phase 3):**
 - C-03, C-04, C-05, C-06 (particle types — all independent)
 - C-07, C-08, C-09 (death dissolve, screen shake, switch flourish)
-- B-03, B-04 (card breathing, button polish)
+- B-03, B-04 (character card personality, menu button polish — after B-02)
 
 **Phase 5 — Settings & Campaign:**
 - I-01, I-02 (settings screen, persistence)
