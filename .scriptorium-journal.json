@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0061-control-curve-tuning",
+  "timestamp": "2026-03-22T05:20:08Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0061-control-curve-tuning.md",
+      "destination": "tickets/in-progress/0061-control-curve-tuning.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0061-control-curve-tuning.md",
+      "content": "# Control curve tuning — acceleration ramp for horizontal movement\n\n**Area:** audio-gameplay\n\nAdd acceleration and deceleration ramps to horizontal movement in `src/systems/physics.nim` so velocity builds up over time rather than jumping to max instantly.\n\n## What to do\n\n### New constants\n\nAdd to `src/constants.nim`:\n```nim\nconst\n  GroundAccelTime* = 0.08   # seconds to reach max speed from stop\n  GroundDecelTime* = 0.05   # seconds to decelerate to stop\n  AirControlFactor* = 0.6   # fraction of ground acceleration available in air\n```\n\n### Physics update\n\nIn `src/systems/physics.nim`, in the horizontal movement section, replace instant velocity assignment with acceleration-based update:\n\n```nim\nlet maxSpeed = character.maxSpeed  # existing per-character value\nlet accel = maxSpeed / GroundAccelTime\nlet decel = maxSpeed / GroundDecelTime\nlet airFactor = if character.grounded: 1.0 else: AirControlFactor\n\nif inputDir != 0:\n  character.vx += float(inputDir) * accel * airFactor * dt\n  character.vx = clamp(character.vx, -maxSpeed, maxSpeed)\nelse:\n  # moveToward: reduce vx toward 0 by decel*dt without overshooting\n  let step = decel * airFactor * dt\n  if abs(character.vx) <= step:\n    character.vx = 0.0\n  else:\n    character.vx -= sign(character.vx) * step\n```\n\nThis `moveToward` pattern is cleaner than friction multipliers and is frame-rate independent.\n\n### Per-character feel\n\nEach character already has `maxSpeed` — the acceleration times are the same for all characters but their max speeds differ, so faster characters also ramp up faster (same time, higher peak). This preserves distinct feel without extra per-character constants.\n\n### Test all characters\n\nVerify Pip (fast, floaty), Bruno (slow, heavy), Cara (wall-jump), Luca, Mia, Fen each still feel distinct after this change.\n\n## Files\n\n`src/systems/physics.nim`, `src/constants.nim`\n\n## Testing\n\n- `make test` passes (physics tests)\n- Manual: run and stop — movement ramps up over ~0.08s, stops over ~0.05s\n- Change direction mid-run — brief resistance before reversing\n- Jump and steer mid-air — less responsive than ground (60% accel), but still controllable\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0061-control-curve-tuning\n",
+      "contentHash": "257247950D3C9948CB3919CB5DDEDD327B1F9902"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0061-control-curve-tuning"
+}
