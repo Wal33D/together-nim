@@ -56,3 +56,78 @@ d into update loop after physics/before win check. `startGame` clears moments; `
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 42s
+
+## Merge Queue Success
+- Summary: Implement scripted emotional moments system with 4 gameplay-triggered events: Level 7 celebration bounce on Bruno's button press, Level 13 special narration when all 6 reach exits, Level 19 reunion narration when Pip reaches others, Level 30 finale with 2-second screen brightening before credits. Moments tracked via set[uint8] to prevent re-triggers. 10 new tests, all 154 tests pass.\n
+### Quality Check Output
+```text
+OK] character in another character's exit is not marked
+  [OK] character not in exit zone is not marked
+
+[Suite] button/door mechanics
+  [OK] grounded character on button opens matching door
+  [OK] heavy button only responds to Bruno
+  [OK] Bruno can press heavy button
+  [OK] door closes when character leaves button
+  [OK] closed door blocks character
+
+[Suite] wall jump (Cara)
+  [OK] Cara detects wall touch when hitting wall while airborne
+  [OK] Cara wall-slide caps vy at 120
+
+[Suite] moving platforms
+  [OK] moving platform position updates with time
+  [OK] moving platform ping-pongs at end
+  [OK] moving platform ping-pongs at start
+  [OK] character lands on moving platform
+  [OK] character rides moving platform horizontally
+  [OK] multi-waypoint platform traverses segments
+
+[Suite] dying character physics
+  [OK] dying character skips gravity
+  [OK] dying character is invulnerable to hazards
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns fullscreen false
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip fullscreen true
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 560
+- coding_wall_seconds: 486
+- test_wall_seconds: 10
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 577718
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: overestimated
+- brief_summary: Predicted hard, actual was easy with 1 attempt(s) in 9m20s.
