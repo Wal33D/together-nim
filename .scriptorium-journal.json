@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0045-character-card-breathing",
+  "timestamp": "2026-03-22T03:57:00Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0045-character-card-breathing.md",
+      "destination": "tickets/in-progress/0045-character-card-breathing.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0045-character-card-breathing.md",
+      "content": "# Character card breathing and glow\n\n**Area:** menu-ui\n\nAdd idle breathing animation and hover glow to the 6 character spotlight cards. Uses sine oscillation — no tween dependency.\n\n## What to do\n\nIn `src/systems/ui.nim`, during the menu draw loop over each character card:\n\n### Scale breathing\n\nCompute per-card scale factor each frame:\n```nim\nlet breathe = 1.0 + 0.02 * sin(time * PI / 2.0 + float(cardIndex) * 0.33)\n```\nApply this scale to card rect dimensions before drawing (multiply width and height, keep center fixed).\n\n### Color brightness pulse\n\nUse chroma's color utilities to pulse lightness:\n- Convert character's base color to HSL\n- Add `sin(time + float(cardIndex) * 0.33) * 0.10` to lightness (clamped 0-1)\n- Convert back and use the adjusted color for the card background\n\n### Hover glow ring\n\n- Track hovered card via keyboard navigation index or mouse cursor position\n- On hover: draw a slightly larger rect (card bounds + 4px each side) in character color at alpha 30\n- Active character card: persistent glow ring at alpha 40, no scale oscillation (steady)\n- Hover ramp: `hoverAlpha = min(hoverAlpha + dt / 0.15, 1.0)` per frame — no tween needed\n\n## Files\n\n`src/systems/ui.nim`\n\n## Testing\n\nVisual: all cards gently breathe (scale + color pulse) with per-card timing offset. Hover/navigate to a card — glow ring appears. Active character card has a steady glow.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0045-character-card-breathing\n",
+      "contentHash": "4534F7E6433D9B34FE5676B0884302EE188A1B02"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0045-character-card-breathing"
+}
