@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0055-exit-beckoning-particles",
+  "timestamp": "2026-03-22T04:51:35Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0055-exit-beckoning-particles.md",
+      "destination": "tickets/in-progress/0055-exit-beckoning-particles.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0055-exit-beckoning-particles.md",
+      "content": "# Exit beckoning particles — continuous rate emission\n\n**Area:** visual-effects\n\nReplace the current one-shot `emitExit` with a continuous per-frame emission at variable rate based on character proximity.\n\n## What to do\n\n### Continuous emission logic\n\nThe existing `emitExit` fires once on level completion. Add a new continuous beckoning emitter that runs every frame per exit zone:\n\nIn the main update loop (`src/game.nim`), for each exit zone in the current level:\n1. Determine base emission interval: 0.3s (1 particle every 0.3s)\n2. Check proximity: if any character is within 100px of the exit center (use bumpy's `Rect` distance or simple `sqrt((dx*dx + dy*dy))` check), halve the interval to 0.15s\n3. Accumulate time: add `dt` to `exitEmitTimer[i]`; when `>= interval`, call `emitExitBeckoning` and reset timer\n\n### Add `emitExitBeckoning` to particles.nim\n\n```nim\nproc emitExitBeckoning*(system: var ParticleSystem, exitRect: Rect, color: Color) =\n  ## One rising particle from a random point within the exit zone.\n```\n\n- Count: 1 particle per call\n- Spawn at random point within exit rect bounds\n- Velocity: upward at 30 px/s + sine drift on X: store `driftPhase` per particle, but since particles don't have per-particle phase state, approximate with random ±5 px/s X and let vx oscillate by adding `sin(life * PI / 0.75) * 5` during update — or simpler: random X velocity ±10 px/s, let friction handle it\n- Color: the character color this exit belongs to (look up from level/character data)\n- Lifetime: 2.0s\n- Fade: alpha starts at 1.0, begins fading at `life < 0.5` → `alpha = life / 0.5`\n- Size: 3–4px\n\nAdd per-exit emission timers to game state or level state (a `seq[float]` parallel to exits).\n\nUse bumpy's `Rect` for the exit zone AABB.\n\n## Files\n\n`src/systems/particles.nim`, `src/game.nim`\n\n## Testing\n\nVisual: stand near an exit — particles float upward at a steady rate. Walk within 100px — rate doubles noticeably. Walk away — rate halves back. Particles fade as they rise. `make test` passes.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0055-exit-beckoning-particles\n",
+      "contentHash": "A99662A24B907020707EBB48E6756F4319E8469D"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0055-exit-beckoning-particles"
+}
