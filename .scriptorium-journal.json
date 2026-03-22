@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0023",
+  "timestamp": "2026-03-22T06:19:30Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0023.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0023-levels-11-to-15.md\n**Ticket ID:** 0023\n**Branch:** scriptorium/ticket-0023\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0023-levels-11-to-15\n**Summary:** Added levels 11-15 (Act 3): Level 11 \"Patience\" (Pip/Bruno/Felix, long gaps), Level 12 \"The Quiet One\" (Pip/Luca/Ivy, tall drops), Level 13 \"Six\" (all 6, simple layout), Level 14 \"Hazards\" (all 6, spikes + Bruno button), Level 15 \"Rising\" (all 6, vertical ascent with wall-jump pillars). Updated allLevels array to 15. All 182 tests pass.\n",
+      "contentHash": "084E91D420A6217FFB7A8E0559543A3D94C7D691"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0023"
+}
