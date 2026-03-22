@@ -58,3 +58,10 @@ All tests pass.
 ```text
 input/movement, and per-ability fidget logic in `updateAnimation()` — Pip bounces, Luca sways, Bruno shifts weight, Cara looks around, Felix blinks, Ivy breathes.\n- **`src/game.nim`**: Set `idleFidgetTimer = i * 0.5` in `loadLevel()` to stagger fidgets.\n- **`src/systems/renderer.nim`**: Apply `idleOffsetX` to draw position, skip eye rendering when `blinking`, use `lookDir` to override pupil offset.\n\nAll tests pass.","stop_reason":"end_turn","session_id":"745be436-dbbc-4462-a751-019a3154ee48","total_cost_usd":0.98105925,"usage":{"input_tokens":24,"cache_creation_input_tokens":45873,"cache_read_input_tokens":831766,"output_tokens":11134,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":45873,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":24,"outputTokens":11134,"cacheReadInputTokens":831766,"cacheCreationInputTokens":45873,"webSearchRequests":0,"costUSD":0.98105925,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"f453a7a9-9e80-4b4f-9e15-d51c257b5dfd"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 40s
