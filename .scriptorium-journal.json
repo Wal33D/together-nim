@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0069",
+  "timestamp": "2026-03-22T08:27:28Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0069.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0069-happy-bounce-level-complete.md\n**Ticket ID:** 0069\n**Branch:** scriptorium/ticket-0069\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0069-happy-bounce-level-complete\n**Summary:** Added happy bounce celebration on level complete with staggered timing per character. Fixed the review-identified bug where character at index 0 never bounced (celebrateTimer=0.0 skipped the >0.0 guard) by adding a +0.001 epsilon offset. Changes across 3 files: character fields + bounce animation logic, win trigger with stagger, and happy mouth rendering.\n",
+      "contentHash": "8923A066674FB2CFB4D383131D830C0B0A7FD62E"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0069"
+}
