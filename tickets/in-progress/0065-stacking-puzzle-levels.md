@@ -40,3 +40,5 @@ Visual play-through of each level. Verify:
 1. Each level cannot be completed without stacking (if a character tries to reach their exit alone, they cannot).
 2. All characters can reach their exits when stacked correctly.
 3. `make test` passes (levels compile and `allLevels` is updated to include the new levels).
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0065-stacking-puzzle-levels

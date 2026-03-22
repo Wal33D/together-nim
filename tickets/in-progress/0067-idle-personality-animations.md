@@ -33,3 +33,5 @@ Each character plays a unique fidget animation after being idle for >2 seconds.
 ## Testing
 
 Let all 6 characters sit idle for 5+ seconds. Each should exhibit a distinct behavior. After moving a character, its fidget should stop immediately (idleTimer resets). `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0067-idle-personality-animations
