@@ -23,3 +23,5 @@ proc levelBackdropScene*(levelId: int): BackdropScene =
   of 3: stoneRuins
   of 4: nightSky
   else: aetherPlane   # Act 5 — Transcendence
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0105-visual-effects
