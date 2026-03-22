@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0029",
+  "timestamp": "2026-03-22T03:33:20Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0029.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0029-act-title-cards.md\n**Ticket ID:** 0029\n**Branch:** scriptorium/ticket-0029\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0029-act-title-cards\n**Summary:** Added act title cards between level groups. New `actTitle` GameState with 1s fade-in, 2s hold, 1s fade-out. Five acts defined (Awakening, Belonging, Challenge, Separation, Transcendence) with theme colors matching their introducing character. Title card renders before the first level of each act. All existing and new tests pass.\n",
+      "contentHash": "6061F30BC6D081E313D7BE831175A05FC6BA5B31"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0029"
+}
