@@ -98,3 +98,10 @@ All 42 tests pass. PR submitted.
 ```text
 form's horizontal delta no longer displaces the character. Uses the corrected assertion `check abs(chars[0].x - jumpX) < 1.0` (per review feedback) which properly fails if platform displacement is incorrectly applied.\n2. **\"platform reversal while riding follows new direction\"** — steps physics until the ping-pong platform reverses, then confirms the rider follows the new direction.\n\nAll 42 tests pass. PR submitted.","stop_reason":"end_turn","session_id":"6829b5cd-ca06-4556-95b8-baa17e68cf6e","total_cost_usd":0.42880975,"usage":{"input_tokens":13,"cache_creation_input_tokens":28521,"cache_read_input_tokens":296777,"output_tokens":4084,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":28521,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":13,"outputTokens":4084,"cacheReadInputTokens":296777,"cacheCreationInputTokens":28521,"webSearchRequests":0,"costUSD":0.42880975,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"42074aac-17d0-4cf5-a9ac-831f5ad71ae7"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 48s
