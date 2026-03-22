@@ -38,3 +38,8 @@ Add `emitWallSpark` to `src/systems/particles.nim`:
 Visual: play as Cara, jump and hold toward a wall — sparks trail down from the contact point while sliding. Stop pressing toward the wall — sparks stop. `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0053-wall-slide-sparks
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Touches 3-4 files but wall-slide logic already exists in physics.nim and particle system is extensible; main work is adding a bool field, a new emitter proc, and a conditional call — straightforward with low integration risk, one attempt expected.
