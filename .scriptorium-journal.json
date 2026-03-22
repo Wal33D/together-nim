@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0034",
+  "timestamp": "2026-03-22T07:36:01Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0034.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0034-screen-effects.md\n**Ticket ID:** 0034\n**Branch:** scriptorium/ticket-0034\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0034-screen-effects\n**Summary:** Added screen effects system: created src/systems/screenEffects.nim with flash overlay (triggerFlash/updateScreenEffects), triggered white flash on level complete (0.5s fade). Screen shake was already in camera.nim (triggered on death at 4px/0.3s), vignette was already in renderer.nim. All tests pass.\n",
+      "contentHash": "168E8B7532FBA08C8C980C563F7CF0BAA7700151"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0034"
+}
