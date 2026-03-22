@@ -25,3 +25,5 @@ Replace the single "Begin Journey" button with a proper 4-button vertical menu: 
      menuCursor: int = 0          # 0=New Game, 1=Continue, 2=Settings, 3=Credits
      menuBtnAlphas: array[4, float]
      hasSaveProgress: bool = false
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0096-menu-ui
