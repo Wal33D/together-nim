@@ -60,3 +60,8 @@ Screen shake (4px, 0.3s on death) and vignette (edge darkening during gameplay) 
 3. **Flash opacity is silently capped at ~70% (180/255).**  In `renderer.nim`, `flashAlpha() * 180.0` limits the flash to 180 out of 255 alpha. If this is intentional (to keep the flash non-blinding), document it with a comment; if not, it should be `255.0` so the flash reaches full opacity at trigger time.
 
 4. **Shake-on-death integration is unverified.**  The diff does not show any change connecting character death to a shake trigger. Please show (or add) the `triggerShake(4, 0.3)` call at the death event site.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 20
+- reasoning: Review requires adding shake and vignette wrappers to screenEffects.nim, wiring triggerShake to death events, fixing flash alpha cap, and adding tests — multi-file changes with moderate integration but straightforward logic, likely needs one more attempt to address all review points.
