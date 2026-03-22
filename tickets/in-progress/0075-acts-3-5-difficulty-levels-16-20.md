@@ -33,3 +33,5 @@ Follow existing level patterns in `src/systems/levels.nim`. Each level must be c
 ## Testing
 
 `make test` passes. Each new level compiles and `allLevels` is updated (now 20 levels). Visual verification: each level is completable, abilities are meaningfully used, no level is trivially easy or accidentally impossible.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0075-acts-3-5-difficulty-levels-16-20
