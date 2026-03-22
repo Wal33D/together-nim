@@ -19,3 +19,8 @@ Use screen shake on death (4px, 0.3s), screen flash white on level complete (0.5
 - `make test` passes
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0034-screen-effects
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: New module with three distinct but straightforward effect types (shake/flash/vignette), plus renderer integration and event hookups across 2-3 files; logic is simple decay math but integration with Boxy rendering pipeline may need iteration.
