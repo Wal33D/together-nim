@@ -43,3 +43,5 @@ for i in 0..<n:
       distMatrix[i * n + j] = d
       distMatrix[j * n + i] = d
     # j > i: already filled from i < j pass
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0089-precompute-pairwise-distances-reused-by-all-proximity-systems
