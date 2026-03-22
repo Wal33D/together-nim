@@ -63,3 +63,10 @@ Done. Here's what was implemented across 4 files:
 ```text
 prevActive` and resets `active` each frame; marks buttons `active = true` when pressed\n- **`src/systems/particles.nim`**: Added `emitButtonShimmer` — 12 particles at 30° increments, random speed 60–100 px/s, upward bias of -20 px/s, 0.5s lifetime, 4–6px size\n- **`src/game.nim`**: Detects `false → true` edge on each button after physics and emits the shimmer at the plate center with the button's bright yellow color","stop_reason":"end_turn","session_id":"c938c0c5-7daf-4672-b58b-9fd6d7f926d8","total_cost_usd":0.8105655,"usage":{"input_tokens":19,"cache_creation_input_tokens":50740,"cache_read_input_tokens":684541,"output_tokens":6043,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":50740,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":19,"outputTokens":6043,"cacheReadInputTokens":684541,"cacheCreationInputTokens":50740,"webSearchRequests":0,"costUSD":0.8105655,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"c217e96d-555d-45eb-92d4-c6f34bc7bc4f"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m24s
