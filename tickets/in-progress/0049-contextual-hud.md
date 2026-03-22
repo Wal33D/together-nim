@@ -59,3 +59,8 @@ Draw: top-center briefly after level start.
 Visual: switch characters — name strip slides in, holds, slides out. Start level with narration — typewriter reveal then fade. Level label appears and fades after 3s.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0049-contextual-hud
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file change in ui.nim but implements three distinct animated HUD subsystems (character strip, narration typewriter, level indicator), each with tween-driven state machines; well-specified formulas reduce ambiguity but wiring into game events adds moderate integration risk.
