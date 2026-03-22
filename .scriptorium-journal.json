@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0043",
+  "timestamp": "2026-03-22T03:49:33Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0043.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0043-tween-easing-infrastructure.md\n**Ticket ID:** 0043\n**Branch:** scriptorium/ticket-0043\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0043-tween-easing-infrastructure\n**Summary:** Added src/systems/animation.nim with 6 easing functions, Tween value type, and 64-slot TweenPool with slot reuse for completed/cancelled tweens. Tests cover easing boundaries, tween lifecycle, cancel, pool overflow, slot reuse, and chaining.\n",
+      "contentHash": "8785F493F25A0CE300AA6BE486C520A17B9D2D23"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0043"
+}
