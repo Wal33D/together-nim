@@ -89,3 +89,83 @@ s in at top-center over 0.3s on level load, holds 3s, fades out over 0.5s\n\nAll
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 41s
+
+## Merge Queue Success
+- Summary: Added three contextual HUD elements to src/systems/ui.nim: (1) character info strip that slides in from left on character switch showing name + color swatch, holds 2s, slides out; (2) narration ribbon with typewriter reveal at ~40 chars/sec, holds proportionally to text length, then fades; (3) level label that fades in at top-center on level load, holds 3s, fades out. All animations driven by a dedicated hudTweenPool with proper tween cancellation on re-trigger. Replaces the old static narration rendering with the new alpha-aware ribbon.\n
+### Quality Check Output
+```text
+[OK] vertical separation means no intersection
+
+[Suite] gravity
+  [OK] vy increases with gravity each frame
+  [OK] gravity accumulates over multiple frames
+  [OK] vy is clamped to MAX_FALL_SPEED
+
+[Suite] platform collision
+  [OK] character lands on platform from above
+  [OK] grounded is false when airborne
+  [OK] character does not pass through platform floor
+  [OK] horizontal movement is blocked by wall platform
+
+[Suite] applyJump
+  [OK] jump sets vy to JUMP_VELOCITY when grounded
+  [OK] jump does nothing when not grounded
+
+[Suite] hazard collision
+  [OK] character touching hazard is marked dead
+  [OK] character not touching hazard is not dead
+
+[Suite] exit detection
+  [OK] character in their exit zone is marked exited
+  [OK] character in another character's exit is not marked
+  [OK] character not in exit zone is not marked
+
+[Suite] button/door mechanics
+  [OK] grounded character on button opens matching door
+  [OK] heavy button only responds to Bruno
+  [OK] Bruno can press heavy button
+  [OK] door closes when character leaves button
+  [OK] closed door blocks character
+
+[Suite] wall jump (Cara)
+  [OK] Cara detects wall touch when hitting wall while airborne
+  [OK] Cara wall-slide caps vy at 120
+
+[Suite] moving platforms
+  [OK] moving platform position updates with time
+  [OK] moving platform ping-pongs at end
+  [OK] moving platform ping-pongs at start
+  [OK] character lands on moving platform
+  [OK] character rides moving platform horizontally
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns fullscreen false
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip fullscreen true
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] loadSave handles corrupted file gracefully
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 670
+- coding_wall_seconds: 434
+- test_wall_seconds: 15
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 477768
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: overestimated
+- brief_summary: Predicted medium, actual was easy with 1 attempt(s) in 11m10s.
