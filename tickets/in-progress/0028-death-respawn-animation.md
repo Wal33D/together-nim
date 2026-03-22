@@ -120,3 +120,8 @@ lash effect (3 flashes, 50ms on/off) during death\n- 9 death particles burst in 
 - predicted_difficulty: hard
 - predicted_duration_minutes: 30
 - reasoning: Cross-module visual effects touching character state, rendering, camera, physics, and input systems across 6+ files with precise timing/animation state machines and particle integration, likely requiring 2+ attempts due to integration complexity across rendering pipeline.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Cross-module visual effects implementation touching character state, rendering pipeline, particle system, camera shake, physics, and input across 6+ files with precise timing logic and animation state management, likely requiring 2+ attempts due to integration complexity across the rendering pipeline.
