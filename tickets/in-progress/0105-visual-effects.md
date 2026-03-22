@@ -25,3 +25,8 @@ proc levelBackdropScene*(levelId: int): BackdropScene =
   else: aetherPlane   # Act 5 — Transcendence
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0105-visual-effects
+
+## Prediction
+- predicted_difficulty: trivial
+- predicted_duration_minutes: 4
+- reasoning: Single-function body replacement in one file with the exact code provided in the ticket; no integration risk, no tests needed beyond a quick compile check.
