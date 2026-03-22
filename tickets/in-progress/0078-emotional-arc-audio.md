@@ -41,3 +41,5 @@ CharOscActConfigs*: array[5, CharOscillatorActConfig] = [
 ## Testing
 
 Play through levels in different acts. Act 1 should feel sparse and lonely. Act 4 should have a slight dissonant quality when characters are separated. Act 5 should feel warm and resolved when all 6 are together. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0078-emotional-arc-audio
