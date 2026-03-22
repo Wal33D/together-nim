@@ -1,0 +1,17 @@
+{
+  "operation": "dequeue 0046",
+  "timestamp": "2026-03-22T04:11:49Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/active.md",
+      "content": "queue/merge/pending/0001-0046.md\n",
+      "contentHash": "802557D099AF5BB9DB035934CCC6C16494B11D59"
+    },
+    {
+      "action": "remove",
+      "path": "queue/merge/pending/0001-0046.md"
+    }
+  ],
+  "commit_message": "scriptorium: cleanup merge queue dequeue 0046"
+}
