@@ -64,3 +64,35 @@ Done. The changes across 3 files:
 ```text
 ted Y position and button alphas.\n- **`src/systems/renderer.nim`**: Updated `renderPaused` to use the animated dim alpha from `game.pauseDimAlpha` instead of the hardcoded value of 150.","stop_reason":"end_turn","session_id":"5d38f9d1-fafc-4ea6-a342-cc908fdaf384","total_cost_usd":1.3143239999999998,"usage":{"input_tokens":29,"cache_creation_input_tokens":50257,"cache_read_input_tokens":1138402,"output_tokens":10816,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":50257,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":29,"outputTokens":10816,"cacheReadInputTokens":1138402,"cacheCreationInputTokens":50257,"webSearchRequests":0,"costUSD":1.1538522500000001,"contextWindow":200000,"maxOutputTokens":64000},"claude-haiku-4-5-20251001":{"inputTokens":69,"outputTokens":4915,"cacheReadInputTokens":496715,"cacheCreationInputTokens":68925,"webSearchRequests":0,"costUSD":0.16047175,"contextWindow":200000,"maxOutputTokens":32000}},"permission_denials":[],"fast_mode_state":"off","uuid":"2ae802ef-b7f9-493f-a437-f61575dea249"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 3m1s
+
+**Review Feedback:** ## Exit animation is invisible (broken)
+
+The exit animation (`triggerPauseExit`) fires correctly when unpausing, but the animated values (`pauseOverlayAlpha`, `pauseModalY`) are only consumed inside the `of paused:` branch in `renderOverlay` and in `renderPaused` in renderer.nim. Both of those branches stop executing as soon as `game.state` changes to `playing`. The result is an instant cut — no fade-out, no modal slide-up — which contradicts the ticket's explicit test requirement: *"Press Escape again — modal slides back up, dim fades out."*
+
+### Fix
+
+Render the exit animation even while in `playing` state. In `renderOverlay`, after the `case game.state` block (or by checking `pauseAnimActive and not nowPaused` before the case), draw the overlay and modal while the exit tweens are still running:
+
+```nim
+# After the case statement, draw exit animation overlay if still animating
+if not nowPaused and pauseAnimActive and pauseOverlayAlpha > 0.0:
+    let overlayA = uint8(pauseOverlayAlpha * 255)
+    sk.drawRect(vec2(0, 0), vec2(frameSize.x.float32, frameSize.y.float32),
+                rgbx(0, 0, 0, overlayA))
+    ui.renderPauseModal(sk, window, layout, game)
+```
+
+You should also remove the `of paused:` branch's Silky overlay draw from the `case` (since it's now handled uniformly), or keep it and ensure there's no double-render on the frame the exit starts.
+
+Similarly, `game.pauseDimAlpha` is only used in `renderPaused` (SDL layer), which also doesn't run after unpausing. The SDL dim overlay will also cut instantly. This can be fixed by removing the SDL dim layer entirely (rely only on the Silky layer for the animated dim) or by rendering it outside the paused-only dispatch.
+
+## Minor: `pauseAnimActive` is never reset to false
+
+Once set to `true`, it stays true forever, causing `updateTweens` to be called every frame even after animations complete. Add a reset after the pool drains, or tie it to a completion callback. This is a minor inefficiency, not a correctness issue.
