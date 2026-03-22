@@ -1,0 +1,17 @@
+{
+  "operation": "dequeue 0067",
+  "timestamp": "2026-03-22T08:15:12Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/active.md",
+      "content": "queue/merge/pending/0001-0067.md\n",
+      "contentHash": "59C80266D8ABB4CF13B8E575726BEF429160998B"
+    },
+    {
+      "action": "remove",
+      "path": "queue/merge/pending/0001-0067.md"
+    }
+  ],
+  "commit_message": "scriptorium: cleanup merge queue dequeue 0067"
+}
