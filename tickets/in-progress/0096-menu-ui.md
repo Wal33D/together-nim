@@ -144,3 +144,8 @@ make: *** [test] Error 1
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 10m27s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Multi-file UI restructuring (ui.nim, game.nim, together.nim) replacing core menu flow with 4-button navigation, save-awareness logic, and staggered animations — moderate-high integration risk with immediate-mode rendering and existing test dependencies on menu key handling, likely requiring 2 attempts.
