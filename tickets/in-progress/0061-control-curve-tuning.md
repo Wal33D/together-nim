@@ -58,3 +58,5 @@ Verify Pip (fast, floaty), Bruno (slow, heavy), Cara (wall-jump), Luca, Mia, Fen
 - Manual: run and stop — movement ramps up over ~0.08s, stops over ~0.05s
 - Change direction mid-run — brief resistance before reversing
 - Jump and steer mid-air — less responsive than ground (60% accel), but still controllable
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0061-control-curve-tuning
