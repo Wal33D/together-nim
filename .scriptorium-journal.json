@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0098-menu-ui",
+  "timestamp": "2026-03-22T22:56:23Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0098-menu-ui.md",
+      "destination": "tickets/in-progress/0098-menu-ui.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0098-menu-ui.md",
+      "content": "---\nid: \"0098\"\nfilename: \"0098-menu-title-glow-shimmer.md\"\ntitle: \"Title glow halo with color cycling and shimmer sweep effect\"\narea: menu-ui\n---\n\n**Area:** menu-ui\n\n## Goal\n\nAdd two visual effects to the \"Together\" title on the main menu:\n1. A soft color-cycling glow halo behind the text (6 character hues, ~8s full cycle).\n2. A shimmer sweep: a white highlight band that travels left-to-right across the title text every 4–5s.\n\nBoth effects are rendered in `src/systems/ui.nim` using Silky + Pixie. Use **chroma** for color space math and **pixie** for image compositing.\n\n## Implementation\n\n### State vars\n\n```nim\nvar\n  titleGlowHue: float = 0.0     # 0.0..1.0, wraps — driven by menuTime\n  titleShimmerX: float = -1.0   # normalised 0..1, -1 = hidden\n  titleShimmerTimer: float = 0.0\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0098-menu-ui\n",
+      "contentHash": "575A9AD05B1A5FFCF39C1B7F9E98D9EEB1A3C49B"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0098-menu-ui"
+}
