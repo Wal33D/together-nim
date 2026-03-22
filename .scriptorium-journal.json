@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0093-sdl2-removal",
+  "timestamp": "2026-03-22T22:23:27Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0093-sdl2-removal.md",
+      "destination": "tickets/in-progress/0093-sdl2-removal.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0093-sdl2-removal.md",
+      "content": "```markdown\n---\nid: \"0093\"\ntitle: \"Fix AXIS_DEADZONE constant to PascalCase\"\nfilename: \"0093-fix-axis-deadzone-pascalcase.md\"\nstatus: ready\npriority: low\n---\n\n**Area:** sdl2-removal\n\n## Context\n\n`src/systems/gamepad.nim` defines `AXIS_DEADZONE* = 8000'i16`, which uses\nSCREAMING_SNAKE_CASE. AGENTS.md requires all constants to use PascalCase.\n`tests/test_gamepad.nim` references the constant by name in a test\n(`\"AXIS_DEADZONE constant is reasonable\"`), so it must be updated in both\nfiles.\n\n## Task\n\n1. In `src/systems/gamepad.nim`, rename `AXIS_DEADZONE` to `AxisDeadzone`.\n2. In `tests/test_gamepad.nim`, update the reference on the line\n   `check AXIS_DEADZONE > 0` / `check AXIS_DEADZONE < 16000`, and rename\n   the test description string to `\"AxisDeadzone constant is reasonable\"`.\n3. Confirm no other files reference the old name (`grep -r AXIS_DEADZONE`).\n\n## Acceptance\n\n- `nim c src/together.nim` compiles without error.\n- `nim c -r tests/test_gamepad.nim` passes all tests.\n- No remaining use of `AXIS_DEADZONE` anywhere in the repo.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0093-sdl2-removal\n",
+      "contentHash": "CF6256B282ED4DC972E5542681DF6207FBB6EA17"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0093-sdl2-removal"
+}
