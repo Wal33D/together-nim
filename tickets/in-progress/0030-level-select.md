@@ -21,3 +21,8 @@ Add a level select screen accessible from the menu:
 - `make test` passes
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0030-level-select
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Cross-module feature touching game state, menu rendering, new grid-based level select screen with navigation/coloring logic, input handling, and save file persistence — likely needs 2 attempts due to integration across state management, rendering, and I/O systems.
