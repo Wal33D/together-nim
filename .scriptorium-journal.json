@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0091",
+  "timestamp": "2026-03-22T22:27:17Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0091.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0091-limbic-resonance.md\n**Ticket ID:** 0091\n**Branch:** scriptorium/ticket-0091\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0091-limbic-resonance\n**Summary:** Added prevFullGroup bool to Game struct and rising-edge detection in the proximity glow block. When fullGroup transitions from false to true, a warm amber flash (255, 220, 130) fires for 0.35s via the existing screenEffects.triggerFlash API. All existing tests pass.\n",
+      "contentHash": "AB905ADD22EF1527EA664DCB99DF79801F8E7E29"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0091"
+}
