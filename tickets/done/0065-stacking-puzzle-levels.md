@@ -72,3 +72,76 @@ g (2-stack fits at 392px, but 3-stack top at 368px collides with ceiling bottom 
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 2m32s
+
+## Merge Queue Success
+- Summary: Added 3 stacking puzzle levels (16-18) to Act 3 in src/systems/levels.nim. Level 16 is a 2-character stacking tutorial (pip+bruno), level 17 requires a 3-character stack (pip+luca+bruno), and level 18 adds timing with a moving platform under a low ceiling. Updated allLevels array from 15 to 18 and fixed the corresponding test assertion.\n
+### Quality Check Output
+```text
+ characters are pushed apart horizontally
+  [OK] character lands on top of another character
+  [OK] dying characters are skipped in collision
+  [OK] respawning characters are skipped in collision
+
+[Suite] character stacking and riding
+  [OK] rider follows base character horizontally
+  [OK] three-character stack moves together
+  [OK] jumping clears riding relationship
+  [OK] side-by-side characters do not ride
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns fullscreen false
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip fullscreen true
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 824
+- coding_wall_seconds: 549
+- test_wall_seconds: 1
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 527474
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: overestimated
+- brief_summary: Predicted medium, actual was easy with 1 attempt(s) in 13m44s.
