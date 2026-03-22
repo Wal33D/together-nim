@@ -62,3 +62,14 @@ Done. The implementation adds 39 lines to `src/systems/renderer.nim`:
 ```text
  25% height, separated by `drawWidth / 3`. Dark pupils (30, 30, 30) are 1px smaller and offset 1px in the facing direction.\n- **Mouth**: Horizontal 2px-tall rect at 72% height, width 25% of `drawWidth`, colored with the character's color darkened 30% via chroma.\n- **Depth order**: Renders after body fill, before dim overlay and active border outline.\n- **Death/respawn**: Skipped by the existing `continue` guard at line 324.","stop_reason":"end_turn","session_id":"0d9e780b-4d13-44b0-9fd9-7cc5b070f59a","total_cost_usd":0.739099,"usage":{"input_tokens":27,"cache_creation_input_tokens":31430,"cache_read_input_tokens":829003,"output_tokens":5121,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":31430,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":27,"outputTokens":5121,"cacheReadInputTokens":829003,"cacheCreationInputTokens":31430,"webSearchRequests":0,"costUSD":0.739099,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"e0c48d1d-671b-46b1-bbf6-d3c55ebfb1f9"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m42s
+
+**Review Feedback:** The Nim implementation is correct and fully meets the ticket requirements — eye sizing, separation, pupil offset logic, mouth positioning and chroma darkening, depth order, and death/respawn skip all check out.
+
+One issue to fix before merging: a compiled binary `src/systems/renderer` (188 KB) was committed in commit `fc203aa` (the auto-commit). This should not be in the repository — remove it and ensure `src/systems/renderer` (without extension) is covered by `.gitignore`. The binary bloats git history and has no place in source control.
