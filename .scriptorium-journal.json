@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0054",
+  "timestamp": "2026-03-22T04:49:57Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0054.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0054-button-activation-shimmer.md\n**Ticket ID:** 0054\n**Branch:** scriptorium/ticket-0054\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0054-button-activation-shimmer\n**Summary:** Added button activation shimmer particles. When a pressure plate transitions from inactive to active, a ring burst of 12 particles radiates outward from the plate center. Changes: added active/prevActive fields to Button type for edge detection, added emitButtonShimmer proc to particles.nim (12 particles at 30° increments, 60-100 px/s speed, 0.5s lifetime, 4-6px size), and wired up the activation edge detection in game.nim's update loop. All tests pass.\n",
+      "contentHash": "8C03E87117DFC72A13183F92968AF3C03A452FF4"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0054"
+}
