@@ -21,3 +21,5 @@ status: ready
 Append two new tests to the `"moving platforms"` suite in `tests/test_physics.nim`.
 
 ### Test 1: jumping off a moving platform stops rider displacement
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0083-audio-gameplay
