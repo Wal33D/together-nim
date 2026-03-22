@@ -16,3 +16,5 @@ Add special scripted moments triggered by gameplay events:
 - Moments enhance emotional experience
 - Don't re-trigger on replay
 - `make test` passes
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0033-scripted-moments
