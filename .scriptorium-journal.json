@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0058",
+  "timestamp": "2026-03-22T05:19:54Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0058.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0058-ambient-lighting-overlay.md\n**Ticket ID:** 0058\n**Branch:** scriptorium/ticket-0058\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0058-ambient-lighting-overlay\n**Summary:** Added ambient lighting overlay to renderer.nim: per-act color tint (5 act colors with low alpha) drawn as a full-screen rect, plus vignette edge darkening using 3-pass overlapping black rects at each screen edge. Rendered after all world objects but before UI. All tests pass.\n",
+      "contentHash": "1048DD46B3CB54580F8CDE2F8E0D37084AA53D31"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0058"
+}
