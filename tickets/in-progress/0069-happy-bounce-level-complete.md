@@ -105,3 +105,10 @@ Done. Changes across 3 files:
 ```text
 lebrating` fields and phase-based bounce logic (compress → overshoot → settle) in `updateAnimation`.\n- **`src/game.nim`** — On win detection, sets staggered celebrate timers with `float(i) * 0.1 + 0.001` (fixes the index-0 bug from review). Added `updateAnimation` calls in `levelWin` state.\n- **`src/systems/renderer.nim`** — Renders taller happy mouth (height 3, shifted 1px up) when `celebrating`.","stop_reason":"end_turn","session_id":"793dafd3-1ccc-421f-9a7a-4ebdfe58a3f7","total_cost_usd":0.5869154999999999,"usage":{"input_tokens":21,"cache_creation_input_tokens":27824,"cache_read_input_tokens":536621,"output_tokens":5784,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":27824,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":21,"outputTokens":5784,"cacheReadInputTokens":536621,"cacheCreationInputTokens":27824,"webSearchRequests":0,"costUSD":0.5869154999999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"52a6b2fe-89f6-46ec-ae5f-25de92770c57"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 45s
