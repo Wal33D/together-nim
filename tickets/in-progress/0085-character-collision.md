@@ -177,3 +177,8 @@ make: *** [test] Error 1
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 1m41s.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file level definition following an established pattern, but the merge queue test failure indicates hidden integration risk (likely level count validation or compilation constraints in levels.nim), expecting 2 attempts to resolve.
