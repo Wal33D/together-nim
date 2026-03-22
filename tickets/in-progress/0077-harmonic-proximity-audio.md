@@ -39,3 +39,5 @@ Define frequency ratios relative to the palette root (not absolute Hz) so they t
 ## Testing
 
 Single character alone: faint, intermittent tone. Bring two characters together: interval emerges and sustains. All 6 together: full warm chord. Separate them: chord thins smoothly. No audio pops on transitions. `make test` passes (audio procs are no-ops when compiled without `-d:withAudio`).
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0077-harmonic-proximity-audio
