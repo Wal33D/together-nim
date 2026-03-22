@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0057",
+  "timestamp": "2026-03-22T05:09:49Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0057.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0057-character-switch-flourish.md\n**Ticket ID:** 0057\n**Branch:** scriptorium/ticket-0057\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0057-character-switch-flourish\n**Summary:** Add character switch flourish: expanding white ring particle on newly active character, brief dim overlay on previously active character, and soundCharSwitch playback. New RingParticle type in particle system with emit/update logic.\n",
+      "contentHash": "420D7FB62440380065EB37FDF2A272A7040BAE4B"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0057"
+}
