@@ -49,3 +49,10 @@ Done. Here's a summary of what was implemented:
 ```text
 d into update loop after physics/before win check. `startGame` clears moments; `loadLevel` resets finale state.\n\n- **`src/systems/renderer.nim`** — Added white screen brightening overlay driven by `game.screenBrightness` for the level 30 finale.\n\n- **`tests/test_scripted_moments.nim`** — 10 tests covering all 4 moments, re-trigger prevention, airborne exclusion, negative cases, and state resets.","stop_reason":"end_turn","session_id":"88dea3e3-e318-4853-993c-073d4988a738","total_cost_usd":1.9680837499999997,"usage":{"input_tokens":26,"cache_creation_input_tokens":87771,"cache_read_input_tokens":1511670,"output_tokens":26542,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":87771,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":26,"outputTokens":26542,"cacheReadInputTokens":1511670,"cacheCreationInputTokens":87771,"webSearchRequests":0,"costUSD":1.9680837499999997,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"479af740-d6eb-46c0-bf40-476f52d2c1d6"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 42s
