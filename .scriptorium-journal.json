@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0085",
+  "timestamp": "2026-03-22T22:02:06Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0085.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0085-character-collision.md\n**Ticket ID:** 0085\n**Branch:** scriptorium/ticket-0085\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0085-character-collision\n**Summary:** Add level 32 \"Towers\" — a triple-stack level requiring Bruno (base) + Luca (middle) + Pip (top) to reach the highest exit. Three exits at different heights force ordered disassembly. Includes a button/door puzzle and star challenge.\n",
+      "contentHash": "ECBD78881CAF48CC379B10430778E4277AF586A4"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0085"
+}
