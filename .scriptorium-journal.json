@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0044-menu-entrance-animations",
+  "timestamp": "2026-03-22T03:50:42Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0044-menu-entrance-animations.md",
+      "destination": "tickets/in-progress/0044-menu-entrance-animations.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0044-menu-entrance-animations.md",
+      "content": "# Menu entrance animations\n\n**Area:** menu-ui\n**Depends:** 0043\n\nAdd animated entrance to the main menu state using the tween engine from 0043.\n\n## What to do\n\nAdd animation state as module-level vars in `src/systems/ui.nim`:\n```nim\nvar\n  menuTitleAlpha: float = 0.0\n  menuCardOffsets: array[6, float]  # Y offset per card, starts at 200.0\n  menuButtonScale: float = 0.0\n  menuEntrancePlaying: bool = false\n```\n\n### Entrance sequence (triggered on entering menu state)\n\n1. Title fade-in: `startTween(pool, 0.0, 1.0, 0.4, easeOutCubic, proc(v) = menuTitleAlpha = v)`\n2. Character cards: for each card i=0..5, start a tween with 80ms stagger:\n   - `startTween(pool, 200.0, 0.0, 0.5, easeOutCubic, ...)` delayed by `i * 0.08` seconds\n   - Implement delay by setting `elapsed = -delay` on the tween\n3. Begin Journey button: scale 0→1 over 0.3s with `easeOutElastic`, starts 0.2s after last card lands\n\n### Rendering changes\n\nIn the menu draw calls:\n- Apply `menuTitleAlpha` to title alpha\n- Apply `menuCardOffsets[i]` as Y offset to each character card rect\n- Apply `menuButtonScale` as scale to the Begin Journey button rect\n\n### Replay on re-entry\n\nWhen game state transitions to `menu`, reset all values to start state and re-trigger the entrance.\n\n## Files\n\n`src/systems/ui.nim`\n\n## Testing\n\nVisual: enter game — title fades in, cards slide up with stagger, button pops with elastic bounce. Navigate to pause, return to menu — entrance replays.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0044-menu-entrance-animations\n",
+      "contentHash": "820867396554DC9A2B7B96B99A1050531FDE4331"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0044-menu-entrance-animations"
+}
