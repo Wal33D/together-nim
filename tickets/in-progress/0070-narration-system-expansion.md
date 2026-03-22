@@ -36,3 +36,8 @@ Expand the narration model to support inter-level story beats, contextual trigge
 Complete level 4; verify story-beat screen appears with typewriter text. Press space once: text completes instantly. Press space again: level 5 loads. Complete level 5: verify no story beat (no `interLevelNarration` on level 6 by default). `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0070-narration-system-expansion
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Multi-file change across 3-4 files adding a new game state with typewriter reveal and transition logic, but the patterns (narration typewriter, actTitle state) already exist in the codebase and the ticket is highly prescriptive, so one attempt is likely with a small chance of a retry on transition integration.
