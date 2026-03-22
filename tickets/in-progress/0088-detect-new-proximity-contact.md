@@ -56,3 +56,10 @@ Done. Changes across 3 files:
 ```text
 d (initialized to `-1`)\n- **`src/systems/particles.nim`** — Added `emitSparkle` proc: single sparkle particle with gentle upward drift and negative gravity\n- **`src/game.nim`** — Detection logic after proximity target assignment: when `proximityTarget` transitions from `-1` to a valid index, emits 5 warm sparkle particles at the midpoint between the two characters, then updates `prevProximityTarget`","stop_reason":"end_turn","session_id":"c47fab31-cf65-4e5c-b067-4f19e100dc36","total_cost_usd":0.46522775000000005,"usage":{"input_tokens":19,"cache_creation_input_tokens":24179,"cache_read_input_tokens":436728,"output_tokens":3826,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":24179,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":19,"outputTokens":3826,"cacheReadInputTokens":436728,"cacheCreationInputTokens":24179,"webSearchRequests":0,"costUSD":0.46522775000000005,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"946dfb47-a1c0-44e2-876a-eb4c3b48e663"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 42s
