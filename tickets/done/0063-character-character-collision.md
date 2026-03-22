@@ -75,3 +75,78 @@ on in opposite directions\n- Sets `grounded`, `vy=0`, `jumpCount=0`, `coyoteTime
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 50s
+
+## Merge Queue Success
+- Summary: Add character-character AABB collision pass to updatePhysics(). After existing platform/door collision, iterates all unique character pairs (i < j), skips dying/respawning characters, computes penetration on each axis, and resolves with 50/50 push preferring vertical resolution (4px tolerance). Includes 4 unit tests covering horizontal separation, landing-on-top grounding, and dying/respawning skip.\n
+### Quality Check Output
+```text
+ess heavy button
+  [OK] door closes when character leaves button
+  [OK] closed door blocks character
+
+[Suite] wall jump (Cara)
+  [OK] Cara detects wall touch when hitting wall while airborne
+  [OK] Cara wall-slide caps vy at 120
+
+[Suite] moving platforms
+  [OK] moving platform position updates with time
+  [OK] moving platform ping-pongs at end
+  [OK] moving platform ping-pongs at start
+  [OK] character lands on moving platform
+  [OK] character rides moving platform horizontally
+  [OK] multi-waypoint platform traverses segments
+
+[Suite] dying character physics
+  [OK] dying character skips gravity
+  [OK] dying character is invulnerable to hazards
+
+[Suite] character-character collision
+  [OK] overlapping characters are pushed apart horizontally
+  [OK] character lands on top of another character
+  [OK] dying characters are skipped in collision
+  [OK] respawning characters are skipped in collision
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns fullscreen false
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip fullscreen true
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 304
+- coding_wall_seconds: 131
+- test_wall_seconds: 18
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 224338
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: overestimated
+- brief_summary: Predicted medium, actual was easy with 1 attempt(s) in 5m4s.
