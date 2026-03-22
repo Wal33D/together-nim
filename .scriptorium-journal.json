@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0058-ambient-lighting-overlay",
+  "timestamp": "2026-03-22T05:16:27Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0058-ambient-lighting-overlay.md",
+      "destination": "tickets/in-progress/0058-ambient-lighting-overlay.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0058-ambient-lighting-overlay.md",
+      "content": "# Ambient lighting overlay — per-act tint and vignette\n\n**Area:** visual-effects\n\nRender a full-screen ambient overlay after the world but before UI: a per-act color tint plus vignette darkening at edges. This is distinct from the vignette in ticket 0034 (screen effects) — 0034 handles death/flash effects; this ticket handles the always-on atmospheric overlay.\n\n## What to do\n\n### Per-act tint\n\nDefine act tint colors as constants:\n```nim\nconst ActTints: array[5, (uint8, uint8, uint8, uint8)] = [\n  (255'u8, 200'u8, 100'u8, 20'u8),  # Act 1: warm gold\n  (100'u8, 160'u8, 255'u8, 20'u8),  # Act 2: soft blue\n  (160'u8, 100'u8, 200'u8, 20'u8),  # Act 3: muted purple\n  (60'u8,  60'u8,  140'u8, 26'u8),  # Act 4: deep indigo\n  (255'u8, 255'u8, 255'u8, 15'u8),  # Act 5: white/prismatic\n]\n```\n\nLook up act from current level number (levels 1–6 = Act 1, 7–12 = Act 2, 13–18 = Act 3, 19–24 = Act 4, 25–30 = Act 5).\n\nDraw a full-screen rect with the act tint color and alpha after all world rendering, before UI.\n\n### Vignette\n\nDraw 4 darkening rects (or gradient-approximation rects) at screen edges:\n- Each rect is ~100px wide/tall at each edge\n- Color: black at increasing alpha — draw multiple overlapping rects at 5–10 alpha each to build up a soft edge\n- Target: ~38 alpha (0.15 × 255) at the corner extremes\n\nA simple approximation: draw 3 passes per edge, each 30% narrower and slightly higher alpha. This avoids a shader requirement.\n\n### Rendering order\n\nIn `src/systems/renderer.nim`, after all world objects (characters, platforms, particles) but before UI draws:\n1. Draw per-act tint overlay (full-screen rect)\n2. Draw vignette rects (4 edges)\n\n### Coordinate note\n\nIf ticket 0034 (screenEffects.nim) is already implemented and draws a vignette, check for conflict. If so, remove the vignette from 0034's scope and consolidate here.\n\n## Files\n\n`src/systems/renderer.nim`\n\n## Testing\n\nVisual: play levels in each act — subtle color shift visible. Edges of the screen are darker than the center. `make test` passes.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0058-ambient-lighting-overlay\n",
+      "contentHash": "AD266E2699B26CEC4EAC5EB9B40A3C9D789073E2"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0058-ambient-lighting-overlay"
+}
