@@ -16,7 +16,7 @@ When a character dies (touches hazard or falls off screen):
 - Animation doesn't interrupt other characters
 - `make test` passes
 
-**Worktree:** /private/var/folders/ys/98yrt60d6dz7l3ml2s6p45480000gn/T/scriptorium/together-nim-31dcad70cc70b542/worktrees/tickets/0028-death-respawn-animation
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0028-death-respawn-animation
 
 ## Prediction
 - predicted_difficulty: hard
