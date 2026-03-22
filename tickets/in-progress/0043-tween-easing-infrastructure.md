@@ -64,3 +64,5 @@ Write `tests/test_animation.nim`:
 - Call `updateTweens` with dt=0.5 again — verify `onComplete` fired and tween is inactive
 - Test `cancelTween` deactivates mid-flight
 - `make test` passes
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0043-tween-easing-infrastructure
