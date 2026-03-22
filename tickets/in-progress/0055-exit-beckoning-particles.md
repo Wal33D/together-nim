@@ -86,3 +86,8 @@ let lifeRatio = if p.life < fadeWindow: p.life / fadeWindow else: 1.0
 ```
 
 This makes existing particles unchanged (their `fadeTime` is 0 so they fall back to `p.maxLife`) while beckoning particles stay fully opaque until 0.5s remaining and then fade. All existing emitters keep `gravityScale: 1.0` treatment and should also set `fadeTime: 0.0` (or omit, relying on zero-initialization).
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change adding a new particle emitter proc and per-frame timer logic with proximity detection, plus a review-requested fix to add a fadeTime field and update the renderer — straightforward but the extra renderer change from review feedback adds slight complexity, one attempt expected.
