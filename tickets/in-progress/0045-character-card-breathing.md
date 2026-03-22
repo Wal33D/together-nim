@@ -37,3 +37,5 @@ Use chroma's color utilities to pulse lightness:
 ## Testing
 
 Visual: all cards gently breathe (scale + color pulse) with per-card timing offset. Hover/navigate to a card — glow ring appears. Active character card has a steady glow.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0045-character-card-breathing
