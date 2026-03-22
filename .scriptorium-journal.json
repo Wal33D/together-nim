@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0064",
+  "timestamp": "2026-03-22T07:47:16Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0064.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0064-character-stacking-riding.md\n**Ticket ID:** 0064\n**Branch:** scriptorium/ticket-0064\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0064-character-stacking-riding\n**Summary:** Add character stacking/riding system: ridingCharacterId field on Character, riding detection after character-character collision pass (grounded + feet within 2px + horizontal overlap), and horizontal carry propagation sorted by Y descending for multi-level stacks. 4 new unit tests cover two-char riding, three-char stack, jump clearing riding, and side-by-side non-riding.\n",
+      "contentHash": "46131B72D16B5E28103D2AA7B7115C8F2C3B4CC9"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0064"
+}
