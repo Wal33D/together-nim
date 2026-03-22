@@ -171,3 +171,8 @@ Merge with strategy ort failed.
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 4m59s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 22
+- reasoning: 6-file change with new game state is well-patterned but has failed merge twice on gamepad.nim conflict; agent must rebase on current master before coding to avoid the same merge-queue failure, adding integration risk and likely requiring careful conflict resolution.
