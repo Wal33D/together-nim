@@ -55,3 +55,32 @@ Done. Here's what was changed across 3 files:
 ```text
 /stretch recovery lerp.\n- **`src/game.nim`**: On win detection (`allAtExit`), sets each character's `celebrateTimer = i * 0.1` for 100ms stagger. Also added `updateAnimation` calls in the `levelWin` state so bounces play during the transition.\n- **`src/systems/renderer.nim`**: When `celebrating` is true, renders the mouth as a taller filled rect (height 3, shifted 1px up) instead of the flat neutral line.","stop_reason":"end_turn","session_id":"6c8ae1e9-298b-49ab-89f9-cbeac321d535","total_cost_usd":0.6992332499999998,"usage":{"input_tokens":17,"cache_creation_input_tokens":48351,"cache_read_input_tokens":602759,"output_tokens":3823,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":48351,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":17,"outputTokens":3823,"cacheReadInputTokens":602759,"cacheCreationInputTokens":48351,"webSearchRequests":0,"costUSD":0.6992332499999998,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"b4ce628c-7632-4e35-aaa3-7c13e98d0bd4"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m15s
+
+**Review Feedback:** **Bug: first character's bounce never fires**
+
+In `src/game.nim` line 658, character at index 0 gets `celebrateTimer = float(0) * 0.1 = 0.0`.
+
+In `src/entities/character.nim` line 135, the countdown block only runs when `c.celebrateTimer > 0.0`:
+
+```nim
+if c.celebrateTimer > 0.0 and not c.celebrating:
+```
+
+Since the guard is a strict `> 0.0`, the first character is never entered into the countdown path and never sets `celebrating = true` or `squashY = 0.8`. The first character's bounce silently does nothing.
+
+**Fix:** Give every character a small positive timer by adding a tiny epsilon offset so they all pass through the countdown path, e.g.:
+
+```nim
+game.characters[i].celebrateTimer = float(i) * 0.1 + 0.001
+```
+
+Or alternatively, change the trigger condition to `>= 0.0` paired with a separate "has been armed" sentinel (e.g. initialise `celebrateTimer` to `-1.0` and only arm it on win).
+
+Everything else looks correct: stagger values, squash/overshoot sequence, settle-and-clear logic, `levelWin` animation update, and the happy-mouth renderer change all match the ticket requirements.
