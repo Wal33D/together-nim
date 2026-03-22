@@ -135,3 +135,39 @@ ng)\n- **`src/systems/ui.nim`** — Added `renderStoryBeat` proc (full black bac
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 1m12s
+
+## Merge Queue Failure
+- Summary: Added storyBeat game state for inter-level narrative screens. Extended Level with interLevelNarration field, added typewriter text reveal on a dark screen with "Press Space to continue" prompt, wired keyboard/gamepad input, added charactersMet bitmask derived from currentLevel, and set test narration on level 5 (Luca's intro). All tests pass.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Auto-merging src/game.nim
+Merge made by the 'ort' strategy.
+ src/entities/character.nim | 51 ++++++++++++++++++++++++++++++++++++++++++++--
+ src/game.nim               |  1 +
+ src/systems/renderer.nim   | 29 +++++++++++++++-----------
+ 3 files changed, 67 insertions(+), 14 deletions(-)
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 299
+- coding_wall_seconds: 206
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 876134
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 4m59s.
