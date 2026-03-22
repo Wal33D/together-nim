@@ -21,3 +21,8 @@ if dist < ProximityNear:
   renderConnectionLine(...)
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0092-limbic-resonance
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in renderer.nim extending a distance threshold and adjusting a fade formula — straightforward math modification with no cross-module integration.
