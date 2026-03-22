@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0044",
+  "timestamp": "2026-03-22T03:55:48Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0044.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0044-menu-entrance-animations.md\n**Ticket ID:** 0044\n**Branch:** scriptorium/ticket-0044\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0044-menu-entrance-animations\n**Summary:** Added menu entrance animations using the tween engine from ticket 0043. Title fades in over 0.4s with easeOutCubic, character cards slide up with 80ms stagger delay, and the Begin Journey button scales in with easeOutElastic bounce. Entrance replays on every re-entry to the menu state. Added optional delay parameter to startTween for stagger support.\n",
+      "contentHash": "5605200278F9E8AF7DC9E04FD2D60920C2D3F0B9"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0044"
+}
