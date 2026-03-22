@@ -45,3 +45,10 @@ Done. Three files changed:
 ```text
 (range -1..+1), initialized to `0.0`\n- **`src/game.nim`**: Lerps `pupilOffset` toward `+1.0`/`-1.0` based on proximity target direction (fast snap at 10x/s), and smoothly reverts to facing direction at ~3.3x/s (~0.3s) when `proximityTarget` becomes `-1`\n- **`src/systems/renderer.nim`**: Replaced the binary pupil offset computation with a threshold on `ch.pupilOffset` (>=0.33 → 1, <=-0.33 → -1, else 0)","stop_reason":"end_turn","session_id":"b92ec315-a52c-4616-9a72-c1a588431c6e","total_cost_usd":0.5650187499999999,"usage":{"input_tokens":18,"cache_creation_input_tokens":32485,"cache_read_input_tokens":509195,"output_tokens":4292,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":32485,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":18,"outputTokens":4292,"cacheReadInputTokens":509195,"cacheCreationInputTokens":32485,"webSearchRequests":0,"costUSD":0.5650187499999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"9ab6fed9-595a-4889-beb9-777dfd7ff1b2"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 37s
