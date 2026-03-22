@@ -27,3 +27,8 @@ Replace the single "Begin Journey" button with a proper 4-button vertical menu: 
      hasSaveProgress: bool = false
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0096-menu-ui
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Primarily single-file UI change (ui.nim) replacing one button with a 4-button menu, adding cursor navigation state, and reading save data for Continue dimming — moderate logic complexity with existing tween infrastructure, but integration risk with immediate-mode rendering and animation timing may require minor iteration.
