@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0078-emotional-arc-audio",
+  "timestamp": "2026-03-22T09:19:30Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0078-emotional-arc-audio.md",
+      "destination": "tickets/in-progress/0078-emotional-arc-audio.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0078-emotional-arc-audio.md",
+      "content": "# Emotional arc audio progression\n\n**Area:** limbic-resonance\n**Depends:** 0077\n\nEvolve the character oscillator amplitudes and interval character per act to mirror the friendship narrative arc.\n\n## What exists\n\nAfter ticket 0077, 6 per-character oscillators play at proximity-scaled amplitudes. The audio system uses `ActPalettes` per act with a 2.5s crossfade. `src/constants.nim` defines `TonalPalette`.\n\n## What to do\n\n**Add per-act oscillator configuration to `src/constants.nim`:**\n```nim\nCharOscillatorActConfig* = object\n  ampMultiplier*: float    # scale applied to proximity-derived amplitude\n  onDuration*: float       # seconds oscillator plays when alone\n  offDuration*: float      # seconds of silence when alone\n  intervalShift*: float    # semitone shift applied to this act (0 = none)\n\nCharOscActConfigs*: array[5, CharOscillatorActConfig] = [\n  (ampMultiplier: 0.5, onDuration: 1.5, offDuration: 6.0, intervalShift: 0.0), # Act 1\n  (ampMultiplier: 0.7, onDuration: 2.0, offDuration: 3.0, intervalShift: 0.0), # Act 2\n  (ampMultiplier: 0.9, onDuration: 3.0, offDuration: 2.0, intervalShift: 0.0), # Act 3\n  (ampMultiplier: 1.0, onDuration: 2.0, offDuration: 2.0, intervalShift: 1.0), # Act 4: +1 semitone on Luca (dissonance)\n  (ampMultiplier: 1.0, onDuration: 3.0, offDuration: 1.0, intervalShift: 0.0), # Act 5: resolved\n]\n```\n\n**In `src/systems/audio.nim`:**\n- Add `setCharOscActConfig*(config: CharOscillatorActConfig)` proc — stores config, applied in next buffer fill.\n- Apply `ampMultiplier` when computing `targetAmp` in `setCharacterDistance()`.\n- Apply `onDuration`/`offDuration` to the alone-state intermittent toggle.\n- Apply `intervalShift` as a semitone multiplier to Luca's oscillator frequency in Act 4: `freq * pow(2.0, intervalShift / 12.0)`.\n\n**Call site:** in `loadLevel()` in `src/game.nim`, after `setActPalette()`, also call `setCharOscActConfig(CharOscActConfigs[actIdx])`.\n\n**Files:** `src/constants.nim`, `src/systems/audio.nim`, `src/game.nim`\n\n## Testing\n\nPlay through levels in different acts. Act 1 should feel sparse and lonely. Act 4 should have a slight dissonant quality when characters are separated. Act 5 should feel warm and resolved when all 6 are together. `make test` passes.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0078-emotional-arc-audio\n",
+      "contentHash": "5554606455E9EE7C85E4DC7F9FE27F079656EDEA"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0078-emotional-arc-audio"
+}
