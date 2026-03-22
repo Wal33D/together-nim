@@ -29,3 +29,8 @@ In `src/game.nim`, in the `Game* = object` block, add:
 prevFullGroup*: bool  # tracks fullGroup state for rising-edge detection
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0091-limbic-resonance
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change adding one bool field and ~5 lines of rising-edge detection calling an already-existing triggerFlash API, no integration risk.
