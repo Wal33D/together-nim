@@ -22,3 +22,5 @@ In `src/systems/renderer.nim`, replace the existing binary `pupilOffset: cint` l
 
 ```nim
 let pupilOffset: cint = if ch.pupilOffset >= 0.33: 1 elif ch.pupilOffset <= -0.33: -1 else: 0
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0086-emotional-expression
