@@ -41,3 +41,5 @@ Use bumpy's `Rect` for the exit zone AABB.
 ## Testing
 
 Visual: stand near an exit — particles float upward at a steady rate. Walk within 100px — rate doubles noticeably. Walk away — rate halves back. Particles fade as they rise. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0055-exit-beckoning-particles
