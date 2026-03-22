@@ -123,3 +123,10 @@ Done. Changes submitted:
 ```text
 Added `ridingCharacterId: int` field (default -1)\n- **`src/systems/physics.nim`** — `prevX` snapshot taken before the per-character physics loop (fixes the review bug), riding detection after char-char collision pass, carry propagation sorted Y-descending for multi-level stacks\n- **`tests/test_physics.nim`** — 4 tests with pre-set `vx=300` and tight `< 0.05` tolerance to reliably detect carry behavior","stop_reason":"end_turn","session_id":"fd51d55c-1fa1-492e-9a6f-946c74b02268","total_cost_usd":0.7795930000000001,"usage":{"input_tokens":20,"cache_creation_input_tokens":43012,"cache_read_input_tokens":683086,"output_tokens":6765,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":43012,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":20,"outputTokens":6765,"cacheReadInputTokens":683086,"cacheCreationInputTokens":43012,"webSearchRequests":0,"costUSD":0.7795930000000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"d999f648-8b94-4eb6-bc4d-af65e3a03159"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 137
+- Wall Time: 2m4s
