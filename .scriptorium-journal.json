@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0080",
+  "timestamp": "2026-03-22T18:17:16Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0080.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0080-settings-persistence.md\n**Ticket ID:** 0080\n**Branch:** scriptorium/ticket-0080\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0080-settings-persistence\n**Summary:** Added windowPreset to SaveData with migration logic for old saves, save on settings change, and startup application with screen-size fallback. Updated tests for defaults, round-trip, migration, and individual save procs. All tests pass.\n",
+      "contentHash": "821C9E937D6A7FB05503E5BB024AB1B14CE70CB2"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0080"
+}
