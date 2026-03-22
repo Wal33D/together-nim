@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0094",
+  "timestamp": "2026-03-22T22:31:31Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0094.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0094-sdl2-removal.md\n**Ticket ID:** 0094\n**Branch:** scriptorium/ticket-0094\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0094-sdl2-removal\n**Summary:** Replaced quoted relative import paths in tests/test_gamepad.nim with standard Nim module paths (using the --path set in tests/config.nims), following project import conventions.\n",
+      "contentHash": "36B9667FDD70827F0BEC1BD7F03F1B8F4AFE9BEA"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0094"
+}
