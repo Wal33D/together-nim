@@ -82,3 +82,10 @@ Done. Changes submitted:
 ```text
 death triggers `screenEffects.triggerShake(camera, 4.0, 0.3)`, level complete triggers `screenEffects.triggerFlash(white, 0.5)`, effects updated each frame.\n- **`src/systems/renderer.nim`** — Renders flash overlay at full alpha (255) after gameplay, before transition overlay.\n- **`tests/test_screen_effects.nim`** — 10 tests covering flash lifecycle, shake delegation, vignette state, and alpha decay.","stop_reason":"end_turn","session_id":"39a5824d-9196-4f5d-9a7d-0f98784f7e1f","total_cost_usd":1.1230044999999997,"usage":{"input_tokens":25,"cache_creation_input_tokens":55040,"cache_read_input_tokens":1109959,"output_tokens":8956,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":55040,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":25,"outputTokens":8956,"cacheReadInputTokens":1109959,"cacheCreationInputTokens":55040,"webSearchRequests":0,"costUSD":1.1230044999999997,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"5eaf86af-ac90-4c83-aeae-e06358d61409"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 41s
