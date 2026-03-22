@@ -66,3 +66,10 @@ Done. Added the `aetherPlane` backdrop scene with:
 ```text
 al body**: Large centered diffuse glow at top-center\n- **Stars**: 20 steady white/pale-blue motes at alpha 40 (no twinkling)\n- **Aurora**: 6 soft full-height vertical bands at alpha 12\n- **Mist**: Higher alpha (30+) for cloud-like effect using haze color\n- **Ambient strata**: Two overlapping horizontal bands at alpha 16\n- **Horizon bands**: Parallax value of 0.06\n- **Test**: Verifies levels 25 and 30 map to `aetherPlane`","stop_reason":"end_turn","session_id":"2accdd20-6974-41be-a00b-dfdd1040432f","total_cost_usd":0.806273,"usage":{"input_tokens":24,"cache_creation_input_tokens":40180,"cache_read_input_tokens":750406,"output_tokens":7193,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":40180,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":24,"outputTokens":7193,"cacheReadInputTokens":750406,"cacheCreationInputTokens":40180,"webSearchRequests":0,"costUSD":0.806273,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"6ff639cf-ffb9-4eab-ac09-36f8ff67c56a"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 55s
