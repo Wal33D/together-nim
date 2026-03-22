@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0069-happy-bounce-level-complete",
+  "timestamp": "2026-03-22T08:21:06Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0069-happy-bounce-level-complete.md",
+      "destination": "tickets/in-progress/0069-happy-bounce-level-complete.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0069-happy-bounce-level-complete.md",
+      "content": "# Happy bounce on level complete\n\n**Area:** emotional-expression\n\nWhen all characters reach their exits, each character plays a staggered happy bounce animation before the level transition fires.\n\n## What exists\n\n`src/game.nim` detects the win condition (`allAtExit`) and transitions to `levelWin` state with a `levelWinTimer` counting up. The level transition (fade-out) fires after the tween completes. Characters at exits have `contentment: float` and `atExit: bool`. Squash/stretch is already supported via `squashX`/`squashY` on `Character`.\n\n## What to do\n\n**Add fields to `Character` in `src/entities/character.nim`:**\n- `celebrateTimer: float` — counts down from a stagger delay, then triggers the bounce.\n- `celebrating: bool` — true while the bounce sequence is active.\n\n**On win condition detection in `src/game.nim`** (the `allAtExit` block):\n- For each character at index i, set `celebrateTimer = float(i) * 0.1` (100ms stagger per character).\n\n**In `updateAnimation()` in `src/entities/character.nim`,** handle celebration:\n- Count down `celebrateTimer`. When it reaches 0 and `celebrating` is not yet active:\n  - Set `celebrating = true`.\n  - Apply squash/stretch: `squashY = 0.8` (compress down).\n- After the compress phase (0.08s): spring to `squashY = 1.15` (overshoot).\n- Let the existing squash/stretch lerp recover to 1.0 naturally over ~0.4s.\n- Clear `celebrating` when `squashY` is within 0.02 of 1.0.\n\n**Mouth expression (if F-01 faces are implemented):** when `celebrating = true`, render the mouth as an upward arc (a taller filled rect, `height: 3`, shifted 1px upward) instead of the flat neutral line.\n\n**Files:** `src/entities/character.nim` (new fields + celebration logic), `src/game.nim` (trigger celebration on win), `src/systems/renderer.nim` (happy mouth if faces exist)\n\n## Testing\n\nComplete a level with multiple characters. Verify: bounces fire in staggered sequence (100ms apart), each character compresses then overshoots before settling. Verify mouth changes to a taller rect during the bounce if F-01 is implemented. `make test` passes.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0069-happy-bounce-level-complete\n",
+      "contentHash": "1B71FAA9AE0FD062DF2216D40245736B75F476EA"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0069-happy-bounce-level-complete"
+}
