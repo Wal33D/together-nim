@@ -49,3 +49,5 @@ If ticket 0034 (screenEffects.nim) is already implemented and draws a vignette, 
 ## Testing
 
 Visual: play levels in each act — subtle color shift visible. Edges of the screen are darker than the center. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0058-ambient-lighting-overlay
