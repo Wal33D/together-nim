@@ -48,3 +48,5 @@ Play `soundCharSwitch` (already defined in `src/systems/audio.nim`) on character
 ## Testing
 
 Visual: press 1–6 to switch characters. A white ring expands and fades on the newly active character. The previously active character dims briefly. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0057-character-switch-flourish
