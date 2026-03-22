@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0047",
+  "timestamp": "2026-03-22T04:30:22Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0047.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0047-pause-menu-dim-overlay.md\n**Ticket ID:** 0047\n**Branch:** scriptorium/ticket-0047\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0047-pause-menu-dim-overlay\n**Summary:** Added animated pause menu with smooth dim overlay (0→60% alpha, 0.2s easeOutCubic), slide-in modal from top (-300→0, 0.25s easeOutCubic), and staggered button fade-in (50ms apart). Exit animation correctly renders even after state leaves paused, fixing the instant-cut issue from the previous review. SDL dim overlay removed from renderer.nim; the Silky UI layer handles all pause dimming.\n",
+      "contentHash": "C3737181630FBF50E597BEA5D9023FA93220B2F3"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0047"
+}
