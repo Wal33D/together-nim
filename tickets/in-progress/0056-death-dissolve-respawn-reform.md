@@ -58,3 +58,8 @@ The converging behavior can be implemented by setting `vx/vy` toward the target 
 Die on spikes: character vanishes, 15–20 particles burst outward and fall. Character reappears at spawn with particles converging. During the 0.3s reform, walk into spikes — character is invulnerable. `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0056-death-dissolve-respawn-reform
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Three-file change with a two-phase state machine (dissolve→reform), converging particle behavior requiring new update logic, and invulnerability integration into the collision system — likely needs 2 attempts due to cross-module sequencing risk.
