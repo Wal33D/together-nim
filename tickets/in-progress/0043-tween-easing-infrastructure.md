@@ -142,3 +142,8 @@ test "completed slots are reused":
 ```
 
 Everything else is correct: all 6 easing functions are present with proper implementations and boundary behaviour, the `Tween` type matches the spec (including the `onComplete` callback), and the remaining tests cover the required scenarios.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single new file with well-specified types and pure functions (easing math, tween pool), plus a test file — straightforward Nim but requires correct math implementations and callback wiring, one attempt expected.
