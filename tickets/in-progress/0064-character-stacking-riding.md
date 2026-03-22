@@ -41,3 +41,8 @@ After resolving physics for all characters, apply horizontal carry:
 4. Characters standing side-by-side (not on top): verify no riding relationship is set.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0064-character-stacking-riding
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change with well-specified riding detection and carry propagation logic; existing moving-platform riding pattern to follow reduces risk, but multi-level stack propagation ordering and 4 unit tests add moderate complexity.
