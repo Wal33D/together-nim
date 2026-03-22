@@ -37,3 +37,5 @@ In `src/game.nim` (or wherever jump events are dispatched), call `emitJump` or `
 - Jump with any character: 6–8 particles fan downward from feet, fade over 0.3s, slightly whitened color
 - Double-jump with Pip: 10 particles, wider spread
 - `make test` passes
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0052-jump-burst-particles
