@@ -109,3 +109,37 @@ ight with pulse, mouse support\n- **`together.nim`** — Loads `highestCompleted
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 57s
+
+## Merge Queue Failure
+- Summary: Add level select screen: new `levelSelect` GameState with 6-column grid grouped by act, menu updated with "New Game"/"Level Select" options, color-coded cells (locked/completed/current), arrow key + gamepad navigation, `highestCompletedLevel` persistence in save file, 16 new tests.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Merge made by the 'ort' strategy.
+ src/systems/levels.nim | 218 ++++++++++++++++++++++++-------------------------
+ tests/test_level.nim   |  77 +++++++++++++++++
+ 2 files changed, 186 insertions(+), 109 deletions(-)
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 890
+- coding_wall_seconds: 446
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 1039471
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: accurate
+- brief_summary: Predicted hard, actual was hard with 1 attempt(s) in 14m50s.
