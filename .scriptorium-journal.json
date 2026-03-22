@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0041",
+  "timestamp": "2026-03-22T04:08:42Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0041.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0041-replace-sdl2-scancodes.md\n**Ticket ID:** 0041\n**Branch:** scriptorium/ticket-0041\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0041-replace-sdl2-scancodes\n**Summary:** Replaced SDL2 scancode integer constants with Windy Button enum values across input.nim, game.nim, gamepad.nim, together.nim, and tests. Removed `import sdl2` from input.nim, removed SCANCODE_* constants, changed processKey/handleKey signatures to accept windy.Button, and removed the SDL2 handleInput event-pump proc. All tests pass.\n",
+      "contentHash": "648A1FE31AE283CA2FBE10E6576AB281F3D1828F"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0041"
+}
