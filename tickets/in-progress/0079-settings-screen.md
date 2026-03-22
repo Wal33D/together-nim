@@ -110,3 +110,8 @@ Currently, `applySettingsChange` case 2 in `src/together.nim` only flips `game.v
    This ensures the saved preference actually takes effect when the game launches.
 
 Everything else looks correct: the `settings` state, `previousState` tracking, three option rows, Back button, pause menu 4th button, main menu Settings link, window resize with content scale, fullscreen toggle reusing the existing proc, and save/load of all preferences.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Touches 4+ files with new game state, full settings UI rendering, multi-directional input handling, platform-specific VSync control, and integration into both main menu and pause menu navigation cycles — likely needs 2-3 attempts due to UI/input integration risk and VSync platform specifics.
