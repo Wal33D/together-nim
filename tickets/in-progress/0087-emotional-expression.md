@@ -17,3 +17,5 @@ if ch.celebrating:
   drawFilledRect(renderer, mouthX, mouthY - 1, mouthW, 3)
 else:
   drawFilledRect(renderer, mouthX, mouthY, mouthW, 2)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0087-emotional-expression
