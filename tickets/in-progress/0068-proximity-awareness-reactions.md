@@ -34,3 +34,5 @@ Characters have `contentment: float` which currently only responds to exit proxi
 ## Testing
 
 Move two characters within 80px: verify they lean slightly toward each other and eyes track toward each other. Move them apart: verify lean smoothly returns to 0. Test with 3+ characters: verify each faces the closest one.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0068-proximity-awareness-reactions
