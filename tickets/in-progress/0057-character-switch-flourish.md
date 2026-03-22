@@ -50,3 +50,8 @@ Play `soundCharSwitch` (already defined in `src/systems/audio.nim`) on character
 Visual: press 1–6 to switch characters. A white ring expands and fades on the newly active character. The previously active character dims briefly. `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0057-character-switch-flourish
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Three-file change (particles, renderer, game) adding a new particle type, emit/update logic, dim timer, and sound trigger — moderate complexity with clear spec, likely one attempt.
