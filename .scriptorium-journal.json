@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0050",
+  "timestamp": "2026-03-22T04:14:18Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0050.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0050-character-glow-rendering.md\n**Ticket ID:** 0050\n**Branch:** scriptorium/ticket-0050\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0050-character-glow-rendering\n**Summary:** Added pulsing colored halo glow behind all 6 characters in the render loop. Uses 3-pass additive blending for soft falloff. Active character gets a larger (2.7x) and brighter glow; inactive characters get a subtler (1.8x) one. Glow intensity pulses on a 3-second sine period. Character colors come from constants (CHAR_COLORS). Only renderer.nim was changed.\n",
+      "contentHash": "2A6E563B543E7FEAF1D5A31D7F0504FBB4428CD3"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0050"
+}
