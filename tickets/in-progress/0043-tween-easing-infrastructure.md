@@ -66,3 +66,8 @@ Write `tests/test_animation.nim`:
 - `make test` passes
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0043-tween-easing-infrastructure
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single new file with well-specified types and pure functions (easing math, tween pool), plus a test file — straightforward Nim but requires correct math implementations and callback wiring, one attempt expected.
