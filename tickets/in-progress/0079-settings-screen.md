@@ -49,3 +49,5 @@ WindowPresets*: array[4, tuple[w, h: int]] = [
 ## Testing
 
 Open settings from main menu: verify all 3 options display. Change window size preset: verify window resizes. Toggle fullscreen: verify it works. Press Back: verify return to menu. Open settings from pause: verify return to pause after Back. Navigate with arrow keys: verify cursor moves correctly. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0079-settings-screen
