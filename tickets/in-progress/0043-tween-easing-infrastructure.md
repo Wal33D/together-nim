@@ -89,3 +89,56 @@ Tests in `tests/test_animation.nim` cover easing boundaries, tween lifecycle (ha
 ```text
 `easeOutCubic`, `easeIn`\n- **Tween** value type with start/end values, duration, easing proc, and callbacks\n- **TweenPool** with 64 fixed slots — `initTweenPool`, `startTween`, `updateTweens`, `cancelTween`\n\nTests in `tests/test_animation.nim` cover easing boundaries, tween lifecycle (half-step + completion), cancel mid-flight, pool overflow, and chaining via `onComplete`. All pass with `make test`.","stop_reason":"end_turn","session_id":"2e32aad4-3b27-41e9-9fb1-bca6c546c63b","total_cost_usd":0.42356449999999995,"usage":{"input_tokens":15,"cache_creation_input_tokens":24226,"cache_read_input_tokens":288054,"output_tokens":5122,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":24226,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":15,"outputTokens":5122,"cacheReadInputTokens":288054,"cacheCreationInputTokens":24226,"webSearchRequests":0,"costUSD":0.42356449999999995,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"4a9eb520-5d4f-4c22-89a4-bcba2ab4da69"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m7s
+
+**Review Feedback:** ## Critical: `startTween` does not reuse completed/cancelled slots
+
+The ticket specifies "64 **concurrent** tweens" — the pool is meant to support 64 tweens running at the same time, cycling through slots as animations complete. The current implementation treats `count` as an ever-incrementing cursor:
+
+```nim
+if pool.count >= PoolCapacity:
+  return -1
+let idx = pool.count
+pool.tweens[idx] = Tween(...)
+pool.count += 1
+```
+
+Once 64 tweens have been started in total (not 64 concurrently), `pool.count == 64` and every subsequent `startTween` call returns `-1` — even if all 64 slots are inactive/complete. For a UI system that runs across an entire game session (menu enter/exit, button hovers, transitions, HUD strips), the pool will be permanently exhausted long before the game ends.
+
+**Fix:** Scan for an inactive slot before expanding:
+
+```nim
+proc startTween*(...): int =
+  # Reuse a completed/cancelled slot first
+  for i in 0..<pool.count:
+    if not pool.tweens[i].active:
+      pool.tweens[i] = Tween(startVal: startVal, ...)
+      return i
+  # No inactive slots — expand if room remains
+  if pool.count >= PoolCapacity:
+    return -1
+  let idx = pool.count
+  pool.tweens[idx] = Tween(startVal: startVal, ...)
+  pool.count += 1
+  idx
+```
+
+The existing "pool full returns -1" test still passes with this fix (it fills all 64 slots without completing any), but an additional test should be added to verify that a completed slot is reused:
+
+```nim
+test "completed slots are reused":
+  var pool = initTweenPool()
+  let idx1 = startTween(pool, 0.0, 1.0, 0.1, linear, proc(v: float) = discard, nil)
+  updateTweens(pool, 0.1)  # complete it
+  check not pool.tweens[idx1].active
+  let idx2 = startTween(pool, 0.0, 1.0, 0.1, linear, proc(v: float) = discard, nil)
+  check idx2 == idx1  # slot was reused
+```
+
+Everything else is correct: all 6 easing functions are present with proper implementations and boundary behaviour, the `Tween` type matches the spec (including the `onComplete` callback), and the remaining tests cover the required scenarios.
