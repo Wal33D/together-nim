@@ -18,3 +18,8 @@ Add special scripted moments triggered by gameplay events:
 - `make test` passes
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0033-scripted-moments
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Cross-module implementation touching game state (triggeredMoments set), a new scripted moments module, main loop integration, and narration/rendering systems, with 4+ distinct event-detection conditions and a timed screen-brightening effect for level 30 — likely needs 2 attempts due to integration complexity across physics, narration, and rendering.
