@@ -16,3 +16,5 @@ priority: low
 ```nim
 proc normalizeAxis(value: int, logMin: int, logMax: int): int16 =
   ## Normalize a HID axis value from [logMin, logMax] to -32768..32767.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0095-sdl2-removal
