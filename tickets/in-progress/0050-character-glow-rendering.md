@@ -31,3 +31,5 @@ Use vmath's Vec2 for position math if needed. Character colors come from constan
 ## Testing
 
 Visual: all 6 characters have a soft colored halo. The active character's halo is noticeably larger and brighter. Halo intensity slowly pulses (3s period). Switching active character moves the bright glow.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0050-character-glow-rendering
