@@ -42,3 +42,8 @@ Visual play-through of each level. Verify:
 3. `make test` passes (levels compile and `allLevels` is updated to include the new levels).
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0065-stacking-puzzle-levels
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file additive change following existing level patterns, but requires spatial reasoning to design platform layouts that enforce stacking constraints (correct heights, exit placements), likely one attempt with possible minor adjustments.
