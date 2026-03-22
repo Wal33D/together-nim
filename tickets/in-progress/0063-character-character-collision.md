@@ -34,3 +34,5 @@ After the existing platform and moving-platform collision pass in `updatePhysics
 1. Place two characters overlapping horizontally, run one physics step, verify they no longer intersect and are side by side.
 2. Place character A directly above character B with downward velocity; run one physics step; verify A lands on B (`grounded = true`), characters are no longer overlapping.
 3. Verify dying/respawning characters are skipped (no collision resolution applied to them).
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0063-character-character-collision
