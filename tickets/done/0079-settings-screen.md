@@ -139,3 +139,76 @@ ray with 4 size options: 800x500, 1120x700, 1440x900, 1920x1200
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 1m14s
+
+## Merge Queue Success
+- Summary: Add settings screen with window size, fullscreen, and VSync controls. Settings accessible from main menu (Escape key or "Settings" link) and pause menu (4th button). Three option rows with keyboard navigation. VSync toggle now actually calls platform-specific OpenGL swap interval functions (CGL on macOS, wglSwapIntervalEXT on Windows, glXSwapIntervalMESA on Linux) and applies saved preference on startup.\n
+### Quality Check Output
+```text
+ characters are pushed apart horizontally
+  [OK] character lands on top of another character
+  [OK] dying characters are skipped in collision
+  [OK] respawning characters are skipped in collision
+
+[Suite] character stacking and riding
+  [OK] rider follows base character horizontally
+  [OK] three-character stack moves together
+  [OK] jumping clears riding relationship
+  [OK] side-by-side characters do not ride
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns fullscreen false
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip fullscreen true
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 671
+- coding_wall_seconds: 462
+- test_wall_seconds: 18
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 951412
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: overestimated
+- brief_summary: Predicted hard, actual was easy with 1 attempt(s) in 11m11s.
