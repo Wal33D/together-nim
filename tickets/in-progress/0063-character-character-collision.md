@@ -36,3 +36,8 @@ After the existing platform and moving-platform collision pass in `updatePhysics
 3. Verify dying/respawning characters are skipped (no collision resolution applied to them).
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0063-character-character-collision
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file physics change with well-specified AABB pair iteration and resolution logic, plus three unit tests; moderate algorithmic complexity but clear formulas reduce ambiguity, one attempt expected.
