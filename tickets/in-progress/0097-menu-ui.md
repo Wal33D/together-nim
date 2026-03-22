@@ -27,3 +27,5 @@ type
 var
   bgChars: array[8, BgChar]
   bgCharsInit: bool = false
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0097-menu-ui
