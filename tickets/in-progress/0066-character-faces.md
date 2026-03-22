@@ -40,3 +40,8 @@ In the character render loop in `src/systems/renderer.nim`, after drawing the ch
 Visual: all 6 characters show visible eyes and a mouth. Eyes shift direction when facing changes. Features scale with character size (Bruno has larger eyes than Cara). Squash/stretch deformation moves features with the character body.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0066-character-faces
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Single-file additive rendering code in an existing loop with explicit positioning formulas provided, no new state or cross-module changes, one attempt expected.
