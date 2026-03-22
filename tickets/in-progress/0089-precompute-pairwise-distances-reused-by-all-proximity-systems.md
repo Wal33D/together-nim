@@ -45,3 +45,8 @@ for i in 0..<n:
     # j > i: already filled from i < j pass
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0089-precompute-pairwise-distances-reused-by-all-proximity-systems
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file refactor of two O(n²) loops into a shared distance matrix with clear provided code, but touching proximity logic that feeds multiple downstream systems (contentment, lean, glow, audio) adds moderate integration risk requiring careful verification.
