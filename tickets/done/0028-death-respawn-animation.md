@@ -154,3 +154,83 @@ eath → respawn fade-in.\n- **`src/systems/physics.nim`** — Dying/respawning 
 - Backend: claude-code
 - Exit Code: 0
 - Wall Time: 1m11s
+
+## Merge Queue Success
+- Summary: Implement death/respawn visual effects: red flash (3x 50ms on/off), 8-10 particle burst, screen shake (4px, 300ms), and respawn fade-in (alpha 0→255 over 300ms). Added deathTimer, respawnTimer, deathFlashCount to Character. Characters non-interactive during animation. All 107 tests pass.\n
+### Quality Check Output
+```text
+lamped to MAX_FALL_SPEED
+
+[Suite] platform collision
+  [OK] character lands on platform from above
+  [OK] grounded is false when airborne
+  [OK] character does not pass through platform floor
+  [OK] horizontal movement is blocked by wall platform
+
+[Suite] applyJump
+  [OK] jump sets vy to JUMP_VELOCITY when grounded
+  [OK] jump does nothing when not grounded
+
+[Suite] hazard collision
+  [OK] character touching hazard is marked dead
+  [OK] character not touching hazard is not dead
+
+[Suite] exit detection
+  [OK] character in their exit zone is marked exited
+  [OK] character in another character's exit is not marked
+  [OK] character not in exit zone is not marked
+
+[Suite] button/door mechanics
+  [OK] grounded character on button opens matching door
+  [OK] heavy button only responds to Bruno
+  [OK] Bruno can press heavy button
+  [OK] door closes when character leaves button
+  [OK] closed door blocks character
+
+[Suite] wall jump (Cara)
+  [OK] Cara detects wall touch when hitting wall while airborne
+  [OK] Cara wall-slide caps vy at 120
+
+[Suite] moving platforms
+  [OK] moving platform position updates with time
+  [OK] moving platform ping-pongs at end
+  [OK] moving platform ping-pongs at start
+  [OK] character lands on moving platform
+  [OK] character rides moving platform horizontally
+  [OK] multi-waypoint platform traverses segments
+
+[Suite] dying character physics
+  [OK] dying character skips gravity
+  [OK] dying character is invulnerable to hazards
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns fullscreen false
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip fullscreen true
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] loadSave handles corrupted file gracefully
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 818
+- coding_wall_seconds: 380
+- test_wall_seconds: 8
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 765239
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: overestimated
+- brief_summary: Predicted hard, actual was easy with 1 attempt(s) in 13m38s.
