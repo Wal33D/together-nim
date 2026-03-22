@@ -73,3 +73,8 @@ Done. The implementation adds 39 lines to `src/systems/renderer.nim`:
 **Review Feedback:** The Nim implementation is correct and fully meets the ticket requirements — eye sizing, separation, pupil offset logic, mouth positioning and chroma darkening, depth order, and death/respawn skip all check out.
 
 One issue to fix before merging: a compiled binary `src/systems/renderer` (188 KB) was committed in commit `fc203aa` (the auto-commit). This should not be in the repository — remove it and ensure `src/systems/renderer` (without extension) is covered by `.gitignore`. The binary bloats git history and has no place in source control.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Single-file additive rendering code in an existing loop with explicit positioning formulas provided, no new state or cross-module changes, one attempt expected.
