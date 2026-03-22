@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0030-level-select",
+  "timestamp": "2026-03-22T03:35:53Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0030-level-select.md",
+      "destination": "tickets/in-progress/0030-level-select.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0030-level-select.md",
+      "content": "# Implement level select screen\n\n**Area:** rendering\n\nAdd a level select screen accessible from the menu:\n1. New GameState: `levelSelect`\n2. Menu gets two options: \"New Game\" and \"Level Select\" (navigate with up/down arrows, select with Enter)\n3. Level select shows a grid of level numbers (6 per row, 5 rows for 30 levels)\n4. Each level cell shows:\n   - Level number\n   - Colored based on completion status (dim gray=locked, character color=completed, white=current)\n   - Act header above each group of 6\n5. Navigate with arrow keys, select with Enter, back with Escape\n6. Locked levels (beyond highest completed + 1) can't be selected\n7. Track `highestCompletedLevel` in Game object (persisted in a simple save file)\n\n## Acceptance criteria\n- Level select is navigable and functional\n- Completed levels are visually distinct from locked ones\n- Can jump to any unlocked level\n- `make test` passes\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0030-level-select\n",
+      "contentHash": "9891451B45F87E21163C994F5CF22F9ED9D4D4D9"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0030-level-select"
+}
