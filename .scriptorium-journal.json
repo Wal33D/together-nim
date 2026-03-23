@@ -1,0 +1,29 @@
+{
+  "operation": "assign 0101-menu-ui, 0117-audio-gameplay",
+  "timestamp": "2026-03-23T08:48:24Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0101-menu-ui.md",
+      "destination": "tickets/in-progress/0101-menu-ui.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0101-menu-ui.md",
+      "content": "---\nid: \"0101\"\nfilename: \"0101-menu-card-personality-animations.md\"\ntitle: \"Character card personality micro-animations and hover quotes\"\narea: menu-ui\n---\n\n**Area:** menu-ui\n**Depends:** 0099\n\n## Goal\n\nGive each character card a unique idle micro-animation and show a personality quote on hover. Adds the B-03 spec detail on top of the breathing cards from 0099.\n\n## What to build\n\n### `src/systems/ui.nim`\n\n#### Per-character idle micro-animations (frame-based, driven by `game.menuTime`)\n\nApply these as additional transforms on top of the breathing scale from 0099:\n\n| Char | Index | Idle micro-animation |\n|------|-------|----------------------|\n| Pip | 0 | Rapid subtle X jitter: `sin(menuTime * 3.7) * 2px` |\n| Luca | 1 | Slow tilt: `sin(menuTime * 0.9) * 3°` rotation on card rect |\n| Bruno | 2 | Slow settle: Y oscillation `sin(menuTime * 0.5) * 1.5px`, feels heavy |\n| Cara | 3 | Slight upward gaze: Y offset `sin(menuTime * 1.1 + 0.5) * 2px` |\n| Felix | 4 | Slow blink rectangle flash every ~3s: draw a thin white bar at top 20% of card, alpha pulsing 0→0.3→0 over 0.4s |\n| Ivy | 5 | Gentle sway: X offset `sin(menuTime * 0.7) * 3px` |\n\nRotation: if Silky supports `pushTransform`/rotation, apply it. Otherwise, approximate tilt with a slight vertical offset differential (top edge shifts more than bottom).\n\n#### Hover personality quotes\n\nState var:\n```nim\nvar\n  cardHoverQuotes = [\"What's up there?\", \"I was just... floating.\",\n    \"I'll hold this.\", \"Watch me.\", \"...no rush.\", \"Gently, now.\"]\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0101-menu-ui\n",
+      "contentHash": "9C93D3D73337A97B5D17246D66BC2A137832DC84"
+    },
+    {
+      "action": "move",
+      "source": "tickets/open/0117-audio-gameplay.md",
+      "destination": "tickets/in-progress/0117-audio-gameplay.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0117-audio-gameplay.md",
+      "content": "---\nid: \"0117\"\ntitle: \"Add per-character acceleration unit tests\"\nfilename: \"0117-per-character-acceleration-tests.md\"\nstatus: ready\npriority: medium\narea: audio-gameplay\n---\n\n**Area:** audio-gameplay\n\n## Context\n\nD-03 added ground-acceleration ramping, but no unit tests verify that each character's distinct `moveSpeed()` actually produces different acceleration behaviour. The area description requires confirming \"each character's movement still feels distinct.\" Without tests this is invisible to CI.\n\n## What to do\n\nIn `tests/test_physics.nim`, add a new suite `\"per-character acceleration\"`:\n\n- **Reach different max speeds** — give Pip and Bruno each `inputDir = 1`. Run enough frames for both to reach terminal horizontal speed. Assert that `abs(pip.vx) < abs(bruno.vx)` (or whatever the correct ordering is given their respective `moveSpeed()` values). The point is that two characters with different `moveSpeed()` reach different caps.\n- **Air-control factor is applied** — place a character airborne with `inputDir = 1`. After one frame the velocity gain should be `≈ (moveSpeed / GroundAccelTime) * AirControlFactor * dt`, not the full ground rate. Assert the actual delta is less than the ground-only value.\n- **Deceleration** — set a character's `vx` to their `moveSpeed()`, set `inputDir = 0`, run one frame. Assert `vx` decreased by approximately `moveSpeed / GroundDecelTime * dt` (within ±5 %).\n\nUse the existing `newCharacter(\"pip\")` / `newCharacter(\"bruno\")` helpers, `FIXED_TIMESTEP`, and `GroundAccelTime`, `GroundDecelTime`, `AirControlFactor` constants from `src/constants.nim`.\n\n## Files\n\n`tests/test_physics.nim`, `src/constants.nim` (read-only reference)\n\n## Testing\n\n`make test` — new tests must pass; existing tests must not regress.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0117-audio-gameplay\n",
+      "contentHash": "124866A6E895DC7270C478DDCB2E9C31D7F82A41"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0101-menu-ui, 0117-audio-gameplay"
+}
