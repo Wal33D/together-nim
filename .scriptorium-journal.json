@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0127",
+  "timestamp": "2026-03-23T09:34:15Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0011-0127.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0127-audio-is-not-open-sdl-not-initialised-in-unit-tests.md\n**Ticket ID:** 0127\n**Branch:** scriptorium/ticket-0127\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0127-audio-is-not-open-sdl-not-initialised-in-unit-tests\n**Summary:** Replaced stale \"SDL not initialised\" comment with \"CoreAudio not initialised\" in tests/test_audio.nim line 22.\n",
+      "contentHash": "F0F88F62E9FDED44F858DF06FDC5C1C9C593539A"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0127"
+}
