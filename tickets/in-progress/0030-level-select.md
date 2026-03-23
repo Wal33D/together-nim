@@ -176,3 +176,39 @@ All 296 tests pass.
 ```text
 ursor highlight with pulse animation\n- **`together.nim`** — Loads `highestCompletedLevel` from save, handles keyboard input for level select\n- **`gamepad.nim`** — A button selects in level select, B button returns to menu, D-pad navigates grid\n- **`test_game.nim`** — 13 new tests for menu options and level select\n- **`test_save.nim`** — 3 new tests for highestCompletedLevel persistence\n\nAll 296 tests pass.","stop_reason":"end_turn","session_id":"a11da974-445c-47db-90f2-33ec9fbbf1ea","total_cost_usd":4.178206,"usage":{"input_tokens":75,"cache_creation_input_tokens":100248,"cache_read_input_tokens":5915912,"output_tokens":23733,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":100248,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":75,"outputTokens":23733,"cacheReadInputTokens":5915912,"cacheCreationInputTokens":100248,"webSearchRequests":0,"costUSD":4.178206,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"8298f23f-892b-4111-9c69-68632449ec49"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 2m8s
+
+**Review Feedback:** **Bug: `levelSelectCursor` set to -1 for new players**
+
+In `enterLevelSelect`:
+```nim
+game.levelSelectCursor = min(game.highestCompletedLevel, allLevels.len - 1)
+```
+
+`defaultSave()` initializes `highestCompletedLevel` to `-1`, which gets loaded into `game.highestCompletedLevel` at startup. When a new player opens Level Select, `min(-1, 29) = -1`, so the cursor is set to `-1`.
+
+Consequences:
+- No cell is highlighted (`isCursor = levelIdx == -1` is never true for valid indices 0–29)
+- The player sees a grid with no visible cursor
+- `selectLevelFromCursor` immediately returns `false` (`idx < 0`)
+
+The fix is simple:
+```nim
+game.levelSelectCursor = max(0, min(game.highestCompletedLevel, allLevels.len - 1))
+```
+
+**Why the tests miss this:** `newGame()` zero-initializes `highestCompletedLevel` to `0` (Nim's int default), not `-1`. The `-1` default only comes from `defaultSave()` via the production save-load path. The test "level select cursor starts at highest completed" manually sets `highestCompletedLevel = 5` and never tests the `-1` case.
+
+**Required fix:** Add `max(0, ...)` to the cursor initialization in `enterLevelSelect`, and add a test case for `highestCompletedLevel = -1` to verify the cursor starts at `0`.
+
+**Review Reasoning:** Review submitted as **request_changes**.
+
+**Issue found:** `enterLevelSelect` sets the cursor to `min(highestCompletedLevel, 29)`. For new players, `highestCompletedLevel` is loaded from save as `-1` (the `defaultSave()` default), so `min(-1, 29) = -1`. With cursor at -1, no cell gets highlighted and pressing Enter immediately returns false. The fix is `max(0, min(game.highestCompletedLevel, allLevels.len - 1))`.
+
+The tests missed this because `newGame()` zero-initializes fields to `0`, not `-1` — the `-1` only appears via the `defaultSave()` → save-load path that tests bypass.
