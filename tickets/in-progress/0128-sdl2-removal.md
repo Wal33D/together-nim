@@ -18,3 +18,5 @@ test "SoundKind enum has all required values":
   let kinds = [soundJump, soundLand, soundDeath, soundLevelComplete,
                soundCharSwitch, soundExitReached]
   check kinds.len == 6
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0128-sdl2-removal
