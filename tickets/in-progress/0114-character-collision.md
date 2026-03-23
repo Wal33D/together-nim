@@ -42,3 +42,8 @@ Follow the `Level(...)` constant syntax used for existing levels. Do not add a `
 - Bruno's exit triggers when Bruno reaches his zone; Pip's exit triggers independently.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0114-character-collision
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file data addition to levels.nim following an established Level(...) pattern with no logic changes; stacking mechanics already implemented, so this is purely defining platform/exit coordinates and narration.
