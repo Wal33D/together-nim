@@ -27,3 +27,5 @@ In `src/systems/gamepad.nim`:
    const
      ButtonDpadUp*    = 15'u8
      ButtonDpadDown*  = 16'u8
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0109-settings-resolution

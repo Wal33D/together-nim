@@ -40,3 +40,5 @@ Follow the `Level(...)` constant syntax used for existing levels. Do not add a `
 - `make test` must pass (no compilation errors).
 - Play the level: Pip cannot reach the high ledge with a ground double-jump alone; landing on Bruno's head and then double-jumping reaches it.
 - Bruno's exit triggers when Bruno reaches his zone; Pip's exit triggers independently.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0114-character-collision
