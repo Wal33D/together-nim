@@ -93,3 +93,8 @@ The fix needs to change the second line to remap the [20, 80] distance range to 
 let clampedDist = max(20.0, closestDist)
 let targetLean = 2.0 * (ProximityNear - clampedDist) / (ProximityNear - 20.0)
 ```
+
+## Prediction
+- predicted_difficulty: trivial
+- predicted_duration_minutes: 5
+- reasoning: Single-line formula fix in src/game.nim — changing the denominator from ProximityNear to (ProximityNear - 20.0) and using (ProximityNear - clampedDist) in the numerator, no multi-file changes or integration risk.
