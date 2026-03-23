@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0126",
+  "timestamp": "2026-03-23T10:14:16Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0026-0126.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0126-limbic-resonance.md\n**Ticket ID:** 0126\n**Branch:** scriptorium/ticket-0126\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0126-limbic-resonance\n**Summary:** Add soundReunion and soundSeparation SoundKind variants with procedural synthesis (warm ascending chime for contact, soft descending sigh for parting). Proximity threshold-crossing detection in setCharacterDistance triggers these one-shot sounds when characters enter or leave the 120px proximity range. Tests updated to cover new sound kinds and threshold-crossing logic.\n",
+      "contentHash": "DA9333E00D83F97FEC5C9E7E5EC1565854737095"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0126"
+}
