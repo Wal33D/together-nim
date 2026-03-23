@@ -42,3 +42,5 @@ const ActOscillatorParams: array[1..5, ActOscParams] = [
   ActOscParams(ampMultiplier: 1.00, onDuration: 3.0, offDuration: 1.0,
                dissonanceIdx: -1, dissonanceSemitones: 0.0),
 ]
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0137-g-03-emotional-arc-audio-progression
