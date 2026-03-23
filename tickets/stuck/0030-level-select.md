@@ -358,3 +358,44 @@ pport\n- **`together.nim`** — Loads `highestCompletedLevel` from save, handles
 10. **Dead `menuSelection` field** — Not present in this diff (resolved from prior review) ✓
 11. **All 296 tests pass** ✓
 Approved. All ticket requirements met: `levelSelect` state, 6×5 grid with act headers and color-coded cells, full keyboard/gamepad navigation, locked-level enforcement, `highestCompletedLevel` persistence, cursor init bug fixed with `max(0,...)`, and 16 new tests covering the full feature including the new-player edge case.
+
+## Merge Queue Failure
+- Summary: Add level select screen: new `levelSelect` GameState with 6x5 grid grouped by act headers, menu updated with "Level Select" option (replaces "Continue"), color-coded cells (dim gray=locked, act theme=completed, white=current), arrow key + gamepad navigation, cursor highlight with pulse animation, `highestCompletedLevel` persistence in save file, 16 new tests. All 296 tests pass.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Auto-merging src/systems/ui.nim
+Merge made by the 'ort' strategy.
+ src/entities/character.nim  |  1 +
+ src/systems/backdrop.nim    | 59 ++++++++++++++++++++++++++++++++++++++++++---
+ src/systems/levels.nim      | 23 +++++++++++++++++-
+ src/systems/ui.nim          | 48 +++++++++++++++++++++++++++++++++---
+ tests/test_audio.nim        |  2 +-
+ tests/test_audio_limbic.nim | 36 +++++++++++++++++++++++++++
+ tests/test_level.nim        |  4 +--
+ 7 files changed, 161 insertions(+), 12 deletions(-)
+ create mode 100644 tests/test_audio_limbic.nim
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 1620
+- coding_wall_seconds: 601
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: parked
+- failure_reason: parked
+- model: claude-opus-4-6
+- stdout_bytes: 1337375
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted hard, actual was complex with 1 attempt(s) in 27m0s.
