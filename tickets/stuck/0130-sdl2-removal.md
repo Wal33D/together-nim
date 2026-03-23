@@ -179,3 +179,34 @@ _id":"3ccdf7b3-6c84-4aef-83fd-3b49f15ba87b","uuid":"087580e3-eab6-44af-93df-1951
 - Wall Time: 16s
 
 **Review Reasoning:** Approved. The diff is correct and complete — declaration plus all 4 usages in `gamepad.nim` and all 3 references in `test_gamepad.nim` renamed to `AxisDeadzone`, matching the PascalCase convention in AGENTS.md. No logic changes, no missed references.
+
+## Merge Queue Failure
+- Summary: Renamed AXIS_DEADZONE to AxisDeadzone in src/systems/gamepad.nim (declaration + 4 usages) and tests/test_gamepad.nim (3 references) to follow PascalCase constant convention.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Already up to date.
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 92
+- coding_wall_seconds: 48
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: parked
+- failure_reason: parked
+- model: claude-opus-4-6
+- stdout_bytes: 113275
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted trivial, actual was complex with 1 attempt(s) in 1m32s.
