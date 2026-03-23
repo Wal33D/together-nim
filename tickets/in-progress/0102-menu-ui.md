@@ -27,3 +27,8 @@ State var:
 var firstLaunch: bool = true  # set false after any save exists or New Game pressed
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0102-menu-ui
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file UI polish adding four visual effects (glow halo, beckoning glow, warmth flash, sliding indicator) using established tween/rendering patterns, moderate integration with existing menu state but low cross-module risk.
