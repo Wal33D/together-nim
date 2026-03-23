@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0101",
+  "timestamp": "2026-03-23T08:52:03Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0008-0101.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0101-menu-ui.md\n**Ticket ID:** 0101\n**Branch:** scriptorium/ticket-0101\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0101-menu-ui\n**Summary:** Add per-character idle micro-animations (Pip X jitter, Luca tilt, Bruno Y settle, Cara gaze, Felix blink bar, Ivy sway) driven by menuTime on top of breathing scale, plus hover personality quotes on each card. Single-file change in src/systems/ui.nim.\n",
+      "contentHash": "1D57C50790BD79589FFCBE6AA646EBE50DEF029C"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0101"
+}
