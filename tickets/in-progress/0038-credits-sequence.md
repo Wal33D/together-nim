@@ -26,3 +26,5 @@ After completing level 30, show a proper credits sequence:
 - Each character gets individual recognition
 - Final message matches the game's emotional tone
 - `make test` passes
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0038-credits-sequence
