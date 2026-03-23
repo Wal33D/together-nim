@@ -133,3 +133,23 @@ No additional code changes were required.
 ```text
 owGoldMix` (0.0)\n- **Loneliness/companionship/full-group states**: all three proximity-based glow behaviors with correct 120px threshold\n- **Smooth lerp**: 4.0/s interpolation rate\n- **Renderer**: uses dynamic `ch.glowScale` and `ch.glowAlpha` with gold tint blending via `chroma.mix`\n- **Blow-out prevention**: divides alpha by `sqrt(nearbyCount)` when >3 characters overlap\n\nNo additional code changes were required.","stop_reason":"end_turn","session_id":"095e352a-a7c8-4aa1-a97b-86a55af2315a","total_cost_usd":0.94743475,"usage":{"input_tokens":459,"cache_creation_input_tokens":46447,"cache_read_input_tokens":847642,"output_tokens":9241,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":46447,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":459,"outputTokens":9241,"cacheReadInputTokens":847642,"cacheCreationInputTokens":46447,"webSearchRequests":0,"costUSD":0.94743475,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"4645f78b-37f2-4b9b-9bb4-7eb7467e5699"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m16s
+
+**Review Reasoning:** Let me verify the key requirement details in game.nim and the ProximityGlowRange constant:
+All requirements are verified in the codebase:
+
+- **`character.nim`**: `glowScale*` (init 1.8), `glowAlpha*` (init 0.15), `glowGoldMix*` (init 0.0) present ✅
+- **`ProximityGlowRange = 120.0`** — correct threshold, separate from `ProximityNear = 80.0` (used by F-03) ✅
+- **Loneliness state**: `targetScale = 1.2`, `targetAlpha = 0.08` when `minDists[i] > 120` ✅
+- **Companionship state**: `targetScale = 1.8 + 1.0 * t`, `targetAlpha = 0.15 + 0.10 * t` ✅
+- **Full-group warmth boost**: `targetGoldMix = 0.15`, `targetAlpha = min(0.25, targetAlpha * 1.3)` ✅
+- **Smooth lerp at 4.0/s**: `lerpRate = min(1.0, 4.0 * scaledDt)` applied to all three fields ✅
+- **Renderer uses dynamic values**: reads `ch.glowScale` / `ch.glowAlpha` / `ch.glowGoldMix` ✅
+- **Blow-out prevention**: alpha divided by `sqrt(nearbyCount)` when > 3 nearby ✅
+Approved. All G-01 requirements are fully implemented in master (commit `7693bd7`). The empty diff is correct — `game.nim` contains the complete proximity glow state machine (loneliness/companionship/full-group) with the 120px threshold, lerp at 4.0/s, and blow-out prevention; `character.nim` has the three interpolated fields; and `renderer.nim` reads them dynamically. Nothing remains to be done.
