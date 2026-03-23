@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0133",
+  "timestamp": "2026-03-23T10:36:42Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0031-0133.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0133-secret-orb-ongoing-sparkle-emission.md\n**Ticket ID:** 0133\n**Branch:** scriptorium/ticket-0133\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0133-secret-orb-ongoing-sparkle-emission\n**Summary:** Added ambient sparkle emission for uncollected secret orbs in src/game.nim. Uses rand(60) < 2 gate (~2 sparkles/sec at 60fps) calling the existing emitSparkle proc with white color at the orb position. Only emits for uncollected orbs. All tests pass.\n",
+      "contentHash": "F594CC362B11B1342753F98E170B520DB4AB16CB"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0133"
+}
