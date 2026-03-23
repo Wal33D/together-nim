@@ -38,3 +38,5 @@ Use `chroma` (already imported) for the lighten call. Use `seededVal` (already i
 - Color shifts with act transitions (warm amber → soft cyan → etc.).
 - No visual tearing — rects wrap correctly at screen edges.
 - `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0132-foreground-parallax-detail-strip
