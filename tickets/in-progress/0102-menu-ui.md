@@ -80,3 +80,8 @@ Two issues found and reported:
 1. **Continue button character silhouettes are missing** — the ticket requires small character-colored rectangles showing the saved party, but only a text label was added (which was pre-existing).
 
 2. **Warmth flash is scoped to the button rect** — the spec calls for a screen-wide overlay. The decay rate (4/s ≈ 0.25s) also doesn't match the 0.1s spec.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 20
+- reasoning: Single-file UI polish with four visual effects (glow halo, beckoning glow, warmth flash, sliding indicator) plus review feedback requiring Continue button character silhouettes from save data and screen-wide warmth flash fix, moderate complexity with established rendering patterns but likely needs a retry for the review fixes.
