@@ -22,3 +22,8 @@ AXIS_DEADZONE* = 8000'i16
 AxisDeadzone* = 8000'i16
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0108-before
+
+## Prediction
+- predicted_difficulty: trivial
+- predicted_duration_minutes: 4
+- reasoning: Simple find-and-replace rename of one constant in two files (source and test), no logic changes, no integration risk.
