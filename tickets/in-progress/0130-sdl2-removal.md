@@ -15,3 +15,5 @@ priority: low
 
 ```nim
 AXIS_DEADZONE* = 8000'i16
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0130-sdl2-removal
