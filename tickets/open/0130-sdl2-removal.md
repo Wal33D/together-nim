@@ -119,3 +119,36 @@ _id":"f03db525-f9e8-474b-afc8-5a810d2d5d63","uuid":"9faaa56d-2bfa-4cec-be4b-5f54
 
 Matches AGENTS.md PascalCase convention. No logic changes, no missed references.
 Approved.
+
+## Merge Queue Failure
+- Summary: Renamed AXIS_DEADZONE to AxisDeadzone in src/systems/gamepad.nim (declaration + 4 usages) and tests/test_gamepad.nim (3 references) to follow PascalCase constant convention.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Merge made by the 'ort' strategy.
+ src/systems/particles.nim | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 343
+- coding_wall_seconds: 46
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 111603
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted trivial, actual was hard with 1 attempt(s) in 5m43s.
