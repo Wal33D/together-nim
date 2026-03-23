@@ -43,3 +43,8 @@ Ensure the main menu has a gentle ambient particle field: ~15 slow-drifting dots
 - Particles respawn continuously (not a one-shot burst).
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0100-menu-ui
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Particle system already exists; task is verifying and tweaking initialization constants (count, lifetime, velocity, colors, alpha) across 1-2 files with no new logic or integration risk.
