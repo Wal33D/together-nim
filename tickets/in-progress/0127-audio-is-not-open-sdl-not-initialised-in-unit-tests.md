@@ -17,3 +17,8 @@ priority: low
 # Audio is not open (SDL not initialised in unit tests).
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0127-audio-is-not-open-sdl-not-initialised-in-unit-tests
+
+## Prediction
+- predicted_difficulty: trivial
+- predicted_duration_minutes: 3
+- reasoning: Single comment edit on one line in a test file, replacing an outdated SDL2 reference with the correct CoreAudio/macOS wording.
