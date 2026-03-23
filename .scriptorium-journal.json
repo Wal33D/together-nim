@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0136-g-02-harmonic-proximity-audio",
+  "timestamp": "2026-03-23T11:34:51Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0136-g-02-harmonic-proximity-audio.md",
+      "destination": "tickets/in-progress/0136-g-02-harmonic-proximity-audio.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0136-g-02-harmonic-proximity-audio.md",
+      "content": "**Filename:** 0136-harmonic-proximity-audio.md\n\n# G-02 · Harmonic proximity audio\n\n**Area:** limbic-resonance\n**Priority:** High\n\n## Background\n\n`src/systems/audio.nim` has a two-track ambient music bed (base pulse + variation) synthesised via CoreAudio FFI. Each act has a `TonalPalette` with base frequencies. There are no per-character oscillators. This ticket adds six character voices whose amplitude scales with proximity, so togetherness literally sounds richer.\n\n## What to do\n\n### 1. Define character note assignments in `src/constants.nim`\n\nAlongside the existing `TonalPalette` definitions, add a constant table of per-character frequency offsets from the act root (in Hz for Act 1; expressed as multipliers or absolute Hz per palette):\n\n| Character | Role note | Act 1 Hz |\n|---|---|---|\n| Pip | C5 | 523.3 |\n| Luca | E4 | 329.6 |\n| Bruno | C3 | 130.8 |\n| Cara | B4 | 493.9 |\n| Felix | D4 | 293.7 |\n| Ivy | A4 | 440.0 |\n\nStore these as ratios relative to the palette root so they auto-transpose when the act palette changes.\n\n### 2. Extend the audio mixer with 6 character oscillator slots (`src/systems/audio.nim`)\n\nThe existing mixer has 2 music tracks and 16 sound-effect slots. Add a fixed array of 6 character oscillator state records:\n\n```nim\ntype\n  CharOscillator = object\n    baseFreq:    float   # transposed from palette root each act change\n    currentAmp:  float   # lerped each frame\n    targetAmp:   float\n    phase:       float   # per-sample phase accumulator\n    vibratoPhase: float\n    onTimer:     float   # seconds remaining in current on/off cycle\n    isOn:        bool\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0136-g-02-harmonic-proximity-audio\n",
+      "contentHash": "28F05F4556FD054B474EFAB00BFC42A4A2623D91"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0136-g-02-harmonic-proximity-audio"
+}
