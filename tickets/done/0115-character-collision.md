@@ -217,3 +217,75 @@ All tests pass. PR submitted to merge queue.
 
 All requirements satisfied and tests pass.
 Approved. The implementation correctly fulfills all ticket requirements: 3-character stack puzzle with exits at three distinct heights forcing ordered disassembly, wall and spike hazards preventing shortcuts, exact narration text, 75s star challenge, and proper array/test updates.
+
+## Merge Queue Success
+- Summary: Added level 35 "Summit" to src/systems/levels.nim — a 3-character stack challenge requiring Bruno (base) + Luca (middle) + Pip (top with double-jump) to reach a high platform exit. Three exits at different heights (y:215 for Pip, y:340 for Luca, ground for Bruno) force ordered disassembly. Updated allLevels array size to 35 and fixed test assertions in test_level.nim and test_game.nim. All tests pass.\n
+### Quality Check Output
+```text
+Suite] character stacking and riding
+  [OK] rider follows base character horizontally
+  [OK] three-character stack moves together
+  [OK] jumping clears riding relationship
+  [OK] side-by-side characters do not ride
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] migration from old save without windowPreset
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 690
+- coding_wall_seconds: 584
+- test_wall_seconds: 10
+- attempt_count: 2
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 234345
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted easy, actual was hard with 2 attempt(s) in 11m30s.
