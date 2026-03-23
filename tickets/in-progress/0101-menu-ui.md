@@ -38,3 +38,5 @@ State var:
 var
   cardHoverQuotes = ["What's up there?", "I was just... floating.",
     "I'll hold this.", "Watch me.", "...no rush.", "Gently, now."]
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0101-menu-ui

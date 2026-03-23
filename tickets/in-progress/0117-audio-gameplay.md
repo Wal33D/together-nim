@@ -30,3 +30,5 @@ Use the existing `newCharacter("pip")` / `newCharacter("bruno")` helpers, `FIXED
 ## Testing
 
 `make test` — new tests must pass; existing tests must not regress.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0117-audio-gameplay
