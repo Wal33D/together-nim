@@ -21,3 +21,8 @@ area: audio-gameplay
   const AIR_RESISTANCE* = 0.95
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0116-audio-gameplay
+
+## Prediction
+- predicted_difficulty: trivial
+- predicted_duration_minutes: 3
+- reasoning: Deleting two unused constant lines from a single file with no downstream references — a straightforward removal with zero integration risk.
