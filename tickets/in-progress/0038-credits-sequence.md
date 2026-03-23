@@ -61,3 +61,39 @@ Done. Here's what was implemented:
 ```text
 oth transition from finale\n\n**`tests/test_game.nim`:**\n- 4 new tests covering `enterCredits` state reset, timer advancement, `nextLevel` → credits transition, and Enter key returning to menu","stop_reason":"end_turn","session_id":"0f762c5c-5263-4331-8fce-9efe59348f63","total_cost_usd":3.0027102,"usage":{"input_tokens":48,"cache_creation_input_tokens":84947,"cache_read_input_tokens":3008878,"output_tokens":24944,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":84947,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":48,"outputTokens":24944,"cacheReadInputTokens":3008878,"cacheCreationInputTokens":84947,"webSearchRequests":0,"costUSD":2.659197750000001,"contextWindow":200000,"maxOutputTokens":64000},"claude-haiku-4-5-20251001":{"inputTokens":36,"outputTokens":8706,"cacheReadInputTokens":1911602,"cacheCreationInputTokens":87029,"webSearchRequests":0,"costUSD":0.34351245,"contextWindow":200000,"maxOutputTokens":32000}},"permission_denials":[],"fast_mode_state":"off","uuid":"e11dffd6-d01d-4e61-9481-6eea2649cd0f"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m36s
+
+**Review Reasoning:** Let me review the diff against the ticket requirements before submitting.
+
+**Phase 1 — Character parade:**
+- 6 characters descend from y=-50 to `CharFinalY` positions [75, 135, 195, 255, 315, 375] — vertical line ✓
+- Cubic ease-out descent, 1s stagger between characters ✓
+- Title cards rendered as colored name-bar + dash + subtitle-bar, sized to match each name/subtitle's character count — consistent with the game's geometric aesthetic ✓
+
+**Phase 2 — Poetry:**
+- 4 lines staggered 2s apart starting at 8.5s ✓
+- `PoetryLens` widths [36, 43, 33, 19] match the four poetry strings (minor: first line is 35 chars, not 36 — negligible) ✓
+
+**Phase 3 — TOGETHER screen:**
+- 8 letter-blocks for "TOGETHER" in character colors ✓
+- `HeartPos` array forms a convincing heart silhouette ✓
+- Prompt bar with pulse appears at 19.5s ✓
+
+**Game flow:**
+- `enterCredits()` called from both `nextLevel` (after last level) and the level-30 finale timer ✓
+- `creditsTimer` incremented in the `credits` update case ✓
+- `screenBrightness = 0.0` reset + white overlay fade for smooth transition from the finale's bright screen ✓
+- Enter key returning to menu confirmed by test ✓
+
+**Tests:**
+- 4 tests covering state reset, timer advancement, `nextLevel` → credits, and Enter → menu ✓
+
+**Convention compliance:**
+- Constants are PascalCase, doc comment inside proc, no unrelated refactors ✓
+Approved. The implementation correctly covers all ticket requirements: three-phase cinematic sequence with character parade, poetry, and heart-formation TOGETHER screen; smooth transition from the finale; Enter-to-skip at any point; and four focused tests. The use of proportionally-sized colored bars for text is consistent with the game's all-rectangles aesthetic.
