@@ -183,3 +183,43 @@ nagement":null},"parent_tool_use_id":null,"session_id":"ecc9727c-bc76-4062-adab-
 
 No unrelated changes, no logic modifications. Fully satisfies the ticket requirements.
 Approved.
+
+## Merge Queue Failure
+- Summary: Renamed AXIS_DEADZONE to AxisDeadzone in src/systems/gamepad.nim (5 occurrences) and tests/test_gamepad.nim (3 occurrences) to follow PascalCase constant convention per AGENTS.md.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Merge made by the 'ort' strategy.
+ src/entities/character.nim |  2 ++
+ src/game.nim               |  5 ++++
+ src/systems/backdrop.nim   | 59 ++++++++++++++++++++++++++++++++++++++++++----
+ src/systems/renderer.nim   |  5 +++-
+ src/systems/ui.nim         | 48 +++++++++++++++++++++++++++++++++----
+ tests/test_game.nim        | 35 +++++++++++++++++++++++++++
+ together_save.json         |  1 +
+ 7 files changed, 146 insertions(+), 9 deletions(-)
+ create mode 100644 together_save.json
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 1326
+- coding_wall_seconds: 59
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: parked
+- failure_reason: parked
+- model: claude-opus-4-6
+- stdout_bytes: 105455
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted trivial, actual was complex with 1 attempt(s) in 22m6s.
