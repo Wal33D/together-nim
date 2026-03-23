@@ -212,3 +212,8 @@ game.levelSelectCursor = max(0, min(game.highestCompletedLevel, allLevels.len - 
 **Issue found:** `enterLevelSelect` sets the cursor to `min(highestCompletedLevel, 29)`. For new players, `highestCompletedLevel` is loaded from save as `-1` (the `defaultSave()` default), so `min(-1, 29) = -1`. With cursor at -1, no cell gets highlighted and pressing Enter immediately returns false. The fix is `max(0, min(game.highestCompletedLevel, allLevels.len - 1))`.
 
 The tests missed this because `newGame()` zero-initializes fields to `0`, not `-1` — the `-1` only appears via the `defaultSave()` → save-load path that tests bypass.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Cross-module feature touching 8+ files (game state, menu, grid UI, input handling, save persistence, gamepad, renderer, tests) with a known review bug requiring cursor initialization fix and additional test — prior runs consistently complete in 1 attempt with ~390 insertions but the review fix adds a minor iteration.
