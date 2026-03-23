@@ -21,3 +21,8 @@ Add one field to `Character`:
 isolationTimer*: float   # seconds without any neighbour within 200 px; resets on contact
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0125-limbic-resonance
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Adds one field to Character and a simple timer increment/reset in the existing proximity update loop, plus a sine-pulse modulation in the renderer — all building on well-established patterns already in the codebase.
