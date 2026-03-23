@@ -21,3 +21,8 @@ Add a level select screen accessible from the main menu and pause menu. Shows le
      menu, playing, paused, levelWin, credits, actTitle, settings, levelSelect
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0103-menu-ui
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: New UI screen across 3 files following established patterns (enum addition, grid rendering in Silky, save data reads), moderate logic for navigation/unlock state but no architectural risk or complex integration.
