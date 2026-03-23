@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0124",
+  "timestamp": "2026-03-23T09:33:11Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0009-0124.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0124-limbic-resonance.md\n**Ticket ID:** 0124\n**Branch:** scriptorium/ticket-0124\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0124-limbic-resonance\n**Summary:** Added tests/test_audio_limbic.nim with 8 tests covering CharFreqRatios (6 positive entries), ActPalettes (5 entries with positive base freqs), CharOscActConfigs (5 entries with specific Act 1/4/5 values), and stub no-raise calls to setCharacterDistance and setCharOscActConfig.\n",
+      "contentHash": "7D022E795EC93EFB9C262FC050139F8E713930B1"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0124"
+}
