@@ -1,0 +1,24 @@
+{
+  "operation": "reopen 0130",
+  "timestamp": "2026-03-23T11:24:23Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0130-sdl2-removal.md",
+      "content": "---\nid: \"0130\"\ntitle: \"Rename AXIS_DEADZONE to AxisDeadzone for PascalCase convention\"\nfilename: \"0130-rename-axis-deadzone-to-pascal-case.md\"\narea: sdl2-removal\nstatus: ready\npriority: low\n---\n\n**Area:** sdl2-removal\n\n## Context\n\n`src/systems/gamepad.nim` line 22 declares:\n\n```nim\nAXIS_DEADZONE* = 8000'i16\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0130-sdl2-removal\n\n## Prediction\n- predicted_difficulty: trivial\n- predicted_duration_minutes: 4\n- reasoning: Single constant rename from AXIS_DEADZONE to AxisDeadzone in one file with a find-and-replace, no logic changes or integration risk.\n\n## Agent Run\n- Model: claude-opus-4-6\\n- Backend: claude-code\\n- Exit Code: 0\\n- Attempt: 1\\n- Attempt Count: 1\\n- Timeout: none\\n- Log File: /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/logs/coder/0130/attempt-01.jsonl\\n- Last Message File: /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/logs/coder/0130/attempt-01.last_message.txt\\n\n### Agent Last Message\n```text\nDone. Renamed `AXIS_DEADZONE` to `AxisDeadzone` in both `src/systems/gamepad.nim` (declaration + 4 usages) and `tests/test_gamepad.nim` (3 references).\n```\n\n### Agent Stdout Tail\n```text\nt\":null},\"parent_tool_use_id\":null,\"session_id\":\"80811431-6dd7-4e9e-803b-80865b4e9176\",\"uuid\":\"e090afc0-c30d-4205-b8ac-2cb189d68155\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":48485,\"duration_api_ms\":48071,\"num_turns\":13,\"result\":\"Done. Renamed `AXIS_DEADZONE` to `AxisDeadzone` in both `src/systems/gamepad.nim` (declaration + 4 usages) and `tests/test_gamepad.nim` (3 references).\",\"stop_reason\":\"end_turn\",\"session_id\":\"80811431-6dd7-4e9e-803b-80865b4e9176\",\"total_cost_usd\":0.30092375000000005,\"usage\":{\"input_tokens\":14,\"cache_creation_input_tokens\":19979,\"cache_read_input_tokens\":267970,\"output_tokens\":1680,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":19979,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"\",\"iterations\":[],\"speed\":\"standard\"},\"modelUsage\":{\"claude-opus-4-6\":{\"inputTokens\":14,\"outputTokens\":1680,\"cacheReadInputTokens\":267970,\"cacheCreationInputTokens\":19979,\"webSearchRequests\":0,\"costUSD\":0.30092375000000005,\"contextWindow\":200000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"fast_mode_state\":\"off\",\"uuid\":\"9a1f026d-3d51-41f5-8626-cb2b71e8a016\"}\n```\n\n## Review\n**Review:** approved\n- Model: claude-sonnet-4-6\n- Backend: claude-code\n- Exit Code: 0\n- Wall Time: 21s\n\n**Review Reasoning:** The diff is clean. All occurrences renamed correctly:\n- Declaration in `gamepad.nim` ✓\n- 4 usages in `gamepad.nim` (2 in `handleControllerAxis`, 2 in `applyControllerSnapshot`) ✓\n- Test name and 2 assertions in `test_gamepad.nim` ✓\n\nNo logic changes, no missed references. Matches PascalCase convention from AGENTS.md.\nApproved.\n\n## Merge Queue Failure\n- Summary: Renamed AXIS_DEADZONE to AxisDeadzone in src/systems/gamepad.nim and tests/test_gamepad.nim to follow PascalCase constant convention.\\n- Failed gate: git merge master (ff-only and no-ff both failed)\\n\n### Merge Output\n```text\nMerge made by the 'ort' strategy.\n src/game.nim             |  24 ++++++-\n src/systems/renderer.nim | 166 ++++++++++++++++++++++++++++++++++++++++++++++-\n src/systems/ui.nim       |  85 +++++++++++++++++++++++-\n tests/test_game.nim      |  32 +++++++++\n 4 files changed, 301 insertions(+), 6 deletions(-)\n```\n\n### Quality Check Output\n```text\nerror: Your local changes to the following files would be overwritten by merge:\n\tsrc/systems/gamepad.nim\nPlease commit your changes or stash them before you merge.\nAborting\nMerge with strategy ort failed.\n```\n\n## Metrics\n- wall_time_seconds: 1857\n- coding_wall_seconds: 49\n- test_wall_seconds: 0\n- attempt_count: 1\n- outcome: reopened\n- failure_reason: test_failure\n- model: claude-opus-4-6\n- stdout_bytes: 97012\n\n## Post-Analysis\n- actual_difficulty: hard\n- prediction_accuracy: underestimated\n- brief_summary: Predicted trivial, actual was hard with 1 attempt(s) in 30m57s.\n",
+      "contentHash": "FFB4788C3F97A7B29AC550DDD52C8735FE31D667"
+    },
+    {
+      "action": "move",
+      "source": "tickets/in-progress/0130-sdl2-removal.md",
+      "destination": "tickets/open/0130-sdl2-removal.md"
+    },
+    {
+      "action": "write",
+      "path": "queue/merge/active.md",
+      "content": "",
+      "contentHash": "DA39A3EE5E6B4B0D3255BFEF95601890AFD80709"
+    }
+  ],
+  "commit_message": "scriptorium: reopen ticket 0130"
+}
