@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0137",
+  "timestamp": "2026-03-23T11:55:02Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0003-0137.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0137-g-03-emotional-arc-audio-progression.md\n**Ticket ID:** 0137\n**Branch:** scriptorium/ticket-0137\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0137-g-03-emotional-arc-audio-progression\n**Summary:** Implement emotional arc audio progression (G-03): Replace CharOscillatorActConfig with ActOscParams type featuring dissonanceIdx/dissonanceSemitones fields, 1..5 indexed ActOscillatorParams constant table, configurable per-character dissonance in audio mixer (Act 4 detunes character 2 by tritone), and updated tests.\n",
+      "contentHash": "00B41810B47981314D98BBD7EBAC8C8695A64C67"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0137"
+}
