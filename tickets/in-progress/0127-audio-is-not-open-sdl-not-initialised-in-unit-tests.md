@@ -15,3 +15,5 @@ priority: low
 
 ```nim
 # Audio is not open (SDL not initialised in unit tests).
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0127-audio-is-not-open-sdl-not-initialised-in-unit-tests

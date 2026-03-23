@@ -40,3 +40,5 @@ audio hardware (the stubs in `audio.nim` are safe no-ops when
 
 `nim c -r tests/test_audio_limbic.nim` — all assertions pass without
 audio hardware.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0124-limbic-resonance

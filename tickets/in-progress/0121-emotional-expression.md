@@ -23,3 +23,5 @@ In `newCharacter` (`src/entities/character.nim`), set `idleFidgetTimer` from
 
 ```nim
 result.idleFidgetTimer = float(result.colorIndex) * 0.5
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0121-emotional-expression
