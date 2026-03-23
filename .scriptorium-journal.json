@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0122",
+  "timestamp": "2026-03-23T09:57:33Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0023-0122.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0122-emotional-expression.md\n**Ticket ID:** 0122\n**Branch:** scriptorium/ticket-0122\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0122-emotional-expression\n**Summary:** Fix proximity lean formula to saturate at 2 px at 20 px distance per F-03 spec. Clamps closestDist to 20.0 and remaps the [20, 80] range to [2, 0] lean so the interpolation is correct (previous formula yielded only 1.5 px at dist=20).\n",
+      "contentHash": "2CD86CB283FBABDAB8FA2DA094121D7BA277A639"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0122"
+}
