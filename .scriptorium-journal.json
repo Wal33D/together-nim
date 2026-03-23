@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0115",
+  "timestamp": "2026-03-23T10:51:51Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0035-0115.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0115-character-collision.md\n**Ticket ID:** 0115\n**Branch:** scriptorium/ticket-0115\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0115-character-collision\n**Summary:** Added level 35 \"Summit\" to src/systems/levels.nim — a 3-character stack challenge requiring Bruno (base) + Luca (middle) + Pip (top with double-jump) to reach a high platform exit. Three exits at different heights force ordered disassembly. Updated allLevels array size from 34 to 35 and fixed the corresponding test assertion.\n",
+      "contentHash": "88827552552E4A0D8152A08915DD636C129895A7"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0115"
+}
