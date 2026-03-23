@@ -17,3 +17,8 @@ priority: low
 AXIS_DEADZONE* = 8000'i16
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0130-sdl2-removal
+
+## Prediction
+- predicted_difficulty: trivial
+- predicted_duration_minutes: 4
+- reasoning: Single constant rename from AXIS_DEADZONE to AxisDeadzone in one file with a find-and-replace, no logic changes or integration risk.
