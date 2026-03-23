@@ -108,3 +108,8 @@ The existing color-blending code (lines +479–490) is directionally correct and
 
 The diff implements only the color-blending aspect and skips the core proximity-aware radius/alpha system, the loneliness state, full group detection, and the smooth lerp transitions — which are the primary deliverables of the ticket.
 Review submitted as **request_changes**. The diff implements only glow color blending toward a neighbor's color — a small subset of G-01. The primary deliverables are missing: the loneliness/companionship radius+alpha states, the full-group warmth boost, the smooth lerp transitions, the `glowRadius`/`glowAlpha` fields on `Character`, and the correct 120px proximity threshold.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Touches 2 files with multiple interacting proximity states (loneliness/companionship/full-group), lerp smoothing, and careful integration into the 601-line renderer's glow pass; first attempt implemented only ~15% of requirements despite clear specs, indicating the multi-state logic and renderer integration require a second attempt with the detailed review feedback.
