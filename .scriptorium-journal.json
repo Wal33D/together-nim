@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0132",
+  "timestamp": "2026-03-23T09:54:50Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0022-0132.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0132-foreground-parallax-detail-strip.md\n**Ticket ID:** 0132\n**Branch:** scriptorium/ticket-0132\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0132-foreground-parallax-detail-strip\n**Summary:** Added renderForegroundStrip proc to backdrop.nim: a 20px-tall band of dense overlapping rects at the screen bottom, scrolling at 1.2x camera speed. Uses act palette color lightened by 0.15 at alpha 160, with deterministic layout via seededVal and double-draw wrapping to prevent edge gaps. Called between renderNearGroundDetail and renderWaterShimmer in renderBackdrop. All tests pass.\n",
+      "contentHash": "6B54D8C8CBCFDEB07BDB78C7214329F65B083B20"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0132"
+}
