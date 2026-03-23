@@ -18,3 +18,5 @@ Add two fields for lerped glow state:
 ```nim
 glowRadius*: float   # current interpolated scale multiplier (start: 1.8)
 glowAlpha*:  float   # current interpolated alpha (start: 0.15)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0135-g-01-proximity-glow-blending

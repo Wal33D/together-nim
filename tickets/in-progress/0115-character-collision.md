@@ -44,3 +44,5 @@ Follow the `Level(...)` constant syntax used for existing levels (see level17 "T
 - The level cannot be completed without forming the 3-character stack: Pip's exit is unreachable from the ground or from Luca alone on the ground.
 - All three characters can reach their respective exits in a single playthrough.
 - Pip's double-jump ability (not any other character's) is what covers the final gap from Luca's head to the high platform.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0115-character-collision
