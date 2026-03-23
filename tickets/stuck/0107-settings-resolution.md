@@ -214,3 +214,37 @@ Done. Changes across 4 files:
 - **`together.nim`** drains `pendingSettingsApply` after polling — correct placement in the game loop
 - **9 new tests** cover all new behaviors; existing snapshot calls updated with extra params
 Approved.
+
+## Merge Queue Failure
+- Summary: Added gamepad navigation to the settings screen. Extended d-pad up/down tracking via HID hatswitch in gamepad.nim, wired controller buttons (A=activate/back, B/Start=back, d-pad up/down=cursor, d-pad left/right=value changes with preset cycling) to settings actions, added pendingSettingsApply flag for deferred window-dependent operations applied in together.nim after polling. Added 9 new tests covering all controller settings interactions. All 26 gamepad tests and all other test suites pass.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Merge made by the 'ort' strategy.
+ src/constants.nim  |  2 --
+ src/systems/ui.nim | 31 +++++++++++++++++++++++++++++--
+ 2 files changed, 29 insertions(+), 4 deletions(-)
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 774
+- coding_wall_seconds: 259
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: parked
+- failure_reason: parked
+- model: claude-opus-4-6
+- stdout_bytes: 507651
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted easy, actual was complex with 1 attempt(s) in 12m54s.
