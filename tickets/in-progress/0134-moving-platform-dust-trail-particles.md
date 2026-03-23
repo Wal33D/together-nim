@@ -39,3 +39,5 @@ proc emitPlatformDust*(system: var ParticleSystem, x, y, vx: float) =
       size: randRange(2.0, 3.5),
       gravityScale: 0.1
     ))
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0134-moving-platform-dust-trail-particles
