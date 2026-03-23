@@ -40,3 +40,8 @@ var
     "I'll hold this.", "Watch me.", "...no rush.", "Gently, now."]
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0101-menu-ui
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 13
+- reasoning: Single-file change in ui.nim adding 6 simple sine-based transform offsets (well-specified math) and a static string array for hover quotes, all layered on existing card rendering from 0099.
