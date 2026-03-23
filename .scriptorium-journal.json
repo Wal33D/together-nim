@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0111",
+  "timestamp": "2026-03-23T11:47:19Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0111.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0111-settings-resolution.md\n**Ticket ID:** 0111\n**Branch:** scriptorium/ticket-0111\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0111-settings-resolution\n**Summary:** Add master volume control: gMasterVolume variable in audio.nim with setter/getter, final-mix scaling in audio callback, masterVolume field in SaveData with save/load/migration, Volume row in settings UI with 10% step adjustment, and startup application from saved preferences. All tests pass.\n",
+      "contentHash": "4C8D649D7A85C5CA4445D6C5CAE052346839A075"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0111"
+}
