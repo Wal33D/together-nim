@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0122",
+  "timestamp": "2026-03-23T09:41:24Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0015-0122.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0122-emotional-expression.md\n**Ticket ID:** 0122\n**Branch:** scriptorium/ticket-0122\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0122-emotional-expression\n**Summary:** Clamp closestDist to min 20.0 in the proximity lean formula so the lean saturates at 2 px when characters are within 20 px, matching the F-03 spec.\n",
+      "contentHash": "AA0272611D12CA966942A3FDE066E58509010123"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0122"
+}
