@@ -1,0 +1,17 @@
+{
+  "operation": "dequeue 0121",
+  "timestamp": "2026-03-23T09:39:00Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/active.md",
+      "content": "queue/merge/pending/0010-0121.md\n",
+      "contentHash": "9A21EDFB4A1672203008593F24B4C0C5DFDD4F04"
+    },
+    {
+      "action": "remove",
+      "path": "queue/merge/pending/0010-0121.md"
+    }
+  ],
+  "commit_message": "scriptorium: cleanup merge queue dequeue 0121"
+}
