@@ -29,3 +29,8 @@ proc setMasterVolume*(vol: float) =
   discard pthread_mutex_unlock(addr gAudioMutex)
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0111-settings-resolution
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Touches three files (audio.nim, save.nim, ui.nim) with straightforward additions — a float field, a setter, a save helper, and a UI slider/option — but the cross-module wiring and mutex usage add moderate integration risk, likely one attempt.
