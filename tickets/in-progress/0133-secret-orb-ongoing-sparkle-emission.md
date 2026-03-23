@@ -34,3 +34,5 @@ Do not add a new emission proc — `emitSparkle` in `src/systems/particles.nim` 
 - Sparkle rate is subtle — 1–3 visible particles per orb at any moment.
 - No particle budget concerns — the existing `MAX_PARTICLES = 200` cap is respected via the existing guard in `emitSparkle`.
 - `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0133-secret-orb-ongoing-sparkle-emission

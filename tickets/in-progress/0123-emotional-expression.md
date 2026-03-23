@@ -17,3 +17,5 @@ fraction:
 
 ```nim
 let mouthW = (dw.float * 0.25).cint
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0123-emotional-expression
