@@ -35,3 +35,5 @@ All geometry uses `seededVal` for deterministic layout. Pass the `BackdropScene`
 - Shapes scroll at the same 0.4x parallax rate as before.
 - `seededVal` drives all shape parameters — same level always produces the same layout.
 - `make test` passes (no compilation errors; no runtime changes to game logic).
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0131-scene-specific-mid-ground-silhouette-shapes
