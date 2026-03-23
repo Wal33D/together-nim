@@ -197,3 +197,8 @@ make: *** [test] Error 1
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 24m54s.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Single-file level constant addition with verbatim layout provided; prior attempts succeeded at coding but failed at merge-queue test gate, so the agent needs to also diagnose and fix a likely minor test/compilation interaction — still a single-file change with one attempt expected.
