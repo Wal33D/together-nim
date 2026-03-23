@@ -130,3 +130,8 @@ Merge with strategy ort failed.
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 32m16s.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 20
+- reasoning: Multi-file change (gamepad.nim, together.nim, tests) with cross-module wiring of new one-shot flags into menu handlers and a signature change to applyControllerSnapshot affecting all call sites; the uncommitted changes to gamepad.nim on master signal merge conflict risk that may require a retry.
