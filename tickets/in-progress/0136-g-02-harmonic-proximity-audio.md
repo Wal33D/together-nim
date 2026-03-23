@@ -40,3 +40,5 @@ type
     vibratoPhase: float
     onTimer:     float   # seconds remaining in current on/off cycle
     isOn:        bool
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0136-g-02-harmonic-proximity-audio
