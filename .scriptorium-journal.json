@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0123",
+  "timestamp": "2026-03-23T10:21:20Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0029-0123.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0123-emotional-expression.md\n**Ticket ID:** 0123\n**Branch:** scriptorium/ticket-0123\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0123-emotional-expression\n**Summary:** Widen mouth during celebration: changed the mouth width fraction from a fixed 0.25 to 0.38 when `ch.celebrating` is true, per F-01 spec. Single-line conditional addition in renderer.nim; compiles cleanly.\n",
+      "contentHash": "0D702FD419BD642516970678F9B38D4547B0A849"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0123"
+}
