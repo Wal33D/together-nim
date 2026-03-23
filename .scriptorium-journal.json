@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0098",
+  "timestamp": "2026-03-23T05:43:19Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0098.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0098-menu-ui.md\n**Ticket ID:** 0098\n**Branch:** scriptorium/ticket-0098\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0098-menu-ui\n**Summary:** Add two visual effects to the \"Together\" title on the main menu: a color-cycling glow halo (8s full cycle through 6 character hues via chroma HSL) and a shimmer sweep (white highlight band traveling left-to-right every 4.5s). Single-file change in src/systems/ui.nim with 3 new state variables and ~50 lines of rendering logic.\n",
+      "contentHash": "1EC9FB55D1D04F540FB8E3642E0B43ED195049E9"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0098"
+}
