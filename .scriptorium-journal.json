@@ -1,0 +1,17 @@
+{
+  "operation": "dequeue 0133",
+  "timestamp": "2026-03-23T10:53:30Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/active.md",
+      "content": "queue/merge/pending/0031-0133.md\n",
+      "contentHash": "4A26279C1E1BB1F71C6BC6C4C7EF3CB9A36AB0E0"
+    },
+    {
+      "action": "remove",
+      "path": "queue/merge/pending/0031-0133.md"
+    }
+  ],
+  "commit_message": "scriptorium: cleanup merge queue dequeue 0133"
+}
