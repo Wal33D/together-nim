@@ -150,3 +150,8 @@ Merge with strategy ort failed.
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted trivial, actual was hard with 1 attempt(s) in 10m48s.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: The rename itself is trivial (2 files, find-and-replace), but `src/systems/gamepad.nim` has active concurrent modifications (two prior merge-queue failures due to dirty worktree conflicts), so the agent must rebase onto current master before committing, adding minor integration handling.
