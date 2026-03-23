@@ -195,3 +195,8 @@ make: *** [test] Error 1
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 11m46s.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 11
+- reasoning: Single-file addition to levels.nim with a complete suggested layout provided in the ticket; the only work is pasting the level constant and updating the allLevels array size/entries, though the merge-queue test failure (from upstream merge conflicts or array indexing) may require a second look adding ~1 min.
