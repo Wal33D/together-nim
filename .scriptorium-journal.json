@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0132-foreground-parallax-detail-strip",
+  "timestamp": "2026-03-23T09:52:19Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0132-foreground-parallax-detail-strip.md",
+      "destination": "tickets/in-progress/0132-foreground-parallax-detail-strip.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0132-foreground-parallax-detail-strip.md",
+      "content": "---\nid: \"0132\"\ntitle: \"Foreground parallax detail strip\"\nfilename: \"0132-foreground-parallax-strip.md\"\nstatus: ready\npriority: low\narea: visual-effects\n---\n\n# Foreground parallax detail strip\n\n**Area:** visual-effects\n\n## Context\n\n`src/systems/backdrop.nim` currently has three depth layers: horizon bands (~0.05–0.12x), mid-ground silhouettes (0.4x), and near-ground detail (0.8x). A foreground strip scrolling faster than the camera (1.2x) would complete the depth illusion by showing elements that race past the player. This is the last missing parallax tier.\n\n## What to do\n\nAdd a `renderForegroundStrip` proc in `src/systems/backdrop.nim`:\n\n- Scroll at **1.2x** camera speed — moves faster than the camera offset.\n- Renders a 20–28px tall band anchored at `DEFAULT_HEIGHT - 20` (very bottom of viewport).\n- Draws dense overlapping rects (width 8–28px, height 4–16px) using `seededVal(act, i * 7 + 200, ...)` for deterministic positions.\n- Color: the act palette color (passed in as `chroma.Color`) lightened by 0.15 using `chroma.lighten`, at alpha 160.\n- Wrap with the same double-draw technique as `renderNearGroundDetail` to avoid gaps at screen edges.\n\nCall `renderForegroundStrip(renderer, actColor, act, camX)` at the end of `renderBackdrop`, after `renderNearGroundDetail` and before `renderWaterShimmer`.\n\nUse `chroma` (already imported) for the lighten call. Use `seededVal` (already in file) for deterministic layout.\n\n**Files:** `src/systems/backdrop.nim`\n\n## Acceptance criteria\n\n- A thin band of fast-scrolling foreground rects is visible at the screen bottom.\n- Strip scrolls noticeably faster than the near-ground layer.\n- Color shifts with act transitions (warm amber → soft cyan → etc.).\n- No visual tearing — rects wrap correctly at screen edges.\n- `make test` passes.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0132-foreground-parallax-detail-strip\n",
+      "contentHash": "8C08472F55B16C56E87DA534E10B6134E00F3430"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0132-foreground-parallax-detail-strip"
+}
