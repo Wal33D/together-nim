@@ -29,3 +29,8 @@ In `src/systems/gamepad.nim`:
      ButtonDpadDown*  = 16'u8
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0109-settings-resolution
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change to gamepad.nim adding two constants, extending a case/if block for up/down hat-switch values, and adding per-frame press flag logic mirroring the existing left/right pattern — straightforward and low integration risk.
