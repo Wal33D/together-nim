@@ -52,3 +52,33 @@ Done. Here's a summary of the changes:
 ```text
 ` (shows menu/pause background behind the overlay).\n\n- **`src/together.nim`** — Added `levelSelect` case to `handleKeyboardInput` for arrow key grid navigation.\n\n- **`src/systems/gamepad.nim`** — Added `levelSelect` to ButtonA handler so gamepad confirm works.\n\n- **`src/systems/audio.nim`** — Fixed pre-existing forward reference error by adding `playSound` forward declaration before `setCharacterDistance`.","stop_reason":"end_turn","session_id":"8292a7bb-fc2f-49a4-b7c3-d2b26a8f682a","total_cost_usd":6.663242,"usage":{"input_tokens":104,"cache_creation_input_tokens":127126,"cache_read_input_tokens":9689269,"output_tokens":40942,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":127126,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":104,"outputTokens":40942,"cacheReadInputTokens":9689269,"cacheCreationInputTokens":127126,"webSearchRequests":0,"costUSD":6.663242,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"7931fd4b-ddb5-45cc-a078-1e6255d795d5"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m15s
+
+**Review Reasoning:** Reviewing the diff against ticket B-08 requirements:
+
+**Functional coverage:**
+- `levelSelect` added to `GameState` enum ✓
+- `levelSelectCursor` field on `Game`, `openLevelSelect`/`playSelectedLevel` procs ✓
+- 5×6 grid (30 levels) with act-colored cells, lock state, star indicators ✓
+- Locked cells are dim and non-interactive (mouse/keyboard both guarded) ✓
+- Keyboard navigation: arrows move by row (±6) or column (±1), Enter plays, Escape returns ✓
+- Gamepad ButtonA dispatches to `handleKey(KeyEnter)` ✓
+- Accessible from main menu ("Levels" at index 2) and pause menu (index 4) ✓
+- Star display uses `saveData.levelStars` table correctly ✓
+- Previous state correctly saved/restored for background rendering and return navigation ✓
+
+**Integration quality:**
+- Pause modal resized (`baseY` and `size` adjusted) to accommodate the 5th button without crowding ✓
+- `menuBtnAlphas`, tween loops, and cursor counts all updated consistently from 4→5 ✓
+- `renderOverlay` case dispatches to the new proc ✓
+- Audio forward-declaration fix in `audio.nim` is a legitimate pre-existing bug fix, not scope creep ✓
+- Follows project conventions: doc comments inside procs, PascalCase constants, grouped declarations ✓
+
+No issues found.
+Approved. The implementation fully satisfies B-08: the 5×6 level grid with act colors, lock/completion state from save data, keyboard/mouse/gamepad navigation, and integration into both the main menu and pause menu are all correctly implemented across the six modified files.
