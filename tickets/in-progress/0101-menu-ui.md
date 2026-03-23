@@ -91,3 +91,8 @@ I've verified the MCP tool is available and reviewed the diff thoroughly. Key ob
 **One style violation:**  
 `cardHoverQuotes` is declared in the `var` block (line 84) but it's a compile-time constant array of string literals. The project conventions explicitly state "Prefer `const` over `let`, and `let` over `var`" — this should live in the `const` block.
 Review submitted. The implementation is functionally complete and correct — one change needed: move `cardHoverQuotes` from `var` to `const` per project conventions.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in ui.nim adding 6 sine-based transform offsets with well-specified math and a static string array for hover quotes, all layered on existing card rendering from 0099 — one attempt expected.
