@@ -118,3 +118,26 @@ Done. Changes across 4 files:
 ```text
 k, B/Start=back, d-pad=cursor/values). Updated `applyControllerSnapshot` and `pollControllerInput` for up/down params.\n- **`src/together.nim`** — After `pollControllerInput`, checks and applies `pendingSettingsApply` via `applySettingsChange`\n- **`tests/test_gamepad.nim`** — 9 new tests covering settings cursor movement, wrapping, back actions, preset cycling, and pending apply. All 26 tests pass.","stop_reason":"end_turn","session_id":"d860ac49-2d7b-4996-b0b8-3abbb91a66d6","total_cost_usd":1.3549222499999996,"usage":{"input_tokens":31,"cache_creation_input_tokens":51535,"cache_read_input_tokens":1390197,"output_tokens":13503,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":51535,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":31,"outputTokens":13503,"cacheReadInputTokens":1390197,"cacheCreationInputTokens":51535,"webSearchRequests":0,"costUSD":1.3549222499999996,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"3f038713-8865-4a7f-89b9-dce02991ab2b"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 2m6s
+
+**Review Reasoning:** Let me review the diff carefully against the ticket requirements.
+The key concern I had — that fullscreen/vsync toggles don't actually flip their bools — is resolved: `applySettingsChange` in `together.nim` handles the toggle internally for cursor 1/2. Setting `pendingSettingsApply = true` and deferring to `applySettingsChange` (which has access to `window`) is the correct pattern here.
+
+Everything checks out:
+
+- D-pad up/down HID hatswitch mapping correct (7/0/1 = up, 3/4/5 = down)
+- All new state variables added and reset in `resetControllerState()`
+- `handleControllerButton` correctly gates all settings handling behind `game.state == settings`
+- D-pad left/right for cursor 1/2 (fullscreen/vsync) correctly delegates toggling to `applySettingsChange` via the pending flag
+- D-pad left/right for cursor 0 (window size) pre-cycles the preset before setting the flag, consistent with how `applySettingsChange` just applies the already-set `settingsWindowPreset`
+- B and Start correctly fall back to original behavior when not in settings
+- `applyControllerSnapshot` signature extended correctly; existing tests updated
+- 9 new tests cover all new behaviors
+- Style is consistent with AGENTS.md conventions
+Approved. The implementation correctly adds gamepad navigation to the settings screen across all four files, with proper deferred application of window-dependent operations via `pendingSettingsApply`.
