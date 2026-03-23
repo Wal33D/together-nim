@@ -28,3 +28,8 @@ After completing level 30, show a proper credits sequence:
 - `make test` passes
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0038-credits-sequence
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Multi-phase animation sequence with staggered timing, heart-shape coordinate math, and game-flow integration after level 30 — likely 2 attempts to get timing and layout right.
