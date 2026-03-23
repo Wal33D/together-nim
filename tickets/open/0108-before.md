@@ -114,3 +114,39 @@ Done. Renamed `AXIS_DEADZONE` to `AxisDeadzone` in both `src/systems/gamepad.nim
 
 **Review Reasoning:** The diff is correct: all 5 occurrences in `gamepad.nim` (declaration + 4 usage sites) and all 3 in `test_gamepad.nim` (test name + 2 assertions) are properly renamed. No unrelated changes.
 Approved.
+
+## Merge Queue Failure
+- Summary: Renamed AXIS_DEADZONE to AxisDeadzone in src/systems/gamepad.nim (5 occurrences) and tests/test_gamepad.nim (3 occurrences) to follow PascalCase constant convention per AGENTS.md.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Merge made by the 'ort' strategy.
+ src/entities/character.nim  |  1 +
+ tests/test_audio.nim        |  2 +-
+ tests/test_audio_limbic.nim | 36 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 38 insertions(+), 1 deletion(-)
+ create mode 100644 tests/test_audio_limbic.nim
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 648
+- coding_wall_seconds: 39
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 105581
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted trivial, actual was hard with 1 attempt(s) in 10m48s.
