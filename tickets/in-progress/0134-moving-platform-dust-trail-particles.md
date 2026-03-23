@@ -41,3 +41,8 @@ proc emitPlatformDust*(system: var ParticleSystem, x, y, vx: float) =
     ))
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0134-moving-platform-dust-trail-particles
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single proc addition to particles.nim with exact code provided, following 14 existing emission patterns; only wiring needed to call it from the moving platform update loop.
