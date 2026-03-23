@@ -36,3 +36,8 @@ Do not add a new emission proc — `emitSparkle` in `src/systems/particles.nim` 
 - `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0133-secret-orb-ongoing-sparkle-emission
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in src/game.nim adding a rand-gated call to an existing emitSparkle proc inside an already-existing orb update loop, with no new modules or complex logic.
