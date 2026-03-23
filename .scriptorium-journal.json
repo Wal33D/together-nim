@@ -1,0 +1,40 @@
+{
+  "operation": "assign 0117-audio-gameplay, 0138-emotional-expression, 0141-character-collision",
+  "timestamp": "2026-03-23T23:52:56Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0117-audio-gameplay.md",
+      "destination": "tickets/in-progress/0117-audio-gameplay.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0117-audio-gameplay.md",
+      "content": "---\nid: \"0117\"\ntitle: \"Add per-character acceleration unit tests\"\nfilename: \"0117-per-character-acceleration-tests.md\"\nstatus: ready\npriority: medium\narea: audio-gameplay\n---\n\n**Area:** audio-gameplay\n\n## Context\n\nD-03 added ground-acceleration ramping, but no unit tests verify that each character's distinct `moveSpeed()` actually produces different acceleration behaviour. The area description requires confirming \"each character's movement still feels distinct.\" Without tests this is invisible to CI.\n\n## What to do\n\nIn `tests/test_physics.nim`, add a new suite `\"per-character acceleration\"`:\n\n- **Reach different max speeds** — give Pip and Bruno each `inputDir = 1`. Run enough frames for both to reach terminal horizontal speed. Assert that `abs(pip.vx) < abs(bruno.vx)` (or whatever the correct ordering is given their respective `moveSpeed()` values). The point is that two characters with different `moveSpeed()` reach different caps.\n- **Air-control factor is applied** — place a character airborne with `inputDir = 1`. After one frame the velocity gain should be `≈ (moveSpeed / GroundAccelTime) * AirControlFactor * dt`, not the full ground rate. Assert the actual delta is less than the ground-only value.\n- **Deceleration** — set a character's `vx` to their `moveSpeed()`, set `inputDir = 0`, run one frame. Assert `vx` decreased by approximately `moveSpeed / GroundDecelTime * dt` (within ±5 %).\n\nUse the existing `newCharacter(\"pip\")` / `newCharacter(\"bruno\")` helpers, `FIXED_TIMESTEP`, and `GroundAccelTime`, `GroundDecelTime`, `AirControlFactor` constants from `src/constants.nim`.\n\n## Files\n\n`tests/test_physics.nim`, `src/constants.nim` (read-only reference)\n\n## Testing\n\n`make test` — new tests must pass; existing tests must not regress.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0117-audio-gameplay\n\n## Prediction\n- predicted_difficulty: easy\n- predicted_duration_minutes: 12\n- reasoning: Single-file addition of three well-specified test cases to an existing test file using existing helpers and constants, with clear assertion logic spelled out in the ticket.\n",
+      "contentHash": "D49DC46B1693A49602C0CBF73D6C281C371FD776"
+    },
+    {
+      "action": "move",
+      "source": "tickets/open/0138-emotional-expression.md",
+      "destination": "tickets/in-progress/0138-emotional-expression.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0138-emotional-expression.md",
+      "content": "**Filename:** 0138-f04a-slow-motion-beat.md\n**Title:** F-04a · Level complete slow-motion beat\n**Area:** emotional-expression\n**Priority:** high\n\n## Description\n\nWhen all characters reach their exits, trigger a brief slow-motion beat before the celebration sequence begins.\n\n**What to implement:**\n\n1. Add `dynamicTimeScale: float` to the game state in `src/game.nim` (initialize to `1.0`). This is a runtime multiplier — distinct from the global `FIXED_TIMESTEP` constant.\n2. In the game loop update, multiply `dt` by `dynamicTimeScale` before passing it to physics/animation systems.\n3. On level win trigger (when all characters reach exits): set `dynamicTimeScale = 0.5`. After 0.4s, restore it to `1.0` for the celebration sequence.\n4. Track elapsed slow-motion time with a `slowMotionTimer: float` field; decrement each frame and reset `dynamicTimeScale` when it reaches zero.\n5. Total celebration sequence (slow-motion + bounces) should complete within ~1.0s before handing off to the level transition.\n\n**Files:** `src/game.nim`\n\n**Testing:** Complete a level — verify there is a noticeable brief slow-motion pause before celebration bounces and particles begin.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0138-emotional-expression\n",
+      "contentHash": "99B499959D736E7E531E3016B1103E5DB2C3E040"
+    },
+    {
+      "action": "move",
+      "source": "tickets/open/0141-character-collision.md",
+      "destination": "tickets/in-progress/0141-character-collision.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0141-character-collision.md",
+      "content": "---\n**ID:** 0138\n**Filename:** 0138-introduce-stacking-in-level-17.md\n**Title:** Introduce stacking mechanic in level 17 \"Trust Fall\"\n**Area:** character-collision\n**Priority:** medium\n---\n\n## Context\n\nLevels 31-35 are stacking puzzle bonus levels, but the main campaign (levels 1-30) never requires stacking. Per the spec, stacking should be introduced in Acts 3-4 (levels 13-24). Level 17 \"Trust Fall\" (`src/systems/levels.nim`) is the ideal candidate: it features exactly Bruno + Pip, and its narration (\"Trust was not a feeling. Trust was a choice.\") maps directly to the cooperative act of one character standing on another.\n\nCurrently Pip's exit is on a platform she can reach via normal jumping. The change makes her exit only reachable by stacking on Bruno.\n\n## Task\n\nModify the `level17` constant in `src/systems/levels.nim`:\n\n1. Raise Pip's exit platform so it is out of reach via Pip's own jump height (Bruno is 40px tall; Pip's base jump clears ~120px. Place Pip's exit platform at a height that requires Bruno as a step-up — approximately `y: 100.0` instead of `y: 180.0`, with the gap between Pip's max solo jump and the platform bottom).\n2. Remove or reposition any intermediate stepping stone that would let Pip bypass stacking.\n3. Keep Bruno's exit reachable from ground level (no stacking required for Bruno).\n4. Adjust `starChallenge.timeTarget` upward by ~15s to account for coordination overhead.\n5. Keep the button/door mechanic intact — Bruno still must press his button to open the door for Pip.\n\n## Verification\n\n- Play the level: Pip cannot reach her exit without standing on Bruno.\n- Bruno can exit independently from ground level.\n- The door/button mechanic still functions.\n- Narration \"Trust was not a feeling. Trust was a choice.\" displays at level start.\n\n**Files:** `src/systems/levels.nim`\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0141-character-collision\n",
+      "contentHash": "FF6885F038AEA99FDBB3AB016495065167A54719"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0117-audio-gameplay, 0138-emotional-expression, 0141-character-collision"
+}
