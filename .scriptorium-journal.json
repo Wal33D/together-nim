@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0102",
+  "timestamp": "2026-03-23T10:08:43Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0025-0102.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0102-menu-ui.md\n**Ticket ID:** 0102\n**Branch:** scriptorium/ticket-0102\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0102-menu-ui\n**Summary:** Added four menu button interaction polish effects in src/systems/ui.nim: (1) focused button glow halo with slow additive white pulse using sin(menuTime*2.0), (2) \"New Game\" beckoning glow on first launch (accent-colored pulse, disabled once a save exists or New Game is pressed), (3) warmth flash overlay on button press that decays over time, (4) animated sliding selection indicator — a thin accent bar on the left edge that smoothly lerps between buttons during keyboard/gamepad navigation.\n",
+      "contentHash": "42A7574F3549BCF790155881E2A2A20AD5F85F74"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0102"
+}
