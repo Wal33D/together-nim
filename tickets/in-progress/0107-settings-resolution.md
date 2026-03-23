@@ -21,3 +21,5 @@ Add state variables alongside the existing `hidDpadLeft`/`hidDpadRight`:
 ```nim
 hidDpadUp: bool = false
 hidDpadDown: bool = false
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0107-settings-resolution

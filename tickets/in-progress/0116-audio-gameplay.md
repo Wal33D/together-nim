@@ -19,3 +19,5 @@ area: audio-gameplay
   ```nim
   const FRICTION* = 0.85
   const AIR_RESISTANCE* = 0.95
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0116-audio-gameplay
