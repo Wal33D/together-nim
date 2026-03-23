@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0136",
+  "timestamp": "2026-03-23T11:38:22Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0136.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0136-g-02-harmonic-proximity-audio.md\n**Ticket ID:** 0136\n**Branch:** scriptorium/ticket-0136\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0136-g-02-harmonic-proximity-audio\n**Summary:** Fixed CharFreqRatios in constants.nim to match the ticket's specified per-character note assignments. The existing ratios produced notes roughly an octave too high — updated to: Pip C5 (2.0), Luca E4 (1.26), Bruno C3 (0.5), Cara B4 (1.888), Felix D4 (1.123), Ivy A4 (1.682), all relative to Act 1 C4 root. The CharOscillator type, mixer integration, proximity-based amplitude scaling, and reunion/separation sounds were already correctly implemented.\n",
+      "contentHash": "AEF8B7FF59A08EF3ED6D40E11272A09004A7A1DF"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0136"
+}
