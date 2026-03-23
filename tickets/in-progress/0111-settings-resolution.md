@@ -27,3 +27,5 @@ proc setMasterVolume*(vol: float) =
   discard pthread_mutex_lock(addr gAudioMutex)
   gMasterVolume = clamp(vol, 0.0, 1.0)
   discard pthread_mutex_unlock(addr gAudioMutex)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0111-settings-resolution
