@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0135",
+  "timestamp": "2026-03-23T10:58:19Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0037-0135.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0135-g-01-proximity-glow-blending.md\n**Ticket ID:** 0135\n**Branch:** scriptorium/ticket-0135\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0135-g-01-proximity-glow-blending\n**Summary:** Add proximity glow color blending in the renderer. When a character has a nearby neighbour (within ProximityNear = 80px), their glow halo color shifts up to 15% toward the neighbour's character color, making glow overlap feel intentional. The blend factor scales linearly with distance (max at contact, zero at 80px). All existing tests pass.\n",
+      "contentHash": "34B3D32127D071B9F704B6B772EA2676427B672F"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0135"
+}
