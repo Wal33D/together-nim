@@ -19,3 +19,8 @@ fraction:
 let mouthW = (dw.float * 0.25).cint
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0123-emotional-expression
+
+## Prediction
+- predicted_difficulty: trivial
+- predicted_duration_minutes: 5
+- reasoning: Single-line change in renderer.nim to widen the mouth width multiplier during celebration — the renderer already has celebration-aware mouth rendering, so this is just adjusting a constant or adding a conditional multiplier.
