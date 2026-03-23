@@ -90,3 +90,43 @@ led at the start of each `pollControllerInput` frame\n\n**`src/together.nim`:**\
 
 Implementation is correct, complete, and clean.
 Approved. All ticket requirements are satisfied with no issues.
+
+## Merge Queue Failure
+- Summary: Add d-pad up/down decoding (hat-switch values 0 and 4) and per-frame one-shot press flags (padUpPressed, padDownPressed, padLeftPressed, padRightPressed) to gamepad.nim. Wire the new flags into together.nim so the controller can navigate settings, pause, and main menus vertically. Updated applyControllerSnapshot signature and all call sites including tests. All 20 gamepad tests pass.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Merge made by the 'ort' strategy.
+ src/game.nim                |  3 +-
+ src/systems/audio.nim       | 28 ++++++++++++++++++-
+ src/systems/backdrop.nim    | 26 ++++++++++++++++++
+ src/systems/renderer.nim    | 67 +++++++++++++++++++++++++++++++++++++++------
+ tests/test_audio.nim        |  6 ++--
+ tests/test_audio_limbic.nim | 12 ++++++++
+ together_save.json          |  1 -
+ 7 files changed, 129 insertions(+), 14 deletions(-)
+ delete mode 100644 together_save.json
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 1936
+- coding_wall_seconds: 233
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 410751
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 32m16s.
