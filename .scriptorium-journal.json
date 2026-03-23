@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0112",
+  "timestamp": "2026-03-23T05:46:11Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0004-0112.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0112-character-collision.md\n**Ticket ID:** 0112\n**Branch:** scriptorium/ticket-0112\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0112-character-collision\n**Summary:** Add level 33 (\"Shoulders\") — a two-character stacking tutorial with Bruno and Pip. Full-width ground platform, high ledge at y=255, exits for both characters, star challenge with 60s target.\n",
+      "contentHash": "796436B42EEB8061D07054C97E775FE28E21883F"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0112"
+}
