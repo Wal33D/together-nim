@@ -38,3 +38,73 @@ Submitted. The change adds proximity glow color blending in `src/systems/rendere
 9"}
 {"type":"result","subtype":"success","is_error":false,"duration_ms":260698,"duration_api_ms":238115,"num_turns":30,"result":"Submitted. The change adds proximity glow color blending in `src/systems/renderer.nim:479-490` — when two characters are within 80px, each character's glow halo shifts up to 15% toward the other's color, creating a visible harmony effect instead of accidental additive overlap.","stop_reason":"end_turn","session_id":"85313fdb-97b6-426d-b6a0-a00975d7c16a","total_cost_usd":1.0054105000000002,"usage":{"input_tokens":21,"cache_creation_input_tokens":51976,"cache_read_input_tokens":780961,"output_tokens":11599,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":51976,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":21,"outputTokens":11599,"cacheReadInputTokens":780961,"cacheCreationInputTokens":51976,"webSearchRequests":0,"costUSD":1.0054105000000002,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"c5a383ee-6a4f-496c-a520-7d3b7027b234"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 56s
+
+**Review Feedback:** The diff implements only the glow color-blending sub-feature and misses most of the ticket's requirements. Here is what needs to be added:
+
+**1. Add fields to `src/entities/character.nim`**
+The ticket explicitly requires two smooth-interpolation fields on `Character`:
+```nim
+glowRadius*: float   # current interpolated scale multiplier (start: 1.8)
+glowAlpha*:  float   # current interpolated alpha (start: 0.15)
+```
+Initialize them to 1.8 and 0.15 respectively wherever characters are created.
+
+**2. Add `minDistanceToAny` per character (or compute inline)**
+The renderer needs the minimum distance from each character to any other active character. Either store this on `Character` (precomputed in game update) or compute it inline in the render pass. This drives the loneliness/companionship logic.
+
+**3. Implement the loneliness state**
+When no other character is within 120px, the glow target should be:
+- `targetRadius = 1.2` (thin glow)
+- `targetAlpha = 0.08` (dim glow)
+
+**4. Implement the companionship state**
+When any character is within 120px, the glow target should be:
+- `targetRadius = 1.8 + 1.0 * (1.0 - minDist / 120.0)`
+- `targetAlpha = 0.15 + 0.10 * (1.0 - minDist / 120.0)`
+
+**5. Implement the full-group warmth boost**
+When all active characters are within 120px of at least one other character, additionally:
+- Multiply `targetAlpha` by 1.3
+- Blend glow color toward `#FFD700` (warm gold) at 15% via `chroma.mix()`
+
+**6. Apply smooth lerp transitions**
+Each frame, lerp `ch.glowRadius` and `ch.glowAlpha` toward their computed targets at rate 4.0/s:
+```nim
+ch.glowRadius += (targetRadius - ch.glowRadius) * min(1.0, 4.0 * dt)
+ch.glowAlpha  += (targetAlpha  - ch.glowAlpha)  * min(1.0, 4.0 * dt)
+```
+Then use `ch.glowRadius` and `ch.glowAlpha` when drawing the glow passes instead of hardcoded values.
+
+**7. Fix the proximity threshold**
+The ticket specifies 120px for all proximity logic. The current diff uses `ProximityNear` which is 80px per the agent's own description. Change the threshold to 120px (or ensure `ProximityNear` is defined as 120).
+
+The existing color-blending code (lines +479–490) is directionally correct and can stay, but it is only a small part of what G-01 requires. The radius/alpha proximity system is the primary deliverable.
+
+**Review Reasoning:** clearly specified requirements:
+
+**Required but missing from the diff:**
+
+1. **`character.nim` changes not included** — The ticket explicitly requires adding `glowRadius*: float` (start: 1.8) and `glowAlpha*: float` (start: 0.15) fields to `Character`. The diff doesn't touch this file at all.
+
+2. **Loneliness state not implemented** — When no character is within 120px, glow radius should shrink to 1.2x and alpha drop to 0.08. Not implemented.
+
+3. **Companionship radius/alpha scaling missing** — The ticket requires dynamic radius `1.8 + 1.0 * (1.0 - minDistance / 120.0)` and alpha `0.15 + 0.10 * (1.0 - minDistance / 120.0)` when within 120px. Not implemented.
+
+4. **Full group warmth boost missing** — When all active characters are within 120px of at least one other: alpha × 1.3, color shifted toward `#FFD700` at 15% blend. Not implemented.
+
+5. **Smooth lerp transitions missing** — The ticket requires `glowRadius` and `glowAlpha` to lerp toward their targets at 4.0/s to prevent flickering. This is impossible without the Character fields.
+
+6. **Wrong proximity threshold** — The diff uses `ProximityNear` (80px per the coder's summary) but the ticket specifies 120px for all proximity calculations.
+
+**What the diff does implement:**
+- Color blending of the glow toward a nearest neighbor's color (up to 15%). This is a small subset of what was requested.
+
+The diff implements only the color-blending aspect and skips the core proximity-aware radius/alpha system, the loneliness state, full group detection, and the smooth lerp transitions — which are the primary deliverables of the ticket.
+Review submitted as **request_changes**. The diff implements only glow color blending toward a neighbor's color — a small subset of G-01. The primary deliverables are missing: the loneliness/companionship radius+alpha states, the full-group warmth boost, the smooth lerp transitions, the `glowRadius`/`glowAlpha` fields on `Character`, and the correct 120px proximity threshold.
