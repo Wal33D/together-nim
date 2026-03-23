@@ -25,3 +25,8 @@ In `newCharacter` (`src/entities/character.nim`), set `idleFidgetTimer` from
 result.idleFidgetTimer = float(result.colorIndex) * 0.5
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0121-emotional-expression
+
+## Prediction
+- predicted_difficulty: trivial
+- predicted_duration_minutes: 4
+- reasoning: Single-line initialization change in newCharacter() in one file, setting idleFidgetTimer from colorIndex — no logic complexity, no integration risk.
