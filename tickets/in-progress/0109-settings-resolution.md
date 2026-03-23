@@ -250,3 +250,33 @@ Changes submitted. Summary of what was done:
 ```text
 cks\n\n**`tests/test_gamepad.nim`:**\n- Updated existing snapshot call sites for new signature (two additional `false` args)\n- Added 3 new tests: up one-shot, down one-shot, and clear-on-next-frame","stop_reason":"end_turn","session_id":"db297b06-59cc-4384-8fbf-30bbfc37a21d","total_cost_usd":1.00798275,"usage":{"input_tokens":27,"cache_creation_input_tokens":39063,"cache_read_input_tokens":908537,"output_tokens":9803,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":39063,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":27,"outputTokens":9803,"cacheReadInputTokens":908537,"cacheCreationInputTokens":39063,"webSearchRequests":0,"costUSD":0.94362225,"contextWindow":200000,"maxOutputTokens":64000},"claude-haiku-4-5-20251001":{"inputTokens":15,"outputTokens":2229,"cacheReadInputTokens":93180,"cacheCreationInputTokens":35106,"webSearchRequests":0,"costUSD":0.06436049999999999,"contextWindow":200000,"maxOutputTokens":32000}},"permission_denials":[],"fast_mode_state":"off","uuid":"01cc2873-78a6-40a7-8d13-43a3ebd5a983"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 34s
+
+**Review Reasoning:** Reviewing the diff against the ticket requirements:
+
+**Constants** — `ButtonDpadUp* = 15'u8` and `ButtonDpadDown* = 16'u8` added in PascalCase. ✅
+
+**Hat-switch decoding** — Clockface encoding handled correctly:
+- Up: `intVal == 7 or intVal == 0 or intVal == 1` (up-left, up, up-right) ✅
+- Down: `intVal >= 3 and intVal <= 5` (down-right, down, down-left) ✅
+
+**State variables** — `dpadUpHeld`/`dpadDownHeld`, `prevDpadUp`/`prevDpadDown`, `hidDpadUp`/`hidDpadDown`, and the four exported one-shot flags all added. ✅
+
+**`clearPadPressed*()` proc** — Resets all four flags; called at the top of `pollControllerInput` before the early return, ensuring flags clear every frame regardless. ✅
+
+**`handleControllerButton`** — Up/down cases added with no `syncDirectionalHeldState` call (correct, since there's no `upHeld`/`downHeld` on the game object). ✅
+
+**`applyControllerSnapshot` signature** — Params named `dpadUpPressed`/`dpadDownPressed` avoid shadowing the module-level vars. Rising-edge detection added for all four directions. ✅
+
+**`resetControllerState`** — All new vars covered. ✅
+
+**`together.nim`** — All four pad flags wired into menu, pause, and settings handlers. ✅
+
+**Tests** — Existing snapshot tests updated for new signature; three new tests cover up one-shot, down one-shot, and clear-on-next-frame. ✅
+Approved. All ticket requirements satisfied: constants added, hat-switch decoding extended for up/down with correct diagonal mapping, per-frame one-shot flags implemented with proper edge detection and frame-boundary clearing, wired into all three menu states, and covered by tests.
