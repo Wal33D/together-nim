@@ -271,3 +271,38 @@ The implementation is thorough and correct. My assessment:
 - `game.menuSelection*: int` is declared on Game but never read or written anywhere — dead code. Harmless but slightly untidy.
 - Gamepad D-pad only handles Left/Right in level select — but this is because the underlying IOKit hat switch implementation only maps left/right axes, not up/down. Keyboard navigation covers all 4 directions, so the grid is fully navigable.
 Approved. The level select screen is correctly implemented across all 8 files: new GameState, grid rendering with act headers and color-coded cells, full keyboard navigation, Enter/Escape handling, gamepad support, `highestCompletedLevel` persistence, and 16 new tests covering the cursor initialization fix from the prior review cycle.
+
+## Merge Queue Failure
+- Summary: Add level select screen: new `levelSelect` GameState with 6x5 grid grouped by act headers, menu updated with "Level Select" option, color-coded cells (locked/completed/current), arrow key + gamepad navigation, `highestCompletedLevel` persistence in save file, 16 new tests. Fixed cursor initialization bug (uses max(0,...) to handle -1 default for new players).\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Auto-merging src/game.nim
+Merge made by the 'ort' strategy.
+ src/game.nim               |  3 +-
+ src/systems/atmosphere.nim | 87 +++++++++++++++++++++++++++++++++++++---------
+ 2 files changed, 72 insertions(+), 18 deletions(-)
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 637
+- coding_wall_seconds: 477
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 1220637
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: accurate
+- brief_summary: Predicted hard, actual was hard with 1 attempt(s) in 10m37s.
