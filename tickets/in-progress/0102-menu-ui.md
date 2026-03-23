@@ -103,3 +103,25 @@ Submitted. Here's what was implemented in `src/systems/ui.nim`:
 ```text
 ate 10.0 (~0.1s fade) as specified in review feedback\n4. **Sliding selection indicator** — thin 3px accent bar on the left edge that lerps smoothly (`dt * 12.0`) to the focused button position\n5. **Continue button character silhouettes** — small 8x8 colored rectangles representing the saved party, drawn below the Continue button's progress text (addresses review feedback about missing silhouettes)","stop_reason":"end_turn","session_id":"ca50cf44-23d5-47c9-8ea8-3250a617577d","total_cost_usd":1.6147315000000004,"usage":{"input_tokens":41,"cache_creation_input_tokens":62324,"cache_read_input_tokens":1931353,"output_tokens":10373,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":62324,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":41,"outputTokens":10373,"cacheReadInputTokens":1931353,"cacheCreationInputTokens":62324,"webSearchRequests":0,"costUSD":1.6147315000000004,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"6bc2a3fd-510f-4f8c-9231-4b6b56f1866c"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m17s
+
+**Review Reasoning:** Reviewing the diff against all ticket requirements and the previous review feedback:
+
+**Requirement 1 — Focused button glow halo:** White rect with `0.08 + 0.04 * sin(menuTime * 2.0)` alpha drawn 4px larger behind the focused button, before `drawSoftPanel`. ✅
+
+**Requirement 2 — "New Game" beckoning glow:** `firstLaunch` state var (default `true`), cleared when a save exists or New Game is pressed. Accent-colored pulse drawn on button 0 while active. ✅
+
+**Requirement 3 — Continue button character silhouettes:** Reads `allLevels[contLevel].characters`, renders 8×8 colored rects centered below the button using `CHAR_COLORS`. This directly addresses the previous review feedback. ✅
+
+**Requirement 4 — Screen-wide warmth flash:** Full-screen rect from `(0,0)` to `frameSize`, drawn after the button loop. Decay rate is `10.0` (~0.1s fade), max alpha `uint8(28)` (~11% opacity — "very subtle"). Both previous issues (per-button scope and wrong decay rate) are fixed. ✅
+
+**Requirement 5 — Sliding selection indicator:** 3px accent bar on left edge, lerped at `dt * 12.0`, snapped on first frame via `triggerMenuEntrance`. ✅
+
+Code conventions: new vars added to existing `var` block, new const added to existing `const` block, doc comment inside the new proc. All clean.
+Approved. All five ticket requirements are correctly implemented, and both issues from the previous review (character silhouettes and screen-wide warmth flash at 10/s decay) have been properly addressed.
