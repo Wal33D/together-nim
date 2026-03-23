@@ -41,3 +41,5 @@ Ensure the main menu has a gentle ambient particle field: ~15 slow-drifting dots
 - Colors are warm (gold / pink / teal tones).
 - Particles are subtle — do not draw attention away from title or buttons.
 - Particles respawn continuously (not a one-shot burst).
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0100-menu-ui
