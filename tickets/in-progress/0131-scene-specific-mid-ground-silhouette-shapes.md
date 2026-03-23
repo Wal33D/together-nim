@@ -42,3 +42,8 @@ All geometry uses `seededVal` for deterministic layout. Pass the `BackdropScene`
 - predicted_difficulty: medium
 - predicted_duration_minutes: 18
 - reasoning: Single-file change to backdrop.nim with five distinct but structurally similar shape-drawing branches using existing seededVal infrastructure; moderate logic complexity from per-scene geometry math but no cross-module integration risk.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file change to backdrop.nim adding five per-scene shape-drawing branches within an existing proc, using already-available seededVal and BackdropScene infrastructure; moderate geometry logic but no cross-module risk, one attempt expected.
