@@ -196,3 +196,21 @@ Done. Changes across 4 files:
 ```text
  (A=activate/back, B/Start=back, d-pad=cursor/values). Updated `applyControllerSnapshot` and `pollControllerInput` for up/down params.\n- **`src/together.nim`** — After `pollControllerInput`, checks and applies `pendingSettingsApply` via `applySettingsChange`\n- **`tests/test_gamepad.nim`** — 9 new tests covering settings cursor movement, wrapping, back actions, preset cycling, and pending apply. All 26 tests pass.","stop_reason":"end_turn","session_id":"00aa7749-8318-4ce2-8ec9-d0e0664f541e","total_cost_usd":1.28925025,"usage":{"input_tokens":28,"cache_creation_input_tokens":58489,"cache_read_input_tokens":1117108,"output_tokens":14600,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":58489,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":28,"outputTokens":14600,"cacheReadInputTokens":1117108,"cacheCreationInputTokens":58489,"webSearchRequests":0,"costUSD":1.28925025,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"a980a813-35d7-40ee-9451-9b246a708cf6"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 47s
+
+**Review Reasoning:** The diff correctly implements all ticket requirements:
+
+- **D-pad up/down state** (`hidDpadUp/Down`, `dpadUpHeld/Down`, `prevDpadUp/Down`) added and reset in `resetControllerState()` — mirrors the existing left/right pattern exactly
+- **HID hatswitch mapping** for up (7/0/1 = NW/N/NE) and down (3/4/5 = SE/S/SW) is correct
+- **`cycleSettingsCursorPad`** uses `(cursor + delta + count*4) mod count` to handle negative delta without underflow — clean
+- **`handleControllerButton`** settings state handles all cases: A activates/backs, B/Start back, d-pad left/right cycles presets (cursor 0) or delegates toggle to `applySettingsChange` via `pendingSettingsApply` (cursors 1/2), d-pad up/down moves cursor with wrap
+- **`applyControllerSnapshot`/`pollControllerInput`** signatures correctly extended
+- **`together.nim`** drains `pendingSettingsApply` after polling — correct placement in the game loop
+- **9 new tests** cover all new behaviors; existing snapshot calls updated with extra params
+Approved.
