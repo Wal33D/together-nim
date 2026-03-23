@@ -56,3 +56,8 @@ const level33* = Level(
 )
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0112-character-collision
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file addition of a level constant to levels.nim following an existing well-established pattern, with a suggested layout provided verbatim — only requires appending the definition and updating the allLevels array size and contents.
