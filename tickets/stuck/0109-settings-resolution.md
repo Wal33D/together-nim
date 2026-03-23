@@ -280,3 +280,36 @@ cks\n\n**`tests/test_gamepad.nim`:**\n- Updated existing snapshot call sites for
 
 **Tests** — Existing snapshot tests updated for new signature; three new tests cover up one-shot, down one-shot, and clear-on-next-frame. ✅
 Approved. All ticket requirements satisfied: constants added, hat-switch decoding extended for up/down with correct diagonal mapping, per-frame one-shot flags implemented with proper edge detection and frame-boundary clearing, wired into all three menu states, and covered by tests.
+
+## Merge Queue Failure
+- Summary: Add d-pad up/down decoding (hat-switch values 0 and 4) and per-frame one-shot press flags (padUpPressed, padDownPressed, padLeftPressed, padRightPressed) to gamepad.nim. Wire the new flags into together.nim so the controller can navigate settings, pause, and main menus vertically. Updated applyControllerSnapshot signature and all call sites including tests. All 20 gamepad tests pass.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Merge made by the 'ort' strategy.
+ src/systems/particles.nim | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 1759
+- coding_wall_seconds: 185
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: parked
+- failure_reason: parked
+- model: claude-opus-4-6
+- stdout_bytes: 390495
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted easy, actual was complex with 1 attempt(s) in 29m19s.
