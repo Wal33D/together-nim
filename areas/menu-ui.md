@@ -8,7 +8,7 @@
 
 ## Current State
 
-**UI system:** `src/systems/ui.nim` (1,004 lines) uses Silky for immediate-mode UI overlay on Boxy. Renders 7 game states: menu, playing, paused, levelWin, credits, actTitle, settings. Three tween pools (menu, pause, HUD) drive animations. Atlas-based sprite rendering via Silky.
+**UI system:** `src/systems/ui.nim` (1,230 lines) uses Silky for immediate-mode UI overlay on Boxy. Renders 7 game states: menu, playing, paused, levelWin, credits, actTitle, settings. Three tween pools (menu, pause, HUD) drive animations. Atlas-based sprite rendering via Silky.
 
 **Current menu features:**
 - Title fades in (0.4s easeOutCubic)
@@ -31,19 +31,19 @@
 - Cards don't have hover personality animations (Pip bounces, Luca sways, Bruno settles)
 - No "?" silhouettes for locked characters
 
-**Tween system:** `src/systems/animation.nim` (117 lines) — `TweenPool` with 64 slots, delayed start, completion callbacks. Easing functions: linear, easeInOutCubic, easeOutCubic, easeIn, easeOutElastic, easeOutBounce. Complete.
+**Tween system:** `src/systems/animation.nim` (116 lines) — `TweenPool` with 64 slots, delayed start, completion callbacks. Easing functions: linear, easeInOutCubic, easeOutCubic, easeIn, easeOutElastic, easeOutBounce. Complete.
 
-**Squash-stretch:** `src/entities/character.nim` has `squashX`, `squashY` fields with exponential recovery (8.0 * dt), `triggerLanding()` (1.3x/0.7x), `triggerJump()` (0.7x/1.3x), and celebration bounce. Rendering via `drawWidth()`/`drawHeight()` anchored to feet. Missing: movement lean (rotation), fall stretch (velocity-proportional), wall slide compress (Cara), proportional landing intensity, double-jump stretch variant.
+**Squash-stretch:** `src/entities/character.nim` (268 lines) has `squashX`, `squashY` fields with exponential recovery (8.0 * dt), `triggerLanding()` (1.3x/0.7x), `triggerJump()` (0.7x/1.3x), and celebration bounce. Per-character idle fidgets implemented (Pip bounce, Luca sway, Bruno weight shift, Cara look-around, Felix blink, Ivy breathing). Rendering via `drawWidth()`/`drawHeight()` anchored to feet. Missing: movement lean (no `rotation` field), fall stretch (velocity-proportional), wall slide compress (Cara), proportional landing intensity, double-jump stretch variant.
 
-**Pause menu:** Fully styled with dark overlay fade (0.2s), modal slide-down (0.25s ease-out-cubic), 4 buttons (Resume, Restart, Menu, Settings) with staggered fade-in. Keyboard and mouse navigation.
+**Pause menu:** Fully styled with dark overlay fade (0.2s), modal slide-down (0.25s ease-out-cubic), 4 buttons (Resume, Restart, Menu, Settings) with staggered fade-in. Keyboard and mouse navigation. Complete.
 
-**Level transitions:** `TransitionState` implemented in `src/game.nim` (939 lines). `transitionAlpha`, `transitionColor`, `transitionPool` manage fade-out/fade-in sequences. Death flash implemented.
+**Level transitions:** `TransitionState` implemented in `src/game.nim` (1,012 lines). `transitionAlpha`, `transitionColor`, `transitionPool` manage fade-out/fade-in sequences. Death flash implemented. Act title cards with fade/hold/fade sequence. Complete.
 
-**Contextual HUD:** Character info strip slides in on switch (0.2s easeOutCubic), narration ribbon with typewriter effect (~40 chars/sec), level label fades in/out. All elements auto-dismiss.
+**Contextual HUD:** Character info strip slides in on switch (0.2s easeOutCubic), narration ribbon with typewriter effect (~40 chars/sec), level label fades in/out. All elements auto-dismiss. Complete.
 
-**Save system:** `src/systems/save.nim` (50 lines) — `SaveData` with fullscreen, vsync, windowPreset, levelStars `Table[int, array[3, bool]]`. jsony serialization.
+**Save system:** `src/systems/save.nim` (72 lines) — `SaveData` with fullscreen, vsync, windowPreset, levelStars `Table[int, array[3, bool]]`. jsony serialization.
 
-**Game states:** `menu`, `playing`, `paused`, `levelWin`, `credits`, `actTitle`, `settings`. No `levelSelect` state.
+**Game states:** `menu`, `playing`, `paused`, `levelWin`, `credits`, `actTitle`, `settings`. No `levelSelect` or `won` state.
 
 ---
 
@@ -51,7 +51,7 @@
 
 ### B-01 · Tween and easing infrastructure `[critical]` — COMPLETE
 
-`src/systems/animation.nim` (117 lines) provides:
+`src/systems/animation.nim` (116 lines) provides:
 - Easing functions: `linear`, `easeInOutCubic`, `easeOutCubic`, `easeIn`, `easeOutElastic`, `easeOutBounce`
 - `Tween` object with `startVal`, `endVal`, `duration`, `elapsed`, `easing`, `onUpdate`, `onComplete`
 - `TweenPool` with 64 fixed slots, delayed start support
@@ -151,23 +151,73 @@ Enhance menu character cards from B-02 with richer personality expression.
 
 ---
 
-### B-05 · Pause menu overhaul `[critical]` — COMPLETE
+### B-05a · Pause overlay and background dim `[high]` — COMPLETE
 
 **Depended on:** B-01
 
-Pause menu with semi-transparent dark overlay (fade 0→0.6 alpha, 0.2s), modal slide-down (0.25s ease-out-cubic), 4 vertically stacked buttons (Resume, Restart, Settings, Return to Menu) with staggered fade-in (50ms). Keyboard and mouse hover navigation.
+Dark overlay fades from 0→0.6 alpha over 0.2s (ease-out). Game world continues rendering behind the overlay. Creates a "world is waiting for you" feel.
 
 **Files:** `src/systems/ui.nim`, `src/systems/render_backend.nim`
 
 ---
 
-### B-06 · Level transition system `[critical]` — COMPLETE
+### B-05b · Pause modal card and title `[high]` — COMPLETE
 
 **Depended on:** B-01
 
-`TransitionState` implemented in game.nim. Level complete → fade to character color (0.4s) → swap level → fade from color (0.4s). Death: flash effect. Full-screen rect with `transitionColor` at `transitionAlpha`. No hard-cut state changes remain.
+Pause card slides down from top of screen (0.25s ease-out-cubic), centered. "Paused" title in warm white.
 
-**Files:** `src/game.nim`, `src/systems/renderer.nim`
+**Files:** `src/systems/ui.nim`
+
+---
+
+### B-05c · Pause button layout and interaction `[high]` — COMPLETE
+
+**Depended on:** B-05b
+
+Four buttons stacked vertically: Resume, Restart Level, Settings, Return to Menu. Staggered fade-in (50ms). Keyboard and mouse hover navigation.
+
+**Files:** `src/systems/ui.nim`
+
+---
+
+### B-06a · Fade overlay infrastructure `[critical]` — COMPLETE
+
+**Depended on:** B-01
+
+`TransitionState` enum in game.nim. `transitionAlpha`, `transitionColor`, `transitionTimer` fields. Full-screen color overlay rendered after world pass, before UI. `startTransition()` drives alpha through fade-out/hold/fade-in phases via tweens.
+
+**Files:** `src/game.nim`, `src/systems/render_backend.nim`
+
+---
+
+### B-06b · Level-to-level fade transitions `[high]` — COMPLETE
+
+**Depended on:** B-06a
+
+Same-act transitions fade to active character's color (0.4s), swap level data during hold, fade into new level (0.4s). Menu-to-game and game-to-menu fade to black.
+
+**Files:** `src/game.nim`
+
+---
+
+### B-06c · Act transition title cards `[high]` — COMPLETE
+
+**Depended on:** B-06a
+
+`actTitle` game state shows act name with fade/hold/fade sequence when crossing act boundaries. Cinematic title card on solid dark background.
+
+**Files:** `src/game.nim`, `src/systems/ui.nim`
+
+---
+
+### B-06d · Death flash overlay `[medium]` — COMPLETE
+
+**Depended on:** B-06a
+
+On character death: quick flash overlay using the fade overlay infrastructure. Sharp and immediate. Respawn animation follows (C-07).
+
+**Files:** `src/game.nim`
 
 ---
 
@@ -181,107 +231,165 @@ Character info strip slides in on character switch (0.2s easeOutCubic from -200 
 
 ---
 
-### B-08 · Level select screen `[medium]`
+### B-08a · Level select state and act-grouped layout `[medium]`
 
 No dependencies.
 
 **What to do:**
-- Add `levelSelect` to game state enum in `src/game.nim`
-- Grid or path layout showing levels 1-30 (unlocked based on save progress via `levelStars` in save data)
-- Each cell: level number, background tinted to act color, completion checkmark if beaten
-- Locked levels: dim silhouettes, no interaction
-- Keyboard/gamepad navigation: arrow keys move selection, Enter/A starts level, Escape/B returns to menu
-- Star display per level (from `levelStars` in `SaveData`) if H-05 star challenges are implemented
-- Accessible from main menu (add to menu buttons once B-02 is done) and from pause menu
+- Register `levelSelect` game state in `src/game.nim` (currently not in the `GameState` enum)
+- Render 5 horizontal rows, one per act. Each row: act title header on the left ("Act 1 — Awakening" in act color), then 6 level cells in a horizontal strip
+- Accessible from main menu via "Level Select" button (add to B-02 menu options once B-02 is done, or add to current menu)
+- Back button returns to menu
+- Silky layout, clean spacing, dark background
 
-**Files:** `src/systems/ui.nim`, `src/game.nim`, `src/systems/save.nim`
+**Files:** `src/game.nim`, `src/systems/ui.nim`
 
-**Testing:** Open level select, verify grid with act-colored cells. Navigate with keyboard. Select a completed level, verify it starts. Locked levels are non-selectable. Stars display if earned.
+**Testing:** Open level select from menu, verify 5 act rows with level cells. Back button returns to menu.
 
 ---
 
-### B-09 · Squash-stretch character dynamics `[critical]` — PARTIALLY COMPLETE
+### B-08b · Level cell rendering and save integration `[medium]`
 
-**Depends on:** B-01
+**Depends on:** B-08a
 
-The single most impactful juice system. Characters deform dynamically in response to physics, making them feel alive and weighty.
+**What to do:**
+- Each level cell is a small square (48x48) showing the level number centered
+- Three visual states driven by save data:
+  - Completed: filled with act color, small checkmark in corner
+  - Available: outlined in act color, bright
+  - Locked: dim gray silhouette, no number
+- Currently selected cell has a bright border pulse
+- Read completion state from save system (`levelStars` in `SaveData`)
 
-**What exists:** Core squash-stretch infrastructure is implemented in `src/entities/character.nim`:
-- `squashX`, `squashY` fields (default 1.0) with exponential recovery (lerp toward 1.0 at 8.0 * dt)
+**Files:** `src/systems/ui.nim`, `src/systems/save.nim`
+
+**Testing:** Verify cells match save progress. Completed levels show checkmarks. Locked levels are dim.
+
+---
+
+### B-08c · Level select navigation and launch `[medium]`
+
+**Depends on:** B-08b
+
+**What to do:**
+- Arrow key and gamepad navigation across the level grid
+- Left/right moves between levels within an act row. Up/down moves between act rows, preserving column position
+- Select/enter key launches the chosen level (transition via B-06a)
+- Cannot select locked levels — show brief flash rejection on attempt
+- Escape returns to menu
+
+**Files:** `src/systems/ui.nim`, `src/game.nim`
+
+**Testing:** Navigate grid with keyboard. Select completed level — starts. Locked level — rejection flash. Escape → menu.
+
+---
+
+### B-09a · Squash-stretch state fields and render integration `[critical]` — COMPLETE
+
+**Depended on:** B-01
+
+`squashX`, `squashY` float fields on `Character` type (default 1.0). Render pass applies scale transforms via `drawWidth()`/`drawHeight()` anchored to character center-bottom (feet stay on ground). Exponential recovery (8.0 * dt) in `updateAnimation()`. All deformations layer through these fields.
+
+**Files:** `src/entities/character.nim`, `src/systems/render_backend.nim`
+
+---
+
+### B-09b · Landing squash and jump stretch `[critical]` — PARTIALLY COMPLETE
+
+**Depends on:** B-09a
+
+**What exists:**
 - `triggerLanding()`: sets squashX=1.3, squashY=0.7 on ground contact
 - `triggerJump()`: sets squashX=0.7, squashY=1.3 on jump initiation
-- Celebration bounce: squashY compresses to 0.8, bounces to 1.15, recovers
-- `drawWidth()`, `drawHeight()`, `drawX()`, `drawY()` render helpers that apply deformation
-- Rendering anchored to character feet (bottom edge stays on ground)
-- Physics integration: `triggerLanding()` called in `updatePhysics()` on landing transition
+- Called from `updatePhysics()` on landing transition
 
-**What's missing vs spec vision:**
-- **Movement lean:** While moving horizontally, character should tilt 2-3° in movement direction (via rotation or skew). Lerp to target angle over 0.08s. On direction reversal, overshoot to -1° then settle (0.1s). Return to 0° over 0.12s when stopped. Needs a `rotation: float` field on character and rotation transform in the render pass.
-- **Fall stretch:** When falling faster than 200 px/s, character should gradually stretch vertically (up to 0.9x width, 1.15x height at terminal velocity). Proportional to fall speed. Currently no velocity-dependent deformation during falling.
-- **Wall slide compress (Cara):** During wall slide, Cara should compress slightly against the wall (0.9x width, 1.05x height, offset 1-2px into wall). Needs wall-slide state detection in physics.
-- **Proportional landing intensity:** Spec says landing squash intensity should be proportional to fall velocity with a minimum threshold. Current implementation uses fixed values regardless of fall speed.
-- **Double jump stretch:** Pip's double jump should trigger a second smaller stretch (0.9x width, 1.12x height). Currently same as regular jump.
+**What's missing vs spec:**
+- **Proportional landing intensity:** Spec says landing squash should scale with fall velocity (minimum threshold so short falls don't trigger). Current implementation uses fixed 1.3/0.7 values regardless of fall speed. Should scale: `squashX = 1.0 + 0.25 * min(1.0, abs(vy) / TerminalVelocity)`.
+- **Double-jump stretch:** Pip's double jump should trigger a second smaller stretch (0.9x width, 1.12x height). Currently uses same values as regular jump.
+- **Elastic recovery via tween:** Spec says landing recovery should use ease-out-elastic over 0.15s. Current implementation uses exponential decay (simpler, close, but not elastic).
 
-**Implementation notes:**
-- Add `rotation: float` to character for movement lean
-- Track `fallSpeed` or use `vy` to drive fall stretch proportionally
-- Detect wall-slide state in physics (Cara touching wall + falling) for wall compress
-- Scale landing squash by `min(1.0, abs(vy) / terminalVelocity)` for proportional intensity
-- All deformations layer: fall stretch should be overridden by landing squash on contact
+**Files:** `src/systems/animation.nim`, `src/systems/physics.nim`, `src/entities/character.nim`
 
-**Files:** `src/entities/character.nim`, `src/systems/renderer.nim`, `src/systems/physics.nim`
-
-**Testing:** Move a character — verify subtle tilt in movement direction. Fall from height — verify vertical stretch increases with speed. Land — verify squash proportional to fall distance. Cara wall-slides — verify compression against wall. Pip double-jumps — verify smaller second stretch.
+**Testing:** Fall from different heights — verify squash proportional to fall distance. Pip double-jump — verify smaller second stretch.
 
 ---
 
-### B-10 · Win celebration screen `[high]`
+### B-09c · Fall stretch and movement lean `[high]`
 
-**Depends on:** B-01, B-06
+**Depends on:** B-09a
 
-When the player completes the final level (L30), show a dedicated celebration screen — the emotional payoff for the entire game.
+**What to do:**
+- **Fall stretch:** When falling faster than 200 px/s, gradually stretch to 0.9x width, 1.15x height at terminal velocity. Proportional to fall speed. Implement by setting `squashX`/`squashY` directly based on `vy` during falling (override idle recovery while airborne and falling fast).
+- **Movement lean:** Add `rotation: float` field to `Character` (does not exist yet). While moving horizontally, tilt 2-3° in movement direction (lerp over 0.08s). On direction reversal, briefly overshoot to -1° then settle (0.1s). Standing still: return to 0° over 0.12s. Apply rotation transform in render pass anchored to center-bottom.
+- **Cara wall slide compress:** During wall slide (Cara touching wall + falling, detected in physics), compress 0.9x width, 1.05x height, offset 1-2px into wall.
 
-**What to build:**
+**Files:** `src/entities/character.nim` (new `rotation` field), `src/systems/renderer.nim` (rotation transform), `src/systems/physics.nim` (wall-slide compress trigger)
 
-**Entry:** Fade from H-04's ending to a warm, deep background. All 6 characters arranged in a cozy group near center screen, overlapping glows blending into rich warm light (builds on G-01 if available, or standalone warm glow). Characters do their idle personality animations (F-02) at 1.5x speed — they're happy.
+**Testing:** Move a character — verify subtle tilt. Fall from height — verify vertical stretch increases. Cara wall-slides — verify compression.
 
-**Particle celebration:** Confetti-style particle burst on entry: 40-60 particles in all 6 character colors, burst upward from bottom with gravity, tumble and spin, life 3-4s. After initial burst, gentle continuous sparkle particles (similar to menu ambient but brighter, more colorful).
+---
 
-**Title:** "Together" reappears, same styling as main menu title (B-02) but with all 6 character color glows active simultaneously. Full shimmer effect.
+### B-10a · Win screen layout and character arrangement `[high]`
 
-**Stats:** After 2s, fade in a clean stats summary below the characters: levels completed, total deaths, total time, stars earned (if H-05). Clean, small, not the focus — the characters are the focus.
+**Depends on:** B-01, B-06a
 
-**Exit:** After 5s or on any key press, "Thank you for playing" fades in below stats. Another key press → fade to credits or main menu.
+**What to do:**
+- When the player completes the final level (L30), after H-04's ending, transition to a dedicated `won` game state (currently no `won` state exists — `levelWin` is the per-level win screen)
+- Warm, deep background. All 6 characters arranged in a cozy group near center screen with overlapping warm glows
+- "Together" title reappears center-top with all 6 character color glows active
+- After 2s, fade in a clean stats summary below characters: levels completed, total deaths, total time
+- After 5s or any key press, "Thank you for playing" fades in. Another key press → return to main menu
 
-**Files:** `src/game.nim`, `src/systems/ui.nim`, `src/systems/render_backend.nim`, `src/systems/particles.nim`
+**Note:** The existing `levelWin` state has a `renderWinModal()` proc showing "Together" title, "Everyone made it through." message, and earned stars. The `won` state would be distinct — a dedicated end-game celebration, not the per-level win screen.
 
-**Testing:** Complete level 30 (or simulate win state). Verify: warm background, characters grouped with glows, confetti burst, title with shimmer, stats fade-in, exit flow to credits/menu.
+**Files:** `src/game.nim`, `src/systems/ui.nim`, `src/systems/render_backend.nim`
+
+**Testing:** Complete level 30 (or simulate win state). Verify: warm background, characters grouped with glows, title, stats fade-in, exit flow to menu.
+
+---
+
+### B-10b · Win screen confetti particles `[medium]`
+
+**Depends on:** B-10a
+
+**What to do:**
+- On win screen entry: confetti-style particle burst — 40-60 particles in all 6 character colors, burst upward from bottom with gravity, tumble and spin (rotate while falling), life 3-4s
+- After initial burst, gentle continuous sparkle particles (bright, colorful, slow upward drift, ~10 on screen)
+
+**Files:** `src/systems/particles.nim`
+
+**Testing:** Enter win screen. Verify confetti burst followed by continuous sparkles in character colors.
 
 ---
 
 ## Dependency Graph
 
 ```
-B-01 (Tweens) ✓ ──┬── B-02 (Main menu overhaul) ──┬── B-03 (Card personality)
-                   │                                └── B-04 (Button polish)
-                   ├── B-05 (Pause menu) ✓
-                   ├── B-06 (Level transitions) ✓ ── B-10 (Win celebration)
+B-01 (Tweens) ✓ ──┬── B-02 (Main menu) ──┬── B-03 (Card personality)
+                   │                       └── B-04 (Button polish)
+                   ├── B-05a (Pause overlay) ✓
+                   ├── B-05b (Pause modal) ✓ ── B-05c (Pause buttons) ✓
+                   ├── B-06a (Fade infra) ✓ ──┬── B-06b (Level fades) ✓
+                   │                          ├── B-06c (Act title cards) ✓
+                   │                          ├── B-06d (Death flash) ✓
+                   │                          └── B-10a (Win layout) ── B-10b (Win confetti)
                    ├── B-07 (Contextual HUD) ✓
-                   └── B-09 (Squash-stretch) ~
+                   └── B-09a (Squash fields) ✓ ──┬── B-09b (Landing/jump) ~
+                                                  └── B-09c (Fall/lean)
 
-B-08 (Level select) — no deps
+B-08a (Level select state) ── B-08b (Cell render) ── B-08c (Navigation)
 ```
 
-**Remaining work:** B-02 (critical), B-09 (critical — movement lean, fall stretch, wall compress, proportional landing), B-03 (high), B-04 (high), B-10 (high), B-08 (medium).
+**Remaining work:** B-02 (critical), B-09b (critical — proportional landing, double-jump), B-09c (high — fall stretch, movement lean, wall compress), B-03 (high), B-04 (high), B-10a (high), B-10b (medium), B-08a/b/c (medium).
 
 ## Cross-Area Dependencies
 
-- **B-02** (main menu) uses save data from `save.nim` for Continue button awareness and level progress indicator. Compatible with **H-05** (star challenges) which also uses `levelStars`.
-- **B-06** (level transitions, complete) interacts with **C-07** (death dissolve) — both modify death/respawn flow.
-- **B-07** (contextual HUD, complete) complements **C-09** (character switch flourish) — both fire on character switch.
-- **B-08** (level select) displays star ratings from **H-05** (star challenges).
-- **B-09** (squash-stretch) enhances **F-04** (level complete celebration) — celebration bounce uses squash-stretch system. Also referenced by **C-08** (screen shake) — landing shake pairs with landing squash for maximum impact.
-- **B-10** (win celebration) follows **H-04** (Act 5 homecoming narrative). Uses **G-01** (proximity glow) and **F-02** (idle personality animations) if available. Rendered as dedicated end-game screen.
+- **B-02** (main menu) uses save data from `save.nim` for Continue button awareness and level progress indicator. Compatible with **H-05** (star challenges, complete) which uses `levelStars`.
+- **B-06** (level transitions, complete) interacts with **C-07** (death dissolve, complete) — both modify death/respawn flow.
+- **B-07** (contextual HUD, complete) complements **C-09** (character switch flourish, complete) — both fire on character switch.
+- **B-08** (level select) displays star ratings from **H-05** (star challenges, complete).
+- **B-09b** (landing squash) pairs with **C-08b** (landing shake) for maximum impact feel.
+- **B-10a** (win celebration) follows **H-04** (Act 5 homecoming narrative). Uses **G-01** (proximity glow) and **F-02** (idle personality animations, complete) if available.
 - **B-02** menu buttons include "Settings" — coordinates with **I-01** (settings screen, complete).
 
 ## Technical Notes
@@ -292,4 +400,5 @@ B-08 (Level select) — no deps
 - Use Chroma's `lighten()` / `darken()` for color brightness effects.
 - Title shimmer effect: render the title text to a Pixie image, then draw a moving highlight band over it using additive blending.
 - The 4-button menu structure should preserve keyboard/gamepad navigation. Track `menuCursor: int` (0-3) for button selection.
-- "Continue" button save-awareness: check if any level in `levelStars` has completion data, or if the save file exists with progress. If no progress, dim the Continue button and skip it in keyboard navigation.
+- "Continue" button save-awareness: check if any level in `levelStars` has completion data. If no progress, dim the Continue button and skip it in keyboard navigation.
+- Movement lean (B-09c): anchor rotation at character center-bottom so feet stay planted. Small angles (2-3°) avoid visual artifacts with axis-aligned rendering.

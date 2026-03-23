@@ -2,13 +2,13 @@
 
 **Goal:** Characters feel alive and adorable. Personality through animation.
 
-**Priority:** High — F-01 (faces) is complete. F-02 (idle fidgets) and F-03 (proximity awareness) add the personality layer.
+**Priority:** High — F-01 (faces), F-02 (idle fidgets), and F-03 (proximity awareness) are all complete. Remaining work is F-04 refinements (slow-motion beat, happy eye arcs, confetti detail).
 
 ---
 
 ## Current State
 
-**Character rendering:** `src/systems/renderer.nim` (601 lines) renders each character as a filled colored rectangle with:
+**Character rendering:** `src/systems/renderer.nim` (897 lines) renders each character as a filled colored rectangle with:
 - **Faces:** Eyes (white sclera + dark pupils) with directional tracking — pupils follow proximity target, look direction, or facing. Blink state hides eyes during blinks. Mouth rendered in character color darkened via Chroma, wider when celebrating.
 - **Squash/stretch deformation:** `drawX`, `drawY`, `drawWidth`, `drawHeight` incorporate deformation.
 - **3-pass additive glow halo** with dynamic scale and color warming.
@@ -16,11 +16,24 @@
 - **Death flash:** Red flash 3 times then hide. Respawn fade-in via `respawnAlpha()`.
 - **Active character** white border, previous character dim overlay.
 
-**Animation:** `src/entities/character.nim` (185 lines) has `idleSway()` which applies sine-based height oscillation when idle >0.5s. `updateAnimation()` handles squash recovery, idle timer, landing timer, contentment tracking. `facingRight: bool`, `idleTimer: float`, `contentment: float` fields exist.
+**Animation:** `src/entities/character.nim` (268 lines) has:
+- `idleSway()` — sine-based height oscillation when idle >0.5s
+- `updateAnimation()` — squash recovery, idle timer, landing timer, contentment tracking
+- `idleFidgetTimer: float` — staggered per-character, initialized to `colorIndex * 0.5`
+- Per-character idle fidgets triggered after 2s grounded idle:
+  - Pip: small bounce (squashY=0.9 every 3s)
+  - Luca: dreamy side-sway (sinusoidal idleOffsetX at 1.5 rad/s)
+  - Bruno: weight shift (squashX oscillates ±0.03 on 4s sine)
+  - Cara: look-direction cycling (-1, +1, 0 every 1s)
+  - Felix: slow blink (eyes close 0.2s every 5s)
+  - Ivy: gentle breathing (squashY ±0.02 on 3s sine)
+- `facingRight: bool`, `idleTimer: float`, `contentment: float`, `proximityLean: float`, `proximityTarget: int`, `pupilOffset: float`, `isolationTimer: float` fields
 
-**Tween system:** `src/systems/animation.nim` (117 lines) — `TweenPool` with 64 slots, 5 easing functions, delayed start, completion callbacks.
+**Tween system:** `src/systems/animation.nim` (116 lines) — `TweenPool` with 64 slots, 6 easing functions, delayed start, completion callbacks.
 
-**Particle system:** `src/systems/particles.nim` (289 lines) — 14 emission types. No character-emotion-driven particles.
+**Particle system:** `src/systems/particles.nim` (328 lines) — 14 emission types including `emitCompletion()` (8 particles per character on level win).
+
+**Level celebration in game:** `src/game.nim` (1,012 lines) — on all characters reaching exits: `celebrating=true` with staggered `celebrateTimer`, `emitCompletion()` per character, `triggerFlash(white, 0.5)`, `soundLevelComplete` ascending arpeggio, camera `accentLevelComplete()`. Mouth widens during celebration. Stars awarded (time/deaths/secret).
 
 ---
 
@@ -40,98 +53,126 @@ Character faces are fully implemented in `src/systems/renderer.nim`:
 
 ---
 
-### F-02 · Idle personality animations `[high]`
+### F-02 · Idle personality animations `[high]` — COMPLETE
+
+All 6 per-character idle fidgets implemented in `src/entities/character.nim`, triggered when `idleTimer > 2.0`:
+- **Pip (doubleJump):** small bounce — squashY=0.9, recovers over 0.3s, every 3s
+- **Luca (floatAbility):** dreamy side-sway — sinusoidal `idleOffsetX` at 1.5 rad/s
+- **Bruno (heavy):** weight shift — squashX oscillates ±0.03 on sin(idleTimer * PI/2), 4s period
+- **Cara (wallJump):** look-around — look direction cycles -1 → +1 → 0 every 1s
+- **Felix (coyoteTime):** slow blink — eyes close for 0.2s every 5s
+- **Ivy (gracefulFall):** gentle breathing — squashY = 1.0 ± 0.02 on 3s sine period
+
+Staggered start via `idleFidgetTimer = float(colorIndex) * 0.5`. Fidgets reset immediately when movement input arrives.
+
+**Files:** `src/entities/character.nim`, `src/systems/renderer.nim`
+
+---
+
+### F-03 · Proximity awareness reactions `[medium]` — COMPLETE
+
+**Depended on:** F-01
+
+Fully implemented across renderer and game loop:
+- **Lean:** Characters lean 0-2px toward nearest character within 80px. `proximityLean` field with smooth interpolation (3.0 * dt).
+- **Eye tracking:** Pupils track proximity target — `pupilOffset` thresholded to -1/0/+1 pixel, smooth update (10.0 * dt).
+- **Color brighten:** `brightenAmt = 0.05 * (1.0 - min(1.0, dist / 80.0))` via Chroma lighten.
+- **Multi-character:** Faces the closest character when multiple are nearby.
+- **Smooth revert:** All values lerp back when characters separate.
+- **Contentment:** `contentment` float (0-1) increases when near others, affects glow warmth.
+- **Isolation tracking:** `isolationTimer` counts seconds without any neighbor within 200px.
+- **Connection lines:** Drawn between nearby characters in renderer.
+
+**Files:** `src/entities/character.nim`, `src/systems/renderer.nim`, `src/game.nim`
+
+---
+
+### F-04a · Level complete slow-motion beat `[high]`
 
 No dependencies.
 
 **What to do:**
-- When a character has been idle for >2.0s (`idleTimer > 2.0`), play a personality-specific fidget animation. Each character gets a unique idle behavior looping on a staggered timer.
-- **Pip (doubleJump):** small bounce in place — brief upward squash impulse (`squashY = 0.9`, recover over 0.3s) every 3s.
-- **Luca (floatAbility):** dreamy side-to-side sway — sinusoidal horizontal offset `2px * sin(time * 1.5)`, slower and wider than default idle sway.
-- **Bruno (heavy):** weight shift — slight horizontal squash alternation: `squashX` oscillates between 0.97 and 1.03 over a 4s period.
-- **Cara (wallJump):** look around — eyes shift left for 1s, then right for 1s, then center. If F-01 isn't done yet, approximate with horizontal jitter. (F-01 is done, so use eye direction.)
-- **Felix (coyoteTime):** slow blink — eyes close briefly (render at 0 height for 0.2s) every 5s. Patient, unhurried.
-- **Ivy (gracefulFall):** gentle breathing — height oscillation +-1px at a slow period (3s). Specific to Ivy's rhythm.
-- Add `idleFidgetTimer: float` field to `Character` and per-ability fidget period constant
-- Stagger start times: `idleFidgetTimer` initializes to `character.id * 0.5`
+- When all characters reach their exits, trigger a brief slow-motion beat before the celebration plays
+- Introduce `dynamicTimeScale: float` in game state (does not exist yet — game uses fixed `FIXED_TIMESTEP`). Multiply dt by `dynamicTimeScale` in the game loop update.
+- On level win trigger: set `dynamicTimeScale = 0.5` for 0.4s (brief slow-motion feel), then restore to 1.0 for the celebration sequence
+- Total celebration duration ~1.0s from trigger before handing off to level transition (B-06b)
+- `dynamicTimeScale` is distinct from the global time scale constant — it's a runtime multiplier
 
-**Files:** `src/entities/character.nim` (new field + fidget logic in `updateAnimation()`), `src/systems/renderer.nim` (eye blink for Felix, eye shift for Cara)
+**Files:** `src/game.nim`
 
-**Testing:** Let all characters sit idle for 5+ seconds. Each should exhibit their unique fidget. Fidgets should not interfere with normal movement when input resumes.
+**Testing:** Complete a level — verify brief slow-motion pause before celebration bounces begin.
 
 ---
 
-### F-03 · Proximity awareness reactions `[medium]` — PARTIALLY COMPLETE
+### F-04b · Character happy bounce on level complete `[high]` — MOSTLY COMPLETE
 
-**Depends on:** F-01 (complete)
-
-**What exists:** The renderer already implements proximity effects: characters lean toward each other when within ~80px, colors brighten, connection lines are drawn between nearby characters, and pupils track the nearest character.
-
-**What may remain (verify against spec):**
-- Lean: 1-2px toward nearest character, linear interpolation based on distance (closer = more lean, max 2px at 20px, 0px at 80px+)
-- Eye direction: pupils look toward nearest character (override facing-direction shift)
-- Color brighten: Chroma increase lightness by `5% * (1.0 - distance/80.0)`
-- Multi-character: face the closest one when multiple are nearby
-- Smooth revert over 0.3s when separating (lerp lean, pupils, brightness back to normal)
-- `proximityLean: float` and `proximityTarget: int` fields on Character for smooth interpolation
-
-**Files:** `src/entities/character.nim`, `src/systems/renderer.nim`, `src/game.nim`
-
-**Testing:** Move two characters close together, verify lean and eye tracking. Separate them, verify smooth revert. Test with 3+ characters.
-
----
-
-### F-04 · Level complete celebration moment `[high]` — MOSTLY COMPLETE
-
-No dependencies.
-
-When all characters reach their exits, the game pauses for a brief celebratory beat before the level transition fires. This moment is the player's reward.
+**Depends on:** F-04a
 
 **What exists:**
 - `celebrating: bool` and `celebrateTimer: float` fields on Character
 - Staggered activation: `celebrateTimer = float(i) * 0.1 + 0.001` per character
 - Celebration bounce: squashY compresses to 0.8, bounces to 1.15, recovers via 8.0 * dt damping
-- `emitCompletion()` particle burst (8 particles per character) at each character's center
+- `emitCompletion()` particle burst (8 particles per character) at center
 - `soundLevelComplete`: ascending arpeggio (300→400→500→600 Hz, 100ms per step)
 - `triggerFlash(white, 0.5)` screen flash
 - Camera `accentLevelComplete()`: boost + upward impulse + 0.18s hold
-- Mouth widens during celebration (renderer is celebration-aware)
-- Stars awarded based on time/deaths/secret
+- Mouth widens during celebration
 
-**What's missing vs spec vision:**
-- **Slow-motion beat:** Spec calls for game time slowing to 50% for 0.4s (brief slow-motion) before celebration plays at normal speed. Currently no dynamic time scale change — game uses fixed TIME_SCALE=0.83 globally.
-- **Sound per bounce:** Spec says each character's bounce triggers a tiny click at their note pitch (G-02 mapping). Currently only the global level complete chime plays. Requires G-02 (harmonic proximity audio) for per-character notes — complementary, not blocking.
-- **Particle confetti detail:** Spec says confetti particles should be tiny rectangles that tumble (rotate while falling), character-colored with white tint, 0.8s life, gravity-affected. Current `emitCompletion()` emits 8 standard particles. Could be enhanced with more particles and tumble rotation.
-- **Happy eye arcs:** Spec says eyes become happy upward arcs and mouths curve into smiles. Mouth widening exists. Eye arcs (replacing dot pupils with curved lines) not yet implemented.
+**What's missing:**
+- **Happy eye arcs:** Spec says eyes should become happy upward arcs during celebration (replacing dot pupils with curved lines). Currently eyes remain as dots. Requires a `celebratingEyes: bool` state that the renderer checks to draw arcs instead of circles.
+- **Per-character bounce sound:** Spec says each character's bounce triggers a tiny click at their note pitch (from G-02 mapping). Currently only the global level complete chime plays. This is complementary to G-02 (harmonic proximity audio) — doesn't block, but enhances.
 
-**Files:** `src/game.nim`, `src/entities/character.nim`, `src/systems/renderer.nim`, `src/systems/particles.nim`, `src/systems/audio.nim`
+**Files:** `src/systems/renderer.nim` (happy eye arcs), `src/game.nim`, `src/entities/character.nim`
 
-**Testing:** Complete a level with multiple characters. Verify staggered happy bounces, particle bursts, ascending chime, white flash, camera accent. Check for slow-motion gap if implemented.
+**Testing:** Complete a level with multiple characters. Verify staggered bounces, happy eye arcs during celebration, particle bursts, ascending chime.
+
+---
+
+### F-04c · Level complete confetti particles `[medium]`
+
+**Depends on:** F-04a
+
+**What exists:** `emitCompletion()` emits 8 standard particles per character at their center position.
+
+**What to enhance:**
+- Increase to 8-10 particles per character emitted at bounce apex (not center position)
+- Particles should be tiny rectangles that tumble (rotate while falling) — add rotation to particle rendering
+- Character-colored with white tint, 0.8s life, gravity-affected
+- Combined across all characters (6 × 8-10 = 48-60 particles) creates a multi-colored celebration burst
+- Confetti particles should continue rendering during the fade-out transition for visual continuity
+
+**Files:** `src/systems/particles.nim`
+
+**Testing:** Complete a level. Verify confetti emits at bounce apex, tumbles while falling, multi-colored.
 
 ---
 
 ## Dependency Graph
 
 ```
-F-01 (Faces) ✓ ── F-03 (Proximity awareness) ~
+F-01 (Faces) ✓ ── F-03 (Proximity awareness) ✓
 
-F-02 (Idle fidgets) — no deps
-F-04 (Level celebration) ~ — mostly complete
+F-02 (Idle fidgets) ✓ — no deps
+
+F-04a (Slow-motion beat) ──┬── F-04b (Happy bounce) ~
+                           └── F-04c (Confetti particles)
 ```
 
-F-01 is complete. F-03 is partially complete. F-04 is mostly complete (missing slow-motion, per-character notes, happy eye arcs). F-02 can start independently.
+**Remaining work:** F-04a (slow-motion beat — needs `dynamicTimeScale`), F-04b (happy eye arcs), F-04c (confetti detail enhancement).
 
 ## Cross-Area Dependencies
 
-- **F-01** (faces, complete) enables **F-02** (Cara's look-around, Felix's blink) and **F-03** (proximity eye tracking) at full richness.
-- **F-03** (proximity awareness) complements **G-01** (proximity glow blending) — both react to character distance.
-- **F-04** (level celebration) fires during the level win window. Should cooperate with **B-06** (level transition, complete) — bounce completes before fade-out begins. Per-character bounce notes complement **G-02** (harmonic proximity audio). Slow-motion requires dynamic time scale in game loop.
+- **F-01** (faces, complete) enabled **F-02** (Cara's look-around, Felix's blink) and **F-03** (proximity eye tracking) at full richness.
+- **F-02** (idle fidgets, complete) used by **B-10a** (win celebration) — characters do idle fidgets at 1.5x speed on the win screen.
+- **F-03** (proximity awareness, complete) complements **G-01** (proximity glow blending) — both react to character distance. They share proximity calculations computed once per frame in game.nim.
+- **F-04** (level celebration) fires during the level win window. Cooperates with **B-06b** (level transition, complete) — bounce completes before fade-out begins. Per-character bounce notes complement **G-02** (harmonic proximity audio).
 
 ## Technical Notes
 
 - Characters use `drawX()`, `drawY()`, `drawWidth()`, `drawHeight()` for rendering. Face features use these derived values, not raw position/size.
 - Faces render on top of character body but under the glow — naturally embedded.
-- Idle fidgets (F-02) must reset immediately when input arrives. `idleTimer` resets to 0 on movement. Fidgets should decay smoothly.
+- Idle fidgets (F-02, complete) reset immediately when input arrives. `idleTimer` resets to 0 on movement.
 - Chroma's `lighten()` / `darken()` for color brightness effects.
-- The mouth already widens during celebration (renderer has celebration-aware mouth rendering). Happy eye arcs (curved line replacing dot pupils during celebration) are the remaining face expression for F-04.
-- Slow-motion for F-04: introduce `dynamicTimeScale: float` in game state, multiply dt by it. Set to 0.5 for 0.4s on level win trigger, then restore to 1.0. Distinct from the global `TIME_SCALE` constant.
+- Happy eye arcs (F-04b): draw as small arc paths via Pixie or approximate with a thin upward-curving rect. Check `celebrating` bool in the eye-rendering section of renderer.nim.
+- Slow-motion for F-04a: introduce `dynamicTimeScale: float` in game state, multiply dt by it. Set to 0.5 for 0.4s on level win trigger, then restore to 1.0. Distinct from the global time scale constant.
+- Confetti tumble (F-04c): add `angle: float` and `angularVelocity: float` to particle type. Rotate the particle rect by `angle` during rendering.

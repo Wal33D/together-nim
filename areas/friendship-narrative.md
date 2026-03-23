@@ -2,32 +2,42 @@
 
 **Goal:** Narration about finding your people. Difficulty that makes Act 5 earn its emotional payoff.
 
-**Priority:** High — the narrative system expansion (H-01) unlocks first-meeting moments and the Act 5 climax. Difficulty design (H-06) makes the emotional arc meaningful.
+**Priority:** High — the narrative system expansion (H-01) unlocks first-meeting moments and the Act 5 climax. Campaign content is substantially built.
 
 ---
 
 ## Current State
 
-**Narration:** `src/game.nim` (939 lines) has a narration system with fields: `narrationText: string`, `narrationRevealed: int`, `narrationTimer: float`, `narrationActive: bool`. On level load, narration text is set from the level definition. Typewriter reveals at ~40 chars/sec. Narration displays as a ribbon in the HUD via `src/systems/ui.nim`. This is per-level only — no inter-level story beats, no character-triggered text, no first-meeting events.
+**Narration:** `src/game.nim` (1,012 lines) has a narration system with fields: `narrationText: string`, `narrationRevealed: int`, `narrationTimer: float`, `narrationActive: bool`. On level load, narration text is set from the level definition. Typewriter reveals at ~40 chars/sec. Narration displays as a ribbon in the HUD via `src/systems/ui.nim`. This is per-level only — no inter-level story beats, no character-triggered text, no first-meeting events.
 
-**Level definitions:** `src/systems/levels.nim` (437 lines) defines 15 levels across Acts 1-3. Each level has a `narration: string` field. Examples: "A small pink square woke up in the dark..." (level 1), "Pip noticed something yellow in the distance..." (level 5 — Luca's introduction).
+**Level definitions:** `src/systems/levels.nim` (1,310 lines) defines 35 levels:
+- **Levels 1-30:** Full 30-level main campaign across all 5 acts, all with complete platform/hazard/exit/button/door definitions
+- **Levels 31-35:** Bonus stacking puzzle levels (E-03)
 
-**Level structure:** `src/entities/level.nim` defines the `Level` type with: id, name, narration, characters[], platforms[], hazards[], exits[], buttons[], doors[], movingPlatforms[], width, height. No fields for inter-level story, character thought triggers, or meeting flags.
+Each level has a `narration: string` field with narrative text. Examples:
+- L1: "A small pink square woke up in the dark..."
+- L5: "Pip noticed something yellow in the distance..." (Luca intro)
+- L6: narration for Bruno's appearance
+- L13: Felix and Ivy introduction
+- L30 "Together": "One exit. One family. Together. Because that's what family does."
 
-**Game states:** menu, playing, paused, levelWin, credits, actTitle, settings. The `actTitle` state shows the act name with fade/hold/fade sequence. No dedicated "story beat" or "cutscene" state between levels.
+**Level structure:** `src/entities/level.nim` (77 lines) defines the `Level` type with: id, name, narration, characters[], platforms[], hazards[], exits[], buttons[], doors[], movingPlatforms[], starChallenge, levelWidth, levelHeight. No fields for inter-level story, character thought triggers, or meeting flags.
 
-**Save system:** `src/systems/save.nim` (50 lines) persists fullscreen, vsync, windowPreset, and levelStars `Table[int, array[3, bool]]`. Star tracking exists.
+**Game states:** menu, playing, paused, levelWin, credits, actTitle, settings. The `actTitle` state shows the act name with fade/hold/fade sequence. No dedicated "storyBeat" state.
 
-**Campaign:** 15 levels exist. Acts 1-2 (levels 1-12) are fleshed out. Act 3 has levels 13-15. Acts 4-5 (levels 16-30) do not exist yet.
+**Save system:** `src/systems/save.nim` (72 lines) persists fullscreen, vsync, windowPreset, and levelStars `Table[int, array[3, bool]]`.
 
-**Characters introduced:**
-- Level 1-4: Pip solo
-- Level 5: Pip + Luca (Luca's first appearance)
-- Level 6: Pip + Luca + Bruno (Bruno's first appearance)
-- Level 8: Cara's first appearance (with Pip + Luca + Bruno)
-- Level 13: All 6 (Felix + Ivy introduced together)
+**Star challenges:** `StarChallenge` type in `src/entities/level.nim` with `timeTarget: float`, `secretX: float`, `secretY: float`. All 35 levels define star challenges with time targets and secret positions. Game awards 3 stars: time, no-deaths, secret. Stars persist via save system. Secret orb rendering exists in renderer.nim (3-layer glow, pulsing alpha).
 
-**Star challenges:** `SaveData` has `levelStars: Table[int, array[3, bool]]`. Secret orb rendering exists in renderer.nim (3-layer glow, pulsing alpha). Star tracking fields exist in game.nim (`earnedStars: array[3, bool]`).
+**Campaign status by act:**
+| Act | Levels | Characters | Status |
+|-----|--------|-----------|--------|
+| 1 (Awakening) | 1-6 | Pip → Pip+Luca → Pip+Luca+Bruno | Complete level definitions |
+| 2 (Belonging) | 7-12 | +Cara, multi-character cooperation | Complete level definitions |
+| 3 (Challenge) | 13-18 | +Felix+Ivy, all 6 characters | Complete level definitions |
+| 4 (Separation) | 19-24 | All 6, split paths, high difficulty | Complete level definitions |
+| 5 (Transcendence) | 25-30 | All 6, finale. L30 shared exit. | Complete level definitions |
+| Bonus | 31-35 | Stacking puzzles (Bruno+Pip focus) | Complete level definitions |
 
 ---
 
@@ -120,71 +130,54 @@
 
 **What to do:**
 - Act 5 narration theme: "coming home"
-- **Level 25-29 narration:**
+- **Level 25-29 narration:** Existing level narration text may already partially cover this. Review and enhance:
   - L25: "They had been apart. The silence was unbearable."
   - L26: "Every wall they passed reminded them of someone who could climb it."
   - L27: "The heavy switches. The high ledges. The long falls. Each one a memory of a friend."
   - L28: "They were closer now. They could almost feel each other."
   - L29: "One more. Just one more."
 - **Level 30 — finale:**
-  - Single shared exit for all 6 characters (larger zone, all must fit)
+  - L30 already has a single shared exit for all 6 characters (verified in code — all 6 exits at position 900,410)
+  - Existing narration: "One exit. One family. Together. Because that's what family does."
   - When all 6 reach exit simultaneously: hold gameplay 2s, celebration bounce (F-04) at 2x intensity, full harmonic chord (G-02) at maximum warmth
   - Final narration (slow typewriter, 20 chars/sec): "They were different shapes. Different sizes. Different colors. But they had found each other in the dark, and the dark wasn't dark anymore. Together, they were home."
-  - Transition: slow fade to warm white (2s, not usual 0.4s), then credits
+  - Transition: slow fade to warm white (2s, not usual 0.4s), then credits or win screen (B-10a)
 - **Credits screen:** all 6 characters side by side, glows overlapping (G-01 at max radius), full chord sustaining. "Thank you for playing." Return to menu on any key.
 
 **Files:** `src/systems/levels.nim`, `src/game.nim`, `src/systems/ui.nim`
 
-**Testing:** Play level 30. All 6 must reach shared exit. Final narration, extended fade, credits with characters together.
+**Testing:** Play level 30. All 6 must reach shared exit. Final narration, extended fade, credits/win screen with characters together.
 
 ---
 
-### H-05 · Star challenges per level `[medium]` — PARTIALLY COMPLETE
+### H-05 · Star challenges per level `[medium]` — COMPLETE
 
-**What exists:** `SaveData` has `levelStars: Table[int, array[3, bool]]` for persistence. Game state has `earnedStars: array[3, bool]` for runtime tracking. Secret orb rendering exists in renderer.nim (3-layer glow, pulsing alpha). Star persistence via jsony.
+`StarChallenge` type in `src/entities/level.nim` with `timeTarget: float`, `secretX: float`, `secretY: float`. All 35 levels define star challenges with per-level time targets and secret positions. Runtime tracking in game state: `earnedStars: array[3, bool]`, `deathOccurred`, `secretCollected`, elapsed time. Stars rendered in level win screen (gold earned, gray outline missed). Stars persist via `levelStars: Table[int, array[3, bool]]` in `SaveData`. Secret orb rendering in renderer.nim (3-layer glow, pulsing alpha).
+
+**Files:** `src/entities/level.nim`, `src/systems/levels.nim`, `src/systems/save.nim`, `src/game.nim`, `src/systems/renderer.nim`
+
+---
+
+### H-06 · Acts 3-5 difficulty design `[high]` — SUBSTANTIALLY COMPLETE
+
+**Depended on:** E-02 (stacking/riding — complete), D-04 (moving platforms — mostly complete)
+
+**What exists:** All 30 campaign levels now have complete definitions in `src/systems/levels.nim` (1,310 lines):
+- **Act 3 (levels 13-18):** All 6 characters introduced. Levels have increasingly complex platform layouts with buttons, doors, and multiple character exits at varying heights.
+- **Act 4 (levels 19-24):** All 6 characters. More complex layouts with hazards, multi-room structures, and split-path puzzles.
+- **Act 5 (levels 25-30):** All 6 characters. Level 30 "Together" is the finale with a single shared exit position for all 6 characters.
+- **Bonus (levels 31-35):** Dedicated stacking puzzles (E-03).
 
 **What may remain:**
-- `StarChallenge` type on `Level` (timeTarget, secretPosition, secretCollected)
-- Per-level star targets in level definitions (time targets tuned per level)
-- Runtime tracking: elapsed time, death count, secret collection detection
-- HUD indicator: on level complete, show earned/missed stars before transition
-- Stars display on level select screen (B-08)
-- Secret collectible collision detection and particle burst on collection
-
-**Files:** `src/entities/level.nim`, `src/systems/levels.nim`, `src/systems/save.nim`, `src/game.nim`, `src/systems/renderer.nim`, `src/systems/ui.nim`
-
-**Testing:** Complete level 1 under time target — time star earned. No deaths — no-death star. Collect secret — secret star. Restart and fail — partial award. Quit/reload — stars persisted.
-
----
-
-### H-06 · Acts 3-5 difficulty design `[high]`
-
-**Depends on:** E-02 (stacking/riding — likely complete), D-04 (moving platforms — partially complete)
-
-**What to do:**
-- Design and implement levels 16-30 (Acts 3-5, levels 13-15 already exist):
-- **Act 3 (Challenge, levels 13-18):** teach stacking and moving platforms
-  - L16: Stacking required — Bruno as stepping stone
-  - L17: Moving platform timing + precise jumps
-  - L18: Combined stacking + moving platforms. Act 3 capstone.
-- **Act 4 (Separation, levels 19-24):** split paths requiring trust
-  - L19: Two groups of 3, each needing the other for buttons/doors
-  - L20: Tight corridors for specific abilities only
-  - L21-L23: Increasing complexity, tighter timing
-  - L24: All 6 converge — emotional reunification. Act 4 capstone.
-- **Act 5 (Transcendence, levels 25-30):** all 6, genuinely hard but fair
-  - L25-L29: Complex multi-character sequences. Every ability matters.
-  - L30: Finale (see H-04). One shared exit.
-- **Difficulty guidelines:**
-  - Acts 1-2: learn mechanics. Deaths infrequent, solutions visible.
-  - Act 3: tested. Deaths happen, solutions discoverable with thought.
-  - Act 4: challenged. Multiple attempts expected. Plan character order.
-  - Act 5: demonstrate mastery. Complex sequences rewarding every ability. Hard but fair.
-- Each level must be completable. Test by walking through every character's path.
+- **Difficulty tuning:** Verify actual difficulty ramp matches spec: Act 3 tested, Act 4 challenging (multiple attempts), Act 5 demonstrates mastery. Play-test all levels.
+- **Stacking requirements:** Verify Acts 3-4 include levels where stacking is mandatory (not just bonus levels 31-35). The spec calls for stacking as a core Acts 3-4 mechanic.
+- **Moving platform integration:** Verify moving platforms appear in appropriate Act 3-5 levels (confirmed in at least L34).
+- **Ability-specific puzzles:** Ensure every character's ability is meaningfully required in Act 5.
+- **Narration quality:** Review narration text for all 30 levels — ensure emotional arc from isolation through reunion.
 
 **Files:** `src/systems/levels.nim`
 
-**Testing:** Play every new level. Each completable, difficulty ramps, abilities used meaningfully.
+**Testing:** Play every level. Each completable, difficulty ramps, abilities used meaningfully. Act 5 should feel earned.
 
 ---
 
@@ -197,26 +190,27 @@ H-01 (Narration expansion) ──┬── H-02 (First-meeting moments)
 
 H-02 ── B-06 (Level transitions) ✓
 
-H-05 (Star challenges) ~ — partially complete
+H-05 (Star challenges) ✓
 
-H-06 (Difficulty design) ── E-02 (Stacking) ✓?, D-04 (Moving platforms) ~
+H-06 (Difficulty design) ~ ── E-02 (Stacking) ✓, D-04 (Moving platforms) ~
 ```
 
-H-01 is the critical path — unlocks three downstream tickets. H-05 is partially complete. H-06 depends on E-02 and D-04.
+H-01 is the critical path — unlocks three downstream tickets. H-05 is complete. H-06 is substantially complete (level definitions exist, tuning/verification remains).
 
 ## Cross-Area Dependencies
 
 - **H-02** uses **B-06** (level transition, complete) for spotlight/glow-in effect. Benefits from **C-01** (glow, complete).
-- **H-04** references **F-04** (happy bounce) for celebration and **G-02** (harmonic audio) for final chord. Complementary, not blocking.
-- **H-05** feeds into **B-08** (level select) which displays star ratings.
-- **H-06** depends on **E-02** (stacking) and **D-04** (moving platforms) being implemented.
-- **H-03** complements **F-03** (proximity awareness) and **G-01** (proximity glow) — all respond to character proximity.
+- **H-04** references **F-04** (happy bounce) for celebration and **G-02** (harmonic audio) for final chord. Complementary, not blocking. L30 finale design is already in place (shared exit).
+- **H-05** (complete) feeds into **B-08** (level select) which displays star ratings.
+- **H-06** depends on **E-02** (stacking, complete) and **D-04** (moving platforms, mostly complete). Level definitions exist; tuning and verification remain.
+- **H-03** complements **F-03** (proximity awareness, complete) and **G-01** (proximity glow) — all respond to character proximity.
 
 ## Technical Notes
 
 - The `storyBeat` game state (H-01) should share rendering code with `actTitle` — both display centered text on dark background with fades.
 - First-meeting intros (H-02): freezing physics must also freeze moving platforms, particles, music tempo. Use a `gameFrozen: bool` flag checked by all update systems.
 - Thought bubble text (H-03): use same font/rendering as narration ribbons. Small font — intimate, not announcements.
-- Save system (H-05): jsony handles missing fields gracefully (defaults to zero values). Old saves won't break.
-- Level definitions (H-06): levels.nim is 437 lines with 15 levels. Adding 15 more roughly doubles it. Consider splitting into per-act files if definitions are large.
+- Save system (H-05, complete): jsony handles missing fields gracefully (defaults to zero values). Old saves won't break.
+- Level definitions (H-06): levels.nim is now 1,310 lines with 35 levels. If it grows further, consider splitting into per-act files.
 - Narration strings are the soul of the game. Every line should be reviewed for emotional resonance. Show character through observation, not explanation.
+- L30 shared exit confirmed: all 6 character exits positioned at (900, 410) with 40x50 dimensions.

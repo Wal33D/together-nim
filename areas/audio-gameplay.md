@@ -2,13 +2,13 @@
 
 **Goal:** Audio evolution and tighter gameplay feel. Build on the CoreAudio backend and refine the physics.
 
-**Priority:** Medium — D-01 and D-02 depend on A-01 (CoreAudio, now complete). D-03 and D-04 are independent.
+**Priority:** Medium — D-01 and D-02 are complete. D-03 (control curves) and D-04 (moving platforms) remain.
 
 ---
 
 ## Current State
 
-**Audio:** `src/systems/audio.nim` (469 lines) — procedural sine wave synthesis on CoreAudio (AudioQueue FFI). Features:
+**Audio:** `src/systems/audio.nim` (589 lines) — procedural sine wave synthesis on CoreAudio (AudioQueue FFI). Features:
 - 16-voice effect instance mixer
 - Two-layer ambient music bed (base pulse + variation line with pitch scaling)
 - `TonalPalette` type with 5 per-act tonal palettes: C major (warm), F major (flowing), D minor (tense), A minor (melancholy), C major open fifth (resolution)
@@ -18,13 +18,13 @@
 - Envelope types: flat, decay
 - `-d:withAudio` conditional compilation
 
-**Physics:** `src/systems/physics.nim` (260 lines) — gravity at 980 px/s^2, jump velocity -450 px/s, AABB collision detection and resolution. Per-character ability physics (double jump, glide, wall jump, coyote time, graceful fall). Character-character collision pass. Moving platform riding.
+**Physics:** `src/systems/physics.nim` (345 lines) — gravity at 980 px/s^2, jump velocity -450 px/s, AABB collision detection and resolution. Per-character ability physics (double jump, glide, wall jump, coyote time, graceful fall). Character-character collision pass. Moving platform riding. Wall-slide velocity capping for Cara (vy clamped to 120 px/s).
 
 **Constants:** `src/constants.nim` — physics constants, colors, dimensions, timing values.
 
-**Level data:** `src/entities/level.nim` — level structure with platforms, hazards, exits, buttons, doors, movingPlatforms.
+**Level data:** `src/entities/level.nim` (77 lines) — level structure with platforms, hazards, exits, buttons, doors, movingPlatforms, starChallenge.
 
-**Levels:** `src/systems/levels.nim` (437 lines) — 15 level definitions across Acts 1-3.
+**Levels:** `src/systems/levels.nim` (1,310 lines) — 35 level definitions (30 main campaign + 5 stacking bonus levels). Moving platforms used in several levels (e.g., level 34 "Carried").
 
 ---
 
@@ -92,13 +92,16 @@ No dependencies.
 
 ---
 
-### D-04 · Moving platforms `[medium]` — PARTIALLY COMPLETE
+### D-04 · Moving platforms `[medium]` — MOSTLY COMPLETE
 
-**What exists:** `MovingPlatform` type exists in `src/entities/level.nim` with waypoints and speed. Moving platform rendering exists in `renderer.nim` (lighter gray with waypoint path indicators as faded dots). Physics integration exists — characters ride moving platforms (platform velocity added to character position after collision resolution).
+**What exists:**
+- `MovingPlatform` type in `src/entities/level.nim` with waypoints, speed, pingPong, forward fields
+- Moving platform rendering in renderer.nim (lighter gray with waypoint path indicators as faded dots)
+- Physics integration — characters ride moving platforms (platform velocity added to character position)
+- Moving platforms used in level definitions (e.g., level 34 "Carried" has a platform bridging a spike chasm)
 
 **What may remain:**
 - Verify sinusoidal interpolation between waypoints (smooth acceleration/deceleration at endpoints)
-- Ensure moving platforms are used in level definitions (introduced in Act 3, levels 13+)
 - Verify collision resolution treats moving platforms identically to static platforms
 - Verify riding detection via collision normal pointing upward
 - Test edge cases: character jumping off moving platform, platform reversing while character stands on it
@@ -116,7 +119,7 @@ A-01 (CoreAudio) ✓ ──┬── D-01 (UI sounds) ✓
                       └── D-02 (Tonal palettes) ✓
 
 D-03 (Control curves) — no deps
-D-04 (Moving platforms) — partially complete
+D-04 (Moving platforms) ~ — mostly complete
 ```
 
 **Remaining work:** D-03 (control curve tuning), D-04 (verification and polish).
@@ -125,8 +128,8 @@ D-04 (Moving platforms) — partially complete
 
 - **D-01** (complete) enhances **B-02** (menu), **B-05** (pause, complete), **B-06** (transitions, complete), **B-08** (level select) with audio feedback.
 - **D-02** (complete) pairs with **C-10** (ambient lighting, complete) — both create per-act atmosphere.
-- **D-04** (moving platforms) introduces an entity type used by **H-06** (Acts 3-5 difficulty design) level definitions.
-- **D-04** is a dependency for **H-06** — stacking levels need moving platforms.
+- **D-04** (moving platforms, mostly complete) introduces an entity type used by **H-06** (Acts 3-5 difficulty design) level definitions. Moving platforms appear in campaign levels.
+- **D-04** is a dependency for **H-06** — levels that use moving platforms depend on correct platform physics.
 
 ## Technical Notes
 

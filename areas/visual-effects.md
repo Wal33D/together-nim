@@ -2,15 +2,15 @@
 
 **Goal:** Every interaction has visual feedback. The game should feel alive.
 
-**Priority:** High — most tickets are now complete. Remaining work is C-02 (parallax depth) and refinement.
+**Priority:** High — most tickets are complete. Remaining work is C-02 (parallax depth) and C-08b (shake presets).
 
 ---
 
 ## Current State
 
-**Particle system:** `src/systems/particles.nim` (289 lines) — comprehensive system with 14 emission types covering jumps, double jumps, landings, deaths, respawns, wall sparks, button shimmers, exit beckoning, switch rings, and more. Supports standard particles (position, velocity, gravity, homing, fade) and ring particles (expanding outlines). Max 200 particles.
+**Particle system:** `src/systems/particles.nim` (328 lines) — comprehensive system with 14 emission types covering jumps, double jumps, landings, deaths, respawns, wall sparks, button shimmers, exit beckoning, switch rings, and more. Supports standard particles (position, velocity, gravity, homing, fade) and ring particles (expanding outlines). Max 200 particles.
 
-**Renderer:** `src/systems/renderer.nim` (601 lines) — full-featured Boxy-backed renderer with:
+**Renderer:** `src/systems/renderer.nim` (897 lines) — full-featured Boxy-backed renderer with:
 - Character faces: eyes (sclera + pupils with directional tracking), blink state, mouth (darken by Chroma)
 - 3-pass additive glow halo per character (pulsing intensity, dynamic scale, color warming)
 - Proximity effects: characters lean toward each other, colors brighten when close (<80px)
@@ -25,9 +25,9 @@
 
 **Render backend:** `src/systems/render_backend.nim` — Boxy wrapper with `BlendMode` enum (None, Blend, Add). Additive blending available and used for glow rendering.
 
-**Backdrop:** `src/systems/backdrop.nim` — atmospheric parallax backgrounds with base parallax layers.
+**Backdrop:** `src/systems/backdrop.nim` (438 lines) — atmospheric parallax backgrounds with base parallax layers.
 
-**Camera:** `src/systems/camera.nim` — smooth-follow with death/win hold beats.
+**Camera:** `src/systems/camera.nim` (211 lines) — smooth-follow with death/win hold beats. Single-shake system with `shakeTimer`, `shakeIntensity`, `shakeOffsetX`, `shakeOffsetY` fields. `triggerShake(intensity, duration)` and `updateShake(dt)` with exponential decay (ShakeDecay=10.0), sine/cosine offset generation.
 
 **Screen effects:** `src/systems/screen_effects.nim` (51 lines) — flash, vignette, camera shake delegation.
 
@@ -107,20 +107,28 @@ On jump: `emitJump()` emits 6-8 particles from character feet in a downward 120-
 
 ---
 
-### C-08 · Screen shake system `[high]` — PARTIALLY COMPLETE
+### C-08a · Core screen shake system `[high]` — COMPLETE
 
-General-purpose screen shake with intensity presets for different events. Camera offset impulse using damped sine wave for natural decay.
+`src/systems/camera.nim` has `shakeTimer`, `shakeIntensity`, `shakeOffsetX`, `shakeOffsetY` fields. `triggerShake(cam, intensity, duration)` fires the shake. `updateShake(cam, dt)` computes sine/cosine offsets with exponential decay (ShakeDecay=10.0). Single-shake architecture — one active shake at a time.
 
-**What exists:** `src/systems/camera.nim` has `shakeTimer`, `shakeIntensity`, `shakeOffsetX`, `shakeOffsetY` fields. `triggerShake(cam, intensity, duration)` proc fires the shake. `updateShake(cam, dt)` computes sine/cosine offsets with decay (ShakeDecay = 10.0). `src/systems/screen_effects.nim` wraps this. Currently only triggered on death (intensity=4.0, duration=0.3s) from game.nim.
+**Files:** `src/systems/camera.nim`, `src/systems/screen_effects.nim`
+
+---
+
+### C-08b · Landing and death shake triggers `[high]`
+
+**Depends on:** C-08a
+
+**What exists:** Death shake triggered from game.nim (intensity=4.0, duration=0.3s).
 
 **What's missing — additional shake presets from spec:**
-- **Death shake:** ±6px, 0.25s duration. Currently ±4px, 0.3s — close but should be tuned. Don't shake during respawn animation.
-- **Landing shake:** ±2px, 0.1s duration. Triggers on landing from fall exceeding 300 px/s. Pairs with landing squash (B-09). Bruno's landing shake is ±3px (he's heavy). **Not implemented.**
+- **Landing shake:** ±2px, 0.1s duration. Triggers on landing from fall exceeding 300 px/s. Bruno's landing shake is ±3px (he's heavy). Pairs with landing squash (B-09b). **Not implemented.**
 - **Hazard contact flash-shake:** ±4px, 0.15s duration. Paired with brief red-tinted screen flash (0.05s, 15% alpha red overlay). Fires on spike contact just before death. **Not implemented.**
 - **Button activation rumble:** ±1px, 0.08s duration. Tiny, almost subliminal. Confirms the button registered. **Not implemented.**
-- Multiple shakes should blend additively but cap at ±12px.
+- **Death shake tuning:** Current ±4px, 0.3s — spec says ±6px, 0.25s. Don't shake during respawn animation.
+- **Multi-shake support:** Spec says multiple shakes blend additively (cap ±12px). Current system is single-shake only. Needs a small seq of active shakes (max 4).
 
-**Implementation notes:** The infrastructure (`triggerShake`, `updateShake`) is solid. Adding presets means: (1) calling `triggerShake` with different intensity/duration from landing, hazard, and button events in game.nim/physics.nim, (2) supporting additive blending of concurrent shakes (current single-shake model may need a small seq of active shakes, max 4).
+**Implementation notes:** Core infrastructure is solid. Adding presets means: (1) calling `triggerShake` with different intensity/duration from landing, hazard, and button events in game.nim/physics.nim, (2) upgrading to support additive blending of concurrent shakes (replace single shake fields with `seq[Shake]`, max 4, sum offsets, cap at ±12px).
 
 **Files:** `src/systems/camera.nim`, `src/systems/screen_effects.nim`, `src/game.nim`, `src/systems/physics.nim`
 
@@ -147,18 +155,19 @@ Full-screen overlay rendered after world, before UI. Per-act color tint (warm go
 ## Dependency Graph
 
 ```
-C-01 through C-10: all independent, no cross-dependencies.
+C-01 through C-07, C-09, C-10: all independent, no cross-dependencies.
+C-08a (Core shake) ✓ ── C-08b (Shake presets)
 ```
 
-**Remaining work:** C-02 (enhanced parallax depth layers), C-08 (landing/hazard/button shake presets).
+**Remaining work:** C-02 (enhanced parallax depth layers), C-08b (landing/hazard/button shake presets + multi-shake).
 
 ## Cross-Area Dependencies
 
 - **C-01** (character glow, complete) is a prerequisite for **G-01** (proximity glow blending).
-- **C-07** (death dissolve, complete) layers on top of **B-06** (level transition flash, complete).
+- **C-07** (death dissolve, complete) layers on top of **B-06d** (death flash overlay, complete).
 - **C-09** (switch flourish, complete) fires on the same event as **B-07** (contextual HUD, complete).
-- **C-02** (parallax depth) complements **D-02** (per-act tonal palettes) — both create per-act atmosphere.
-- **C-08** (screen shake, remaining presets) pairs with **B-09** (squash-stretch) — landing shake + landing squash fire together for maximum impact feel.
+- **C-02** (parallax depth) complements **D-02** (per-act tonal palettes, complete) — both create per-act atmosphere.
+- **C-08b** (shake presets) pairs with **B-09b** (squash-stretch landing) — landing shake + landing squash fire together for maximum impact feel.
 
 ## Technical Notes
 
@@ -166,3 +175,4 @@ C-01 through C-10: all independent, no cross-dependencies.
 - Character colors are defined in `src/constants.nim` — particle code references those, not hardcoded hex values.
 - Additive blending for glow works via Boxy's `BlendMode.Add`.
 - Use `vmath` for velocity/position math, `bumpy` for AABB proximity checks.
+- Multi-shake upgrade (C-08b): replace `shakeTimer`/`shakeIntensity` with `shakes: array[4, Shake]` where `Shake = object` has timer, intensity, frequency. Sum all active offsets per frame, clamp to ±12px.

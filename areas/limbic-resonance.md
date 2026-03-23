@@ -8,11 +8,11 @@
 
 ## Current State
 
-**Character glow:** `src/systems/renderer.nim` (601 lines) renders a 3-pass additive glow halo around each character. The glow uses the character's color at low alpha, with pulsing intensity (sine modulation). Active character has brighter glow. Color warms toward gold based on contentment. However, glow radius and alpha are not proximity-aware — each glow is rendered independently of other characters' positions. When two characters are adjacent, their additive glows overlap naturally but the glow doesn't dynamically expand or contract based on proximity.
+**Character glow:** `src/systems/renderer.nim` (897 lines) renders a 3-pass additive glow halo around each character. The glow uses the character's color at low alpha, with pulsing intensity (sine modulation). Active character has brighter glow. Color warms toward gold based on contentment. However, glow radius and alpha are not proximity-aware — each glow is rendered independently of other characters' positions. When two characters are adjacent, their additive glows overlap naturally but the glow doesn't dynamically expand or contract based on proximity.
 
 **Render backend:** `src/systems/render_backend.nim` supports `BlendMode` enum (None, Blend, Add). Additive blending is available and used for glow rendering.
 
-**Audio system:** `src/systems/audio.nim` (469 lines) uses CoreAudio (AudioQueue FFI) with procedural sine wave synthesis. It has:
+**Audio system:** `src/systems/audio.nim` (589 lines) uses CoreAudio (AudioQueue FFI) with procedural sine wave synthesis. It has:
 - `TonalPalette` type with base frequencies per act (5 palettes: C major, F major, D minor, A minor, C open fifth)
 - Two music tracks: base pulse + variation line with pitch scaling
 - `musicBedPattern()` — 8-step ambient loop
@@ -22,7 +22,7 @@
 
 The music system plays a fixed two-layer ambient bed. There are no per-character oscillators and no distance-based harmonic layering.
 
-**Proximity data:** No 6x6 distance matrix is precomputed. Proximity effects in the renderer (lean, eye tracking, connection lines) calculate distance per-character in the render pass. No shared proximity data structure.
+**Proximity data:** Proximity effects in the renderer (lean, eye tracking, connection lines) calculate distance per-character in the game loop update pass. Each character has `proximityTarget`, `proximityLean`, `pupilOffset`, `contentment`, and `isolationTimer` fields. No shared 6x6 distance matrix.
 
 **Color manipulation:** Chroma is imported in multiple modules for color operations.
 
@@ -42,7 +42,7 @@ The music system plays a fixed two-layer ambient bed. There are no per-character
   - **Companionship state (any character within 120px):** glow radius scales up: `glowScale = 1.8 + 1.0 * (1.0 - minDistance / 120.0)` (1.8x at 120px to 2.8x at touching). Alpha increases: `0.15 + 0.10 * (1.0 - minDistance / 120.0)` (0.15 to 0.25).
   - **Full group (all active characters within 120px of at least one other):** additional warmth boost — glow alpha multiplied by 1.3, color shifted warmer via Chroma `mix()` with warm gold (#FFD700) at 15% blend.
 - Additive blending handles overlap naturally — overlapping region becomes brighter.
-- Calculate `minDistanceToAnyCharacter` per character (precompute in game update, store on character).
+- Calculate `minDistanceToAnyCharacter` per character (use existing proximity calculations in game.nim update pass, or extend them to cover 120px range — current proximity checks use 80px for lean/eye tracking).
 - Smooth transitions: glow radius and alpha lerp toward target at 4.0/s to avoid flickering.
 
 **Files:** `src/systems/renderer.nim`, `src/entities/character.nim` (add `glowRadius: float` and `glowAlpha: float` for smooth interpolation)
@@ -115,13 +115,13 @@ G-01 depends on C-01 (complete). G-02 depends on A-01 (complete). G-03 builds on
 
 - **G-01** enhances the glow established by **C-01** (complete). C-01 creates individual glow; G-01 makes it proximity-aware.
 - **G-02** and **G-03** extend the audio system. They coexist with **D-02** (per-act tonal palettes, complete) — character oscillators use the same palette data.
-- **G-01** and **F-03** (proximity awareness) both respond to character distance. They should use the same proximity calculation (compute once per frame in `game.nim`, share the data).
+- **G-01** and **F-03** (proximity awareness, complete) both respond to character distance. They should use the same proximity calculation (computed once per frame in `game.nim`, extend the 80px range to 200px for audio).
 - **G-03** (emotional arc) aligns narratively with **H-04** (Act 5 homecoming) — audio resolution should peak when the narrative does.
 
 ## Technical Notes
 
 - Adding 6 character oscillators: each is a single sine wave — ~265k additional multiplications per second total at 44.1kHz. Trivial.
-- Proximity calculations: precompute a 6x6 distance matrix once per frame in `game.nim` (15 unique pairs). Store `minDistanceToAny: float` per character. Avoids duplicating distance math across renderer/audio systems.
+- Proximity calculations: extend the existing per-character proximity pass in `game.nim` to also track `minDistanceToAny` over a 200px range (currently 80px for lean/eyes). Store on character. Avoids duplicating distance math across renderer/audio systems.
 - Additive glow blending (G-01): when 6 characters cluster, additive alpha can blow out to white. Cap with: `perCharAlpha = baseAlpha / sqrt(nearbyCount)`.
 - Audio crossfading between acts (existing 2.5s) should also crossfade character oscillator frequencies on palette change.
 - Vibrato in G-02 (+-2Hz): `freq = baseFreq + 2.0 * sin(time * 5.0 * TWO_PI)`. Applied per-sample in audio callback.
