@@ -46,3 +46,8 @@ Follow the `Level(...)` constant syntax used for existing levels (see level17 "T
 - Pip's double-jump ability (not any other character's) is what covers the final gap from Luca's head to the high platform.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0115-character-collision
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Single-file data definition adding a new level constant to levels.nim following well-established existing patterns, with all platform positions and design details fully specified in the ticket.
