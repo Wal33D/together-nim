@@ -49,3 +49,34 @@ All four menu button interaction polish effects are implemented and submitted:
 ```text
 **\"New Game\" beckoning glow** — accent-colored pulse on button 0 when `firstLaunch` is true (set false when a save exists or New Game is pressed)\n3. **Warmth flash on press** — warm white overlay (`rgb(255, 240, 220)`) triggered on activation, decays at `4.0/s`\n4. **Sliding selection indicator** — thin accent bar on the left edge that lerps smoothly (`dt * 12.0`) to the focused button position","stop_reason":"end_turn","session_id":"217d6406-76d4-4679-8fea-0ebafa470540","total_cost_usd":1.5646487500000004,"usage":{"input_tokens":40,"cache_creation_input_tokens":62639,"cache_read_input_tokens":1602910,"output_tokens":14860,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":62639,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":40,"outputTokens":14860,"cacheReadInputTokens":1602910,"cacheCreationInputTokens":62639,"webSearchRequests":0,"costUSD":1.5646487500000004,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"625fab1f-7b80-47e3-8e0e-7eb8afbd94f5"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 55s
+
+**Review Feedback:** Two issues need to be addressed:
+
+**1. Missing: "Continue" button character silhouettes (required by ticket)**
+
+The ticket explicitly states: *"Continue button shows tiny character silhouettes of the current party at that save point."*
+
+The implementation replaced this with a plain text progress indicator (`"Level X — Act Name"`). That text indicator was already present before this ticket. The requirement is to render small character-colored rectangles (silhouettes) representing the saved party near the Continue button. This should read the saved party state and draw mini rectangles in each character's color alongside or below the button.
+
+**2. Warmth flash is per-button instead of screen-wide**
+
+The ticket specifies: *"Button press triggers a brief warmth flash (screen-wide, very subtle gold overlay, 0.1s fade)"*
+
+The implementation draws the flash only over the pressed button's rect (`sk.drawRect(pos, size, ...)`). It should be a full-screen overlay rect (drawn once after the button loop, covering the entire viewport). The decay rate is also 4.0/s (≈0.25s fade) rather than the specified 0.1s fade (≈10/s).
+
+Fix: draw the warmth flash as a single full-screen rect after the button loop when `warmthFlashAlpha > 0.01`, and increase the decay rate to `10.0` to match the 0.1s spec.
+
+**Review Reasoning:** Let me review the diff against the ticket requirements carefully.
+Now I have a clear picture of the implementation. Let me assess each requirement from the ticket:
+Two issues found and reported:
+
+1. **Continue button character silhouettes are missing** — the ticket requires small character-colored rectangles showing the saved party, but only a text label was added (which was pre-existing).
+
+2. **Warmth flash is scoped to the button rect** — the spec calls for a screen-wide overlay. The decay rate (4/s ≈ 0.25s) also doesn't match the 0.1s spec.
