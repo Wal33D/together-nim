@@ -20,3 +20,8 @@ The current formula in `src/game.nim` (proximity lean block) is:
 let targetLean = 2.0 * (1.0 - closestDist / ProximityNear)
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0122-emotional-expression
+
+## Prediction
+- predicted_difficulty: trivial
+- predicted_duration_minutes: 5
+- reasoning: Single-line clamp fix in src/game.nim to saturate the proximity lean formula at 20px distance — just adding a max(0, ...) or adjusting the denominator from ProximityNear to 20.0, no multi-file changes or integration risk.
