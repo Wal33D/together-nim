@@ -18,3 +18,5 @@ When all characters reach their exits, trigger a brief slow-motion beat before t
 **Files:** `src/game.nim`
 
 **Testing:** Complete a level — verify there is a noticeable brief slow-motion pause before celebration bounces and particles begin.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0138-emotional-expression

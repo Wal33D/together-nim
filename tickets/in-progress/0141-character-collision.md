@@ -30,3 +30,5 @@ Modify the `level17` constant in `src/systems/levels.nim`:
 - Narration "Trust was not a feeling. Trust was a choice." displays at level start.
 
 **Files:** `src/systems/levels.nim`
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0141-character-collision
