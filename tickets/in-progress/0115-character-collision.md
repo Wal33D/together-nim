@@ -160,3 +160,8 @@ make: *** [test] Error 1
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 35m37s.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file level data definition following existing patterns, but the allLevels array size and test assertion coordination with concurrent tickets (0112 and others modifying levels.nim) creates merge/integration risk likely requiring a second attempt after merge queue failure.
