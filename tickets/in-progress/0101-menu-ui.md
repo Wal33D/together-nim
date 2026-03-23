@@ -112,3 +112,26 @@ Done. Changes in `src/systems/ui.nim`:
 ```text
  (Y tilt approx 0.9/1.5px), Bruno (Y settle 0.5/1.5px), Cara (Y gaze 1.1+0.5/2px), Felix (white blink bar ~3s cycle), Ivy (X sway 0.7/3px). Disabled when selected.\n- **Hover quotes** — `CardHoverQuotes` as `const` (addressing review feedback), displayed centered above the card on hover.\n- **menuTime threading** — Added `menuTime` parameter to `renderCastCard`, passed from `game.menuTime` at call site.","stop_reason":"end_turn","session_id":"a168ec2e-7582-4abc-8bdc-f51a2943130f","total_cost_usd":0.7579307499999999,"usage":{"input_tokens":30,"cache_creation_input_tokens":33243,"cache_read_input_tokens":784724,"output_tokens":6306,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":33243,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":30,"outputTokens":6306,"cacheReadInputTokens":784724,"cacheCreationInputTokens":33243,"webSearchRequests":0,"costUSD":0.7579307499999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"51e26639-5c12-4c87-923e-b471027c723d"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m18s
+
+**Review Reasoning:** Let me review the diff carefully against the ticket spec.
+All requirements check out:
+
+- **Pip (0)**: `sin(mt * 3.7) * 2.0` X jitter ✓
+- **Luca (1)**: `sin(mt * 0.9) * 1.5` Y shift (rotation approximation per spec allowance) ✓
+- **Bruno (2)**: `sin(mt * 0.5) * 1.5` Y settle ✓
+- **Cara (3)**: `sin(mt * 1.1 + 0.5) * 2.0` Y gaze ✓
+- **Felix (4)**: `mt mod 3.0`, fires last 0.4s of cycle, `sin(blinkT/0.4*PI)*0.3` arc gives correct 0→0.3→0 alpha ✓
+- **Ivy (5)**: `sin(mt * 0.7) * 3.0` X sway ✓
+- **Hover quotes**: all 6 strings match spec verbatim, displayed above card on hover ✓
+- **`CardHoverQuotes`**: now in `const` block with PascalCase — previous review feedback addressed ✓
+- **`menuTime`**: properly threaded through proc signature and call site ✓
+- **Selected disables animations** ✓
+- **Locked cards return early** before reaching blink/quote code ✓
+Approved. All 6 micro-animations match spec parameters, Felix blink timing is correct, hover quotes match verbatim, and the `const`/PascalCase fix from the previous review is in place.
