@@ -18,3 +18,5 @@ The current formula in `src/game.nim` (proximity lean block) is:
 
 ```nim
 let targetLean = 2.0 * (1.0 - closestDist / ProximityNear)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0122-emotional-expression

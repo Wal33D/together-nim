@@ -19,3 +19,5 @@ Add one field to `Character`:
 
 ```nim
 isolationTimer*: float   # seconds without any neighbour within 200 px; resets on contact
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0125-limbic-resonance
