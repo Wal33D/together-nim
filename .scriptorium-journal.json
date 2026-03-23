@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0130",
+  "timestamp": "2026-03-23T11:27:01Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0041-0130.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0130-sdl2-removal.md\n**Ticket ID:** 0130\n**Branch:** scriptorium/ticket-0130\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0130-sdl2-removal\n**Summary:** Renamed AXIS_DEADZONE to AxisDeadzone in src/systems/gamepad.nim (declaration + 4 usages) and tests/test_gamepad.nim (3 references) to follow PascalCase constant convention.\n",
+      "contentHash": "CC64E8F2A3911DB7F9B45A87989D1D6A6F520CE6"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0130"
+}
