@@ -334,3 +334,27 @@ All 296 tests pass.
 ```text
 pport\n- **`together.nim`** — Loads `highestCompletedLevel` from save, handles keyboard input for level select (arrow keys + enter/escape)\n- **`gamepad.nim`** — A button selects in level select, B button returns to menu, D-pad navigates grid\n- **`test_game.nim`** — 13 new tests for level select\n- **`test_save.nim`** — 3 new tests for highestCompletedLevel persistence\n\nAll 296 tests pass.","stop_reason":"end_turn","session_id":"29e2d184-d7e2-4d9e-ae7e-1da11f54539b","total_cost_usd":5.5345577499999985,"usage":{"input_tokens":81,"cache_creation_input_tokens":129393,"cache_read_input_tokens":8080643,"output_tokens":27405,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":129393,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":81,"outputTokens":27405,"cacheReadInputTokens":8080643,"cacheCreationInputTokens":129393,"webSearchRequests":0,"costUSD":5.5345577499999985,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"d17fe954-98b8-4904-8200-d001a85be4ed"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m12s
+
+**Review Reasoning:** Reviewing the diff against ticket requirements:
+
+**Acceptance criteria check:**
+
+1. **`levelSelect` GameState** — Added to enum, handled in `update`, `handleKey`, `renderer`, and `renderOverlay` ✓
+2. **Menu updated** — "Continue" replaced with "Level Select"; `activateFocusedAction` at index 1 now calls `enterLevelSelect()` ✓
+3. **6×5 grid, 30 levels** — `renderLevelSelect` iterates 5 rows × 6 cols ✓
+4. **Cell coloring** — locked=dim gray, completed=act theme color, unlocked=white ✓; act headers rendered above each row ✓
+5. **Navigation** — Arrow keys in `together.nim` (all 4 directions), Enter/Escape in both `together.nim` and `game.nim` handleKey, gamepad A/B/D-pad ✓
+6. **Locked levels blocked** — `idx > game.highestCompletedLevel + 1` returns false in both UI click and `selectLevelFromCursor` ✓
+7. **`highestCompletedLevel` persistence** — Added to `SaveData` (default -1), loaded in `together.nim` startup, saved on level win ✓
+8. **Previous review bug fixed** — `max(0, min(game.highestCompletedLevel + 1, allLevels.len - 1))` handles the -1 new-player case ✓
+9. **Test for -1 case** — `"enterLevelSelect with no progress sets cursor to 0"` explicitly covers it ✓
+10. **Dead `menuSelection` field** — Not present in this diff (resolved from prior review) ✓
+11. **All 296 tests pass** ✓
+Approved. All ticket requirements met: `levelSelect` state, 6×5 grid with act headers and color-coded cells, full keyboard/gamepad navigation, locked-level enforcement, `highestCompletedLevel` persistence, cursor init bug fixed with `max(0,...)`, and 16 new tests covering the full feature including the new-player edge case.
