@@ -60,3 +60,34 @@ Done. Changes in `src/systems/ui.nim`:
 ```text
 op of the existing breathing scale, driven by `game.menuTime`. Pip jitters on X, Luca tilts (approximated as Y shift since Silky lacks rotation), Bruno settles on Y, Cara gazes upward, Felix shows a thin white blink bar every ~3s, and Ivy sways on X. Animations are disabled when the card is selected.\n- **Hover quotes** — A `cardHoverQuotes` array holds one personality line per character, displayed above the card on hover.","stop_reason":"end_turn","session_id":"d354f22c-3e74-4873-9dc9-f8b9e341196b","total_cost_usd":0.8330795,"usage":{"input_tokens":33,"cache_creation_input_tokens":32996,"cache_read_input_tokens":898579,"output_tokens":7096,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":32996,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":33,"outputTokens":7096,"cacheReadInputTokens":898579,"cacheCreationInputTokens":32996,"webSearchRequests":0,"costUSD":0.8330795,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"be55ff7b-5ae5-4a99-badb-16f88af124c8"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m28s
+
+**Review Feedback:** `cardHoverQuotes` is declared in the `var` block but it's a compile-time constant — all values are string literals that never change. Per project conventions ("Prefer `const` over `let`, and `let` over `var`"), this must be moved to the `const` block:
+
+```nim
+const
+  cardHoverQuotes: array[6, string] = ["What's up there?", "I was just... floating.",
+    "I'll hold this.", "Watch me.", "...no rush.", "Gently, now."]
+```
+
+Everything else is correct: all 6 micro-animations match the spec parameters exactly, Felix blink is safe (locked cards return early before reaching it), hover quotes display correctly above the card, and `menuTime` is properly threaded through.
+
+**Review Reasoning:** Let me review the diff carefully against the ticket spec.
+I've verified the MCP tool is available and reviewed the diff thoroughly. Key observations:
+
+**Functional requirements — all met:**
+- All 6 micro-animations implemented with correct parameters (Pip X jitter `3.7*2px`, Luca tilt approximation, Bruno Y settle `0.5*1.5px`, Cara gaze `1.1+0.5*2px`, Felix blink bar `3s/0.4s/α0.3`, Ivy sway `0.7*3px`) ✓
+- Felix blink bar can't appear on locked cards — the `locked` branch returns early at line 654 before the blink code at line 692 ✓
+- Hover quotes array has all 6 correct strings ✓
+- `menuTime` correctly threaded through to the call site ✓
+- Animations correctly disabled when `selected` ✓
+
+**One style violation:**  
+`cardHoverQuotes` is declared in the `var` block (line 84) but it's a compile-time constant array of string literals. The project conventions explicitly state "Prefer `const` over `let`, and `let` over `var`" — this should live in the `const` block.
+Review submitted. The implementation is functionally complete and correct — one change needed: move `cardHoverQuotes` from `var` to `const` per project conventions.
