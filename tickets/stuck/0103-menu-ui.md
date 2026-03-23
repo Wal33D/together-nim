@@ -264,3 +264,44 @@ howing menu/pause background behind overlay.\n- **`src/together.nim`** — Added
 
 This third attempt pre-merged master to clear the recurring `gamepad.nim` conflict — the correct resolution. Implementation is identical to the twice-approved prior attempts.
 Approved. The implementation fully satisfies B-08 across all six modified files. The pre-merge strategy correctly resolves the recurring `gamepad.nim` conflict that failed the previous two merge attempts.
+
+## Merge Queue Failure
+- Summary: Add level select screen (B-08): 5x6 grid of levels 1-30 coloured by act, with unlock/completion state from save data. Accessible from main menu ("Levels" button) and pause menu. Keyboard/mouse/gamepad navigation. Pre-merged master to resolve recurring gamepad.nim conflict. Also fixes pre-existing playSound forward reference in audio.nim.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Auto-merging src/systems/audio.nim
+Auto-merging src/systems/ui.nim
+Auto-merging src/together.nim
+Merge made by the 'ort' strategy.
+ src/systems/audio.nim | 18 ++++++++++++++++++
+ src/systems/save.nim  |  9 +++++++++
+ src/systems/ui.nim    | 21 ++++++++++++---------
+ src/together.nim      | 19 ++++++++++++++++++-
+ tests/test_audio.nim  |  4 ++++
+ tests/test_save.nim   | 28 ++++++++++++++++++++++++++++
+ 6 files changed, 89 insertions(+), 10 deletions(-)
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 1068
+- coding_wall_seconds: 431
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: parked
+- failure_reason: parked
+- model: claude-opus-4-6
+- stdout_bytes: 1318510
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was complex with 1 attempt(s) in 17m48s.
