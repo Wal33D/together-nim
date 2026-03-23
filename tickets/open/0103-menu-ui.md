@@ -82,3 +82,36 @@ Done. Here's a summary of the changes:
 
 No issues found.
 Approved. The implementation fully satisfies B-08: the 5×6 level grid with act colors, lock/completion state from save data, keyboard/mouse/gamepad navigation, and integration into both the main menu and pause menu are all correctly implemented across the six modified files.
+
+## Merge Queue Failure
+- Summary: Add level select screen (B-08): 5x6 grid of levels 1-30 coloured by act, with unlock/completion state from save data. Accessible from main menu ("Levels" button) and pause menu. Keyboard and mouse navigation, gamepad confirm/back. Also fixes pre-existing playSound forward reference in audio.nim.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Merge made by the 'ort' strategy.
+ src/systems/particles.nim | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 1707
+- coding_wall_seconds: 995
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 1892732
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 28m27s.
