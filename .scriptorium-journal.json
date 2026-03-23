@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0114",
+  "timestamp": "2026-03-23T10:17:54Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0028-0114.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0114-character-collision.md\n**Ticket ID:** 0114\n**Branch:** scriptorium/ticket-0114\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0114-character-collision\n**Summary:** Level 33 \"Shoulders\" (stacking tutorial with Bruno + Pip ledge) already exists in src/systems/levels.nim with the correct characters, narration, platform layout, exits, and star challenge. All tests pass. Branch merged up to master.\n",
+      "contentHash": "96C55DD2AEC2CE1645D4699A6407C980C922E83F"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0114"
+}
