@@ -25,3 +25,5 @@ For the button at `menuCursor`, draw a slightly larger rect behind it filled wit
 State var:
 ```nim
 var firstLaunch: bool = true  # set false after any save exists or New Game pressed
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0102-menu-ui

@@ -16,3 +16,5 @@ contact or parting — the emotional beat is silent.
 
 ```nim
 soundReunion, soundSeparation
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0126-limbic-resonance

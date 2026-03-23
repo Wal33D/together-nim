@@ -19,3 +19,5 @@ Visual polish pass:
 - Platforms have more visual definition
 - Exit zones pulse gently
 - `make test` passes
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0035-character-shadows
