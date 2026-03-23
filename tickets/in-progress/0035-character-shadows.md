@@ -46,3 +46,23 @@ All tests pass (`make test` - 0 failures).
 ```text
  is approximated with horizontal strip rects.\n\n2. **Platform gradients** (lines 230-245): Platforms now render with a per-scanline gradient from light (110,110,135) at top to dark (70,70,90) at bottom, plus a 1px dark outline (40,40,55).\n\n3. **Exit pulse glow** (lines 303-306): Exit zone glow uses `sin(elapsedTime * PI)` for a 2-second period pulse, varying alpha from 20 to 50.\n\nAll tests pass (`make test` - 0 failures).","stop_reason":"end_turn","session_id":"aa81f92f-d541-4c17-ae96-872be2a52c12","total_cost_usd":0.787289,"usage":{"input_tokens":20,"cache_creation_input_tokens":47218,"cache_read_input_tokens":632353,"output_tokens":7036,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":47218,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":20,"outputTokens":7036,"cacheReadInputTokens":632353,"cacheCreationInputTokens":47218,"webSearchRequests":0,"costUSD":0.787289,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"2ba37a04-18b8-4c3e-957d-b35f5d430202"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m16s
+
+**Review Reasoning:** Let me review the diff against the ticket requirements.
+The implementation looks correct. Let me verify the shadow and exit pulse sections:
+All three features check out against the ticket requirements:
+
+**Shadows:** Correct ellipse-via-strips, `shadowY = level.levelHeight` fallback, alpha 40→10 over 200px distance, `shadowW * 0.3` height, drawn before characters so they render under them. ✓
+
+**Platform gradient:** Per-scanline lerp (110,110,135)→(70,70,90) top-to-bottom, `drawOutlineRect` with (40,40,55) for 1px outline. ✓
+
+**Exit pulse:** `0.5 + 0.5 * sin(elapsedTime * PI)` — sin completes a cycle every 2π, multiplied by π gives period of 2 seconds. Alpha 20–50. ✓
+
+**Tests:** Agent confirms 0 failures.
+Approved. All three acceptance criteria are correctly implemented and tests pass.
