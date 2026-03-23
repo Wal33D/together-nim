@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0103",
+  "timestamp": "2026-03-23T11:47:20Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0103.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0103-menu-ui.md\n**Ticket ID:** 0103\n**Branch:** scriptorium/ticket-0103\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0103-menu-ui\n**Summary:** Add level select screen (B-08): 5x6 grid of levels 1-30 coloured by act, with unlock/completion state from save data. Accessible from main menu (\"Levels\" button) and pause menu. Keyboard/mouse/gamepad navigation. Pre-merged master to resolve recurring gamepad.nim conflict. Also fixes pre-existing playSound forward reference in audio.nim.\n",
+      "contentHash": "21B1CB700EB7DB67960CD82A4A8944F94CFD31D3"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0103"
+}
