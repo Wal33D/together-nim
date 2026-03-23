@@ -37,3 +37,8 @@ Use the existing `newCharacter("pip")` / `newCharacter("bruno")` helpers, `FIXED
 - predicted_difficulty: easy
 - predicted_duration_minutes: 12
 - reasoning: Single-file addition of three well-specified test cases to an existing test file using existing helpers and constants, with clear assertion logic spelled out in the ticket.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Single-file addition of three well-specified test cases to an existing test file using existing helpers and constants, with clear assertion logic and expected values spelled out in the ticket.
