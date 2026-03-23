@@ -19,3 +19,5 @@ Add a level select screen accessible from the main menu and pause menu. Shows le
    ```nim
    GameState* = enum
      menu, playing, paused, levelWin, credits, actTitle, settings, levelSelect
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0103-menu-ui
