@@ -27,3 +27,8 @@ Make character cards in the main menu feel alive:
      cardPhases: array[6, float]  # staggered sine phase per card, init at startup
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0099-menu-ui
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Single-file change in ui.nim adding a sine-based scale oscillation to existing card rendering and a conditional branch for locked silhouettes — both features build directly on existing menuCardOffsets/menuCardHoverAlphas patterns with no cross-module integration.
