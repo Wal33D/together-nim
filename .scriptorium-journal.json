@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0128",
+  "timestamp": "2026-03-23T09:54:50Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0021-0128.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0128-sdl2-removal.md\n**Ticket ID:** 0128\n**Branch:** scriptorium/ticket-0128\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0128-sdl2-removal\n**Summary:** Add the 4 missing SoundKind enum values (soundMenuHover, soundMenuSelect, soundMenuBack, soundTransitionSwoosh) to the test array in test_audio.nim and update the length check from 6 to 10.\n",
+      "contentHash": "25D1FE6AD9F486AC3903A1EED46EF9519F9ED2C4"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0128"
+}
