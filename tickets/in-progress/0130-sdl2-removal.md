@@ -152,3 +152,8 @@ Merge with strategy ort failed.
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted trivial, actual was hard with 1 attempt(s) in 5m43s.
+
+## Prediction
+- predicted_difficulty: trivial
+- predicted_duration_minutes: 10
+- reasoning: Code change is a simple find-and-replace rename across two files, but the persistent dirty state of src/systems/gamepad.nim (visible in git status) has caused two consecutive merge-queue failures — the agent must stash or incorporate those local changes before merging, adding overhead to an otherwise trivial rename.
