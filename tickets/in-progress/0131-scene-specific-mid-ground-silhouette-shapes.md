@@ -37,3 +37,8 @@ All geometry uses `seededVal` for deterministic layout. Pass the `BackdropScene`
 - `make test` passes (no compilation errors; no runtime changes to game logic).
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0131-scene-specific-mid-ground-silhouette-shapes
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file change to backdrop.nim with five distinct but structurally similar shape-drawing branches using existing seededVal infrastructure; moderate logic complexity from per-scene geometry math but no cross-module integration risk.
