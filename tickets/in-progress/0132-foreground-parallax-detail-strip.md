@@ -40,3 +40,8 @@ Use `chroma` (already imported) for the lighten call. Use `seededVal` (already i
 - `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0132-foreground-parallax-detail-strip
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 11
+- reasoning: Single-file addition of one new proc in backdrop.nim following the exact same pattern as existing renderNearGroundDetail, with clear parameters and no integration risk.
