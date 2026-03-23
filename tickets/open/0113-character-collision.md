@@ -113,3 +113,85 @@ ss","is_error":false,"duration_ms":56162,"duration_api_ms":55756,"num_turns":12,
 - **Level dimensions**: 1000×500 ✓
 - **`allLevels`**: Updated from `array[33, Level]` to `array[34, Level]`, `level34` appended ✓
 Approved. The implementation is a faithful copy of the ticket's suggested layout — all requirements met, array size correctly updated.
+
+## Merge Queue Failure
+- Summary: Added level 34 "Carried" to levels.nim — a three-character level where Bruno, Luca, and Pip ride a moving platform across a spiked chasm, then split up to reach exits at ground, mid, and high platforms. Updated allLevels array from 33 to 34.\n- Failed gate: make test\n
+### Merge Output
+```text
+Merge made by the 'ort' strategy.
+ src/entities/character.nim  |  1 +
+ tests/test_audio.nim        |  2 +-
+ tests/test_audio_limbic.nim | 36 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 38 insertions(+), 1 deletion(-)
+ create mode 100644 tests/test_audio_limbic.nim
+```
+
+### Quality Check Output
+```text
+[OK] respawning characters are skipped in collision
+
+[Suite] character stacking and riding
+  [OK] rider follows base character horizontally
+  [OK] three-character stack moves together
+  [OK] jumping clears riding relationship
+  [OK] side-by-side characters do not ride
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] migration from old save without windowPreset
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+make: *** [test] Error 1
+```
+
+## Metrics
+- wall_time_seconds: 706
+- coding_wall_seconds: 56
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 130013
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 11m46s.
