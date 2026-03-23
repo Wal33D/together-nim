@@ -172,3 +172,38 @@ over/click). Updated main menu from 4→5 buttons (\"Levels\" at index 2). Updat
 
 The second attempt was solely to resolve a merge conflict in `gamepad.nim` introduced by a parallel branch adding `emitPlatformDust` to `particles.nim`. Implementation is identical to the already-approved first attempt.
 Approved. The implementation fully satisfies B-08: 5×6 level grid with act colors, lock/completion state from save data, keyboard/mouse/gamepad navigation, and integration into both the main menu and pause menu — all correctly implemented across the five modified files. The second attempt was a clean re-implementation after resolving a merge conflict; no functional changes from the already-approved first attempt.
+
+## Merge Queue Failure
+- Summary: Add level select screen (B-08): 5x6 grid of levels 1-30 coloured by act, with unlock/completion state from save data. Accessible from main menu ("Levels" button) and pause menu. Keyboard/mouse/gamepad navigation. Modified 5 files: game.nim (enum + field + procs), ui.nim (renderLevelSelect + menu/pause button updates), renderer.nim (levelSelect case), together.nim (arrow key navigation), gamepad.nim (ButtonA handler).\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Merge made by the 'ort' strategy.
+ src/systems/levels.nim | 31 ++++++++++++++++++++++++++++++-
+ tests/test_game.nim    |  4 ++--
+ tests/test_level.nim   |  4 ++--
+ 3 files changed, 34 insertions(+), 5 deletions(-)
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 522
+- coding_wall_seconds: 389
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 1208567
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 8m42s.
