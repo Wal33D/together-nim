@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0108",
+  "timestamp": "2026-03-23T08:46:51Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0006-0108.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0108-before.md\n**Ticket ID:** 0108\n**Branch:** scriptorium/ticket-0108\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0108-before\n**Summary:** Renamed AXIS_DEADZONE to AxisDeadzone in src/systems/gamepad.nim and tests/test_gamepad.nim to follow PascalCase constant convention per AGENTS.md.\n",
+      "contentHash": "0D33253BA1FB7C367808E6861B35B7BD75F40803"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0108"
+}
