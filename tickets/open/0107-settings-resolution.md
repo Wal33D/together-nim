@@ -141,3 +141,36 @@ Everything checks out:
 - 9 new tests cover all new behaviors
 - Style is consistent with AGENTS.md conventions
 Approved. The implementation correctly adds gamepad navigation to the settings screen across all four files, with proper deferred application of window-dependent operations via `pendingSettingsApply`.
+
+## Merge Queue Failure
+- Summary: Added gamepad navigation to the settings screen. Extended d-pad up/down tracking via HID hatswitch in gamepad.nim, wired controller buttons (A=activate/back, B/Start=back, d-pad up/down=cursor, d-pad left/right=value changes with preset cycling) to settings actions, added pendingSettingsApply flag for window-dependent operations applied in together.nim after polling. Added 9 new tests covering cursor movement, wrapping, back actions, preset cycling, and pending apply. All 26 gamepad tests and all other test suites pass.\n- Failed gate: git merge master (ff-only and no-ff both failed)\n
+### Merge Output
+```text
+Merge made by the 'ort' strategy.
+ src/systems/ui.nim | 60 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+```
+
+### Quality Check Output
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	src/systems/gamepad.nim
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
+```
+
+## Metrics
+- wall_time_seconds: 1180
+- coding_wall_seconds: 251
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: test_failure
+- model: claude-opus-4-6
+- stdout_bytes: 481062
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 19m40s.
