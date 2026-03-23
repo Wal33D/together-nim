@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0102",
+  "timestamp": "2026-03-23T10:40:49Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0033-0102.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0102-menu-ui.md\n**Ticket ID:** 0102\n**Branch:** scriptorium/ticket-0102\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0102-menu-ui\n**Summary:** Add menu button interaction polish: focused glow halo (pulsing white alpha), \"New Game\" beckoning glow on first launch, screen-wide warmth flash on press (0.1s fade at decay rate 10.0), sliding selection indicator with smooth lerp, and Continue button character silhouettes showing saved party colors as small colored rectangles.\n",
+      "contentHash": "4AB7CB9BF6E4FB6C88B5007BD13DE7BA5CA8BE53"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0102"
+}
