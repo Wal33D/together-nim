@@ -148,3 +148,8 @@ Merge with strategy ort failed.
 - predicted_difficulty: hard
 - predicted_duration_minutes: 28
 - reasoning: Cross-module feature touching 8 files (game state, menu, grid-based level select with navigation/coloring, input handling across keyboard and gamepad, save persistence, UI rendering, and 16 new tests) — prior runs consistently completed in 1 attempt with ~390 insertions, but merge conflict with gamepad.nim changes on master means integration resolution adds overhead.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Cross-module feature touching 8+ files (game state, menu, grid UI, input handling, save persistence, gamepad, renderer, tests) with known merge conflict in gamepad.nim requiring resolution — prior runs averaged ~15min coding but merge integration adds overhead, expecting 1-2 attempts.
