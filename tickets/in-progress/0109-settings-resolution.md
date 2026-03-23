@@ -62,3 +62,31 @@ Done. Here's what was implemented:
 ```text
 led at the start of each `pollControllerInput` frame\n\n**`src/together.nim`:**\n- Menu, pause, and settings input handlers now check `padUpPressed`/`padDownPressed`/`padLeftPressed`/`padRightPressed` alongside keyboard `buttonPressed` checks\n\n**`tests/test_gamepad.nim`:**\n- Updated existing snapshot tests for new signature\n- Added 3 new tests for one-shot flag behavior (up, down, clear-on-next-frame)","stop_reason":"end_turn","session_id":"a410f141-66be-404b-99ac-9f69f32e65ba","total_cost_usd":1.1018735000000002,"usage":{"input_tokens":26,"cache_creation_input_tokens":47186,"cache_read_input_tokens":965362,"output_tokens":12966,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":47186,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":26,"outputTokens":12966,"cacheReadInputTokens":965362,"cacheCreationInputTokens":47186,"webSearchRequests":0,"costUSD":1.1018735000000002,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"77b361a4-7119-4db5-8f99-563b06e6d45f"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 57s
+
+**Review Reasoning:** Reviewing the diff against the ticket requirements:
+
+**Constants** — `ButtonDpadUp* = 15'u8` and `ButtonDpadDown* = 16'u8` added correctly in PascalCase. ✅
+
+**Hat-switch decoding** — Values mapped correctly for the clockface encoding (0=up, 1=up-right, 2=right, 3=down-right, 4=down, 5=down-left, 6=left, 7=up-left):
+- Up: `intVal == 7 or intVal == 0 or intVal == 1` ✅
+- Down: `intVal >= 3 and intVal <= 5` ✅
+
+**Per-frame one-shot flags** — `padUpPressed*`, `padDownPressed*`, `padLeftPressed*`, `padRightPressed*` added; `clearPadPressed*()` proc exists and is called at the top of `pollControllerInput` before the early return, so flags always clear each frame. Rising-edge detection in `applyControllerSnapshot` sets flags on press. ✅
+
+**`resetControllerState`** — All new vars covered. ✅
+
+**`together.nim`** — All four pad flags wired into menu, pause, and settings state handlers. ✅
+
+**Tests** — Existing snapshot tests updated for the new signature (two additional `false` args); three new tests cover up one-shot, down one-shot, and clear-on-next-frame. ✅
+
+**Conventions** — PascalCase constants, camelCase vars, doc comment inside `clearPadPressed`. No name shadowing issue (params are `dpadUpPressed`/`dpadDownPressed`, module vars are `padUpPressed`/`padDownPressed`). ✅
+
+Implementation is correct, complete, and clean.
+Approved. All ticket requirements are satisfied with no issues.
