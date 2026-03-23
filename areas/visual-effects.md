@@ -107,11 +107,24 @@ On jump: `emitJump()` emits 6-8 particles from character feet in a downward 120-
 
 ---
 
-### C-08 · Screen shake on death `[medium]` — COMPLETE
+### C-08 · Screen shake system `[high]` — PARTIALLY COMPLETE
 
-Camera shake implemented via `src/systems/screen_effects.nim`. Triggered on character death. Applied as offset to camera position.
+General-purpose screen shake with intensity presets for different events. Camera offset impulse using damped sine wave for natural decay.
 
-**Files:** `src/systems/camera.nim`, `src/systems/screen_effects.nim`
+**What exists:** `src/systems/camera.nim` has `shakeTimer`, `shakeIntensity`, `shakeOffsetX`, `shakeOffsetY` fields. `triggerShake(cam, intensity, duration)` proc fires the shake. `updateShake(cam, dt)` computes sine/cosine offsets with decay (ShakeDecay = 10.0). `src/systems/screen_effects.nim` wraps this. Currently only triggered on death (intensity=4.0, duration=0.3s) from game.nim.
+
+**What's missing — additional shake presets from spec:**
+- **Death shake:** ±6px, 0.25s duration. Currently ±4px, 0.3s — close but should be tuned. Don't shake during respawn animation.
+- **Landing shake:** ±2px, 0.1s duration. Triggers on landing from fall exceeding 300 px/s. Pairs with landing squash (B-09). Bruno's landing shake is ±3px (he's heavy). **Not implemented.**
+- **Hazard contact flash-shake:** ±4px, 0.15s duration. Paired with brief red-tinted screen flash (0.05s, 15% alpha red overlay). Fires on spike contact just before death. **Not implemented.**
+- **Button activation rumble:** ±1px, 0.08s duration. Tiny, almost subliminal. Confirms the button registered. **Not implemented.**
+- Multiple shakes should blend additively but cap at ±12px.
+
+**Implementation notes:** The infrastructure (`triggerShake`, `updateShake`) is solid. Adding presets means: (1) calling `triggerShake` with different intensity/duration from landing, hazard, and button events in game.nim/physics.nim, (2) supporting additive blending of concurrent shakes (current single-shake model may need a small seq of active shakes, max 4).
+
+**Files:** `src/systems/camera.nim`, `src/systems/screen_effects.nim`, `src/game.nim`, `src/systems/physics.nim`
+
+**Testing:** Land from height — verify subtle shake (±2px). Hit a hazard — verify shake + red flash before death. Activate a button — verify tiny rumble. Multiple shakes in quick succession — verify additive but capped.
 
 ---
 
@@ -137,7 +150,7 @@ Full-screen overlay rendered after world, before UI. Per-act color tint (warm go
 C-01 through C-10: all independent, no cross-dependencies.
 ```
 
-**Remaining work:** C-02 (enhanced parallax depth layers) only.
+**Remaining work:** C-02 (enhanced parallax depth layers), C-08 (landing/hazard/button shake presets).
 
 ## Cross-Area Dependencies
 
@@ -145,6 +158,7 @@ C-01 through C-10: all independent, no cross-dependencies.
 - **C-07** (death dissolve, complete) layers on top of **B-06** (level transition flash, complete).
 - **C-09** (switch flourish, complete) fires on the same event as **B-07** (contextual HUD, complete).
 - **C-02** (parallax depth) complements **D-02** (per-act tonal palettes) — both create per-act atmosphere.
+- **C-08** (screen shake, remaining presets) pairs with **B-09** (squash-stretch) — landing shake + landing squash fire together for maximum impact feel.
 
 ## Technical Notes
 

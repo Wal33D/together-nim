@@ -81,21 +81,32 @@ No dependencies.
 
 ---
 
-### F-04 · Happy bounce on level complete `[medium]`
+### F-04 · Level complete celebration moment `[high]` — MOSTLY COMPLETE
 
 No dependencies.
 
-**What to do:**
-- When all characters reach their exits (level win condition met), before the level-complete transition fires:
-  - Each character at their exit performs a happy bounce: `squashY = 0.8` (compressed) then release to overshoot (`squashY = 1.15`) and settle back to 1.0 over 0.4s
-  - Stagger bounces with 100ms delay per character (by character index)
-  - Change mouth to a happy arc (upward curve) during bounce sequence (F-01 faces are implemented — mouth already widens when celebrating)
-- The level win flow in `src/game.nim` has a `levelWinTimer` — the happy bounce fires during this window before fade-out
-- Add `celebrateBounce: bool` and `celebrateTimer: float` to character state
+When all characters reach their exits, the game pauses for a brief celebratory beat before the level transition fires. This moment is the player's reward.
 
-**Files:** `src/game.nim`, `src/entities/character.nim`, `src/systems/renderer.nim`
+**What exists:**
+- `celebrating: bool` and `celebrateTimer: float` fields on Character
+- Staggered activation: `celebrateTimer = float(i) * 0.1 + 0.001` per character
+- Celebration bounce: squashY compresses to 0.8, bounces to 1.15, recovers via 8.0 * dt damping
+- `emitCompletion()` particle burst (8 particles per character) at each character's center
+- `soundLevelComplete`: ascending arpeggio (300→400→500→600 Hz, 100ms per step)
+- `triggerFlash(white, 0.5)` screen flash
+- Camera `accentLevelComplete()`: boost + upward impulse + 0.18s hold
+- Mouth widens during celebration (renderer is celebration-aware)
+- Stars awarded based on time/deaths/secret
 
-**Testing:** Complete a level with multiple characters. Verify staggered happy bounces before transition. Verify mouth changes to celebratory expression.
+**What's missing vs spec vision:**
+- **Slow-motion beat:** Spec calls for game time slowing to 50% for 0.4s (brief slow-motion) before celebration plays at normal speed. Currently no dynamic time scale change — game uses fixed TIME_SCALE=0.83 globally.
+- **Sound per bounce:** Spec says each character's bounce triggers a tiny click at their note pitch (G-02 mapping). Currently only the global level complete chime plays. Requires G-02 (harmonic proximity audio) for per-character notes — complementary, not blocking.
+- **Particle confetti detail:** Spec says confetti particles should be tiny rectangles that tumble (rotate while falling), character-colored with white tint, 0.8s life, gravity-affected. Current `emitCompletion()` emits 8 standard particles. Could be enhanced with more particles and tumble rotation.
+- **Happy eye arcs:** Spec says eyes become happy upward arcs and mouths curve into smiles. Mouth widening exists. Eye arcs (replacing dot pupils with curved lines) not yet implemented.
+
+**Files:** `src/game.nim`, `src/entities/character.nim`, `src/systems/renderer.nim`, `src/systems/particles.nim`, `src/systems/audio.nim`
+
+**Testing:** Complete a level with multiple characters. Verify staggered happy bounces, particle bursts, ascending chime, white flash, camera accent. Check for slow-motion gap if implemented.
 
 ---
 
@@ -105,16 +116,16 @@ No dependencies.
 F-01 (Faces) ✓ ── F-03 (Proximity awareness) ~
 
 F-02 (Idle fidgets) — no deps
-F-04 (Happy bounce) — no deps
+F-04 (Level celebration) ~ — mostly complete
 ```
 
-F-01 is complete. F-03 is partially complete. F-02 and F-04 can start in parallel.
+F-01 is complete. F-03 is partially complete. F-04 is mostly complete (missing slow-motion, per-character notes, happy eye arcs). F-02 can start independently.
 
 ## Cross-Area Dependencies
 
 - **F-01** (faces, complete) enables **F-02** (Cara's look-around, Felix's blink) and **F-03** (proximity eye tracking) at full richness.
 - **F-03** (proximity awareness) complements **G-01** (proximity glow blending) — both react to character distance.
-- **F-04** (happy bounce) fires during the level win window. Should cooperate with **B-06** (level transition, complete) — bounce completes before fade-out begins.
+- **F-04** (level celebration) fires during the level win window. Should cooperate with **B-06** (level transition, complete) — bounce completes before fade-out begins. Per-character bounce notes complement **G-02** (harmonic proximity audio). Slow-motion requires dynamic time scale in game loop.
 
 ## Technical Notes
 
@@ -122,4 +133,5 @@ F-01 is complete. F-03 is partially complete. F-02 and F-04 can start in paralle
 - Faces render on top of character body but under the glow — naturally embedded.
 - Idle fidgets (F-02) must reset immediately when input arrives. `idleTimer` resets to 0 on movement. Fidgets should decay smoothly.
 - Chroma's `lighten()` / `darken()` for color brightness effects.
-- The mouth already widens during celebration (renderer has celebration-aware mouth rendering) — F-04 leverages this.
+- The mouth already widens during celebration (renderer has celebration-aware mouth rendering). Happy eye arcs (curved line replacing dot pupils during celebration) are the remaining face expression for F-04.
+- Slow-motion for F-04: introduce `dynamicTimeScale: float` in game state, multiply dt by it. Set to 0.5 for 0.4s on level win trigger, then restore to 1.0. Distinct from the global `TIME_SCALE` constant.

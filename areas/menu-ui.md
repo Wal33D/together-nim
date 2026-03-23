@@ -31,7 +31,9 @@
 - Cards don't have hover personality animations (Pip bounces, Luca sways, Bruno settles)
 - No "?" silhouettes for locked characters
 
-**Tween system:** `src/systems/animation.nim` (117 lines) — `TweenPool` with 64 slots, delayed start, completion callbacks. Easing functions: linear, easeOutCubic, easeIn, easeOutElastic, easeOutBounce. Missing: easeInOutCubic from spec.
+**Tween system:** `src/systems/animation.nim` (117 lines) — `TweenPool` with 64 slots, delayed start, completion callbacks. Easing functions: linear, easeInOutCubic, easeOutCubic, easeIn, easeOutElastic, easeOutBounce. Complete.
+
+**Squash-stretch:** `src/entities/character.nim` has `squashX`, `squashY` fields with exponential recovery (8.0 * dt), `triggerLanding()` (1.3x/0.7x), `triggerJump()` (0.7x/1.3x), and celebration bounce. Rendering via `drawWidth()`/`drawHeight()` anchored to feet. Missing: movement lean (rotation), fall stretch (velocity-proportional), wall slide compress (Cara), proportional landing intensity, double-jump stretch variant.
 
 **Pause menu:** Fully styled with dark overlay fade (0.2s), modal slide-down (0.25s ease-out-cubic), 4 buttons (Resume, Restart, Menu, Settings) with staggered fade-in. Keyboard and mouse navigation.
 
@@ -50,12 +52,10 @@
 ### B-01 · Tween and easing infrastructure `[critical]` — COMPLETE
 
 `src/systems/animation.nim` (117 lines) provides:
-- Easing functions: `linear`, `easeOutCubic`, `easeIn`, `easeOutElastic`, `easeOutBounce`
+- Easing functions: `linear`, `easeInOutCubic`, `easeOutCubic`, `easeIn`, `easeOutElastic`, `easeOutBounce`
 - `Tween` object with `startVal`, `endVal`, `duration`, `elapsed`, `easing`, `onUpdate`, `onComplete`
 - `TweenPool` with 64 fixed slots, delayed start support
 - `initTweenPool()`, `startTween()`, `updateTweens(dt)`, `cancelTween(id)`, `isActive(id)`
-
-**Remaining:** Add `easeInOutCubic` easing function (spec lists it, code doesn't have it).
 
 **Files:** `src/systems/animation.nim`
 
@@ -171,7 +171,7 @@ Pause menu with semi-transparent dark overlay (fade 0→0.6 alpha, 0.2s), modal 
 
 ---
 
-### B-07 · Contextual HUD `[medium]` — COMPLETE
+### B-07 · Contextual HUD `[high]` — COMPLETE
 
 **Depended on:** B-01
 
@@ -200,19 +200,79 @@ No dependencies.
 
 ---
 
+### B-09 · Squash-stretch character dynamics `[critical]` — PARTIALLY COMPLETE
+
+**Depends on:** B-01
+
+The single most impactful juice system. Characters deform dynamically in response to physics, making them feel alive and weighty.
+
+**What exists:** Core squash-stretch infrastructure is implemented in `src/entities/character.nim`:
+- `squashX`, `squashY` fields (default 1.0) with exponential recovery (lerp toward 1.0 at 8.0 * dt)
+- `triggerLanding()`: sets squashX=1.3, squashY=0.7 on ground contact
+- `triggerJump()`: sets squashX=0.7, squashY=1.3 on jump initiation
+- Celebration bounce: squashY compresses to 0.8, bounces to 1.15, recovers
+- `drawWidth()`, `drawHeight()`, `drawX()`, `drawY()` render helpers that apply deformation
+- Rendering anchored to character feet (bottom edge stays on ground)
+- Physics integration: `triggerLanding()` called in `updatePhysics()` on landing transition
+
+**What's missing vs spec vision:**
+- **Movement lean:** While moving horizontally, character should tilt 2-3° in movement direction (via rotation or skew). Lerp to target angle over 0.08s. On direction reversal, overshoot to -1° then settle (0.1s). Return to 0° over 0.12s when stopped. Needs a `rotation: float` field on character and rotation transform in the render pass.
+- **Fall stretch:** When falling faster than 200 px/s, character should gradually stretch vertically (up to 0.9x width, 1.15x height at terminal velocity). Proportional to fall speed. Currently no velocity-dependent deformation during falling.
+- **Wall slide compress (Cara):** During wall slide, Cara should compress slightly against the wall (0.9x width, 1.05x height, offset 1-2px into wall). Needs wall-slide state detection in physics.
+- **Proportional landing intensity:** Spec says landing squash intensity should be proportional to fall velocity with a minimum threshold. Current implementation uses fixed values regardless of fall speed.
+- **Double jump stretch:** Pip's double jump should trigger a second smaller stretch (0.9x width, 1.12x height). Currently same as regular jump.
+
+**Implementation notes:**
+- Add `rotation: float` to character for movement lean
+- Track `fallSpeed` or use `vy` to drive fall stretch proportionally
+- Detect wall-slide state in physics (Cara touching wall + falling) for wall compress
+- Scale landing squash by `min(1.0, abs(vy) / terminalVelocity)` for proportional intensity
+- All deformations layer: fall stretch should be overridden by landing squash on contact
+
+**Files:** `src/entities/character.nim`, `src/systems/renderer.nim`, `src/systems/physics.nim`
+
+**Testing:** Move a character — verify subtle tilt in movement direction. Fall from height — verify vertical stretch increases with speed. Land — verify squash proportional to fall distance. Cara wall-slides — verify compression against wall. Pip double-jumps — verify smaller second stretch.
+
+---
+
+### B-10 · Win celebration screen `[high]`
+
+**Depends on:** B-01, B-06
+
+When the player completes the final level (L30), show a dedicated celebration screen — the emotional payoff for the entire game.
+
+**What to build:**
+
+**Entry:** Fade from H-04's ending to a warm, deep background. All 6 characters arranged in a cozy group near center screen, overlapping glows blending into rich warm light (builds on G-01 if available, or standalone warm glow). Characters do their idle personality animations (F-02) at 1.5x speed — they're happy.
+
+**Particle celebration:** Confetti-style particle burst on entry: 40-60 particles in all 6 character colors, burst upward from bottom with gravity, tumble and spin, life 3-4s. After initial burst, gentle continuous sparkle particles (similar to menu ambient but brighter, more colorful).
+
+**Title:** "Together" reappears, same styling as main menu title (B-02) but with all 6 character color glows active simultaneously. Full shimmer effect.
+
+**Stats:** After 2s, fade in a clean stats summary below the characters: levels completed, total deaths, total time, stars earned (if H-05). Clean, small, not the focus — the characters are the focus.
+
+**Exit:** After 5s or on any key press, "Thank you for playing" fades in below stats. Another key press → fade to credits or main menu.
+
+**Files:** `src/game.nim`, `src/systems/ui.nim`, `src/systems/render_backend.nim`, `src/systems/particles.nim`
+
+**Testing:** Complete level 30 (or simulate win state). Verify: warm background, characters grouped with glows, confetti burst, title with shimmer, stats fade-in, exit flow to credits/menu.
+
+---
+
 ## Dependency Graph
 
 ```
 B-01 (Tweens) ✓ ──┬── B-02 (Main menu overhaul) ──┬── B-03 (Card personality)
                    │                                └── B-04 (Button polish)
                    ├── B-05 (Pause menu) ✓
-                   ├── B-06 (Level transitions) ✓
-                   └── B-07 (Contextual HUD) ✓
+                   ├── B-06 (Level transitions) ✓ ── B-10 (Win celebration)
+                   ├── B-07 (Contextual HUD) ✓
+                   └── B-09 (Squash-stretch) ~
 
 B-08 (Level select) — no deps
 ```
 
-**Remaining work:** B-02 (critical), B-03 (high), B-04 (high), B-08 (medium). B-01 needs easeInOutCubic addition.
+**Remaining work:** B-02 (critical), B-09 (critical — movement lean, fall stretch, wall compress, proportional landing), B-03 (high), B-04 (high), B-10 (high), B-08 (medium).
 
 ## Cross-Area Dependencies
 
@@ -220,6 +280,8 @@ B-08 (Level select) — no deps
 - **B-06** (level transitions, complete) interacts with **C-07** (death dissolve) — both modify death/respawn flow.
 - **B-07** (contextual HUD, complete) complements **C-09** (character switch flourish) — both fire on character switch.
 - **B-08** (level select) displays star ratings from **H-05** (star challenges).
+- **B-09** (squash-stretch) enhances **F-04** (level complete celebration) — celebration bounce uses squash-stretch system. Also referenced by **C-08** (screen shake) — landing shake pairs with landing squash for maximum impact.
+- **B-10** (win celebration) follows **H-04** (Act 5 homecoming narrative). Uses **G-01** (proximity glow) and **F-02** (idle personality animations) if available. Rendered as dedicated end-game screen.
 - **B-02** menu buttons include "Settings" — coordinates with **I-01** (settings screen, complete).
 
 ## Technical Notes
