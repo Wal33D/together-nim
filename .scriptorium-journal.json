@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0100",
+  "timestamp": "2026-03-23T08:46:16Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0005-0100.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0100-menu-ui.md\n**Ticket ID:** 0100\n**Branch:** scriptorium/ticket-0100\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0100-menu-ui\n**Summary:** Tuned menu ambient particles to match spec: 15 slow-drifting dots in warm colors (soft gold, pale pink, light teal) with 4-6s lifetime, gentle upward drift, sine wave X wobble, and alpha 0.2-0.4. Added newMenuAtmosphere() constructor and lifetime-based respawn while keeping game atmosphere behavior unchanged.\n",
+      "contentHash": "13A43289541618F5228A485D0076988A631B4181"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0100"
+}
