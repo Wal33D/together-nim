@@ -42,3 +42,8 @@ type
     isOn:        bool
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0136-g-02-harmonic-proximity-audio
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Adds 6 per-character oscillators to a CoreAudio FFI callback with per-sample phase accumulation, proximity-based amplitude scaling, vibrato, and on/off cycling across 2+ files — real-time audio callback modification carries high integration risk and likely needs 2 attempts.
