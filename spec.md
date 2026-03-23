@@ -206,31 +206,26 @@ Enhance menu character cards from B-02 with richer personality expression. Each 
 **B-04 · Menu button interaction polish** `[high]` · depends on: B-02
 Focused/hovered menu button gets a glow halo behind it (additive blend, slow pulse). "New Game" on first launch has a subtle beckoning glow to draw the eye. "Continue" button shows tiny character silhouettes of the current party at that save point. Button press triggers a brief warmth flash (screen-wide, very subtle gold overlay, 0.1s fade) before the state transition begins. Selection state has an animated underline or side indicator that slides smoothly between options on keyboard/gamepad navigation. Files: `systems/ui.nim`.
 
-**B-05 · Pause menu overhaul** `[critical]` · depends on: B-01
-The most-seen UI in the game — it must feel polished and atmospheric.
+**B-05a · Pause overlay and background dim** `[high]` · depends on: B-01
+When pausing, keep the game world rendering behind a dark overlay that fades from 0→0.7 alpha over 0.2s (ease-out). Desaturate the world via Chroma (shift saturation to 20%). Slow world time to 10% — characters drift gently, particles still float, but gameplay is frozen. Creates a "world is waiting for you" feel instead of a dead screen. Files: `systems/ui.nim`, `systems/render_backend.nim`.
 
-**Background:** Game world keeps rendering behind a dark overlay (fade from 0→0.7 alpha, 0.2s ease-out). World is desaturated (via Chroma, shift saturation to 20%) and slowed to 10% time scale — characters drift gently, particles still float, but gameplay is frozen. This creates a "world is waiting for you" feel, not a dead screen.
+**B-05b · Pause modal card and title** `[high]` · depends on: B-01
+Pause card slides down from top of screen (0.25s ease-out-cubic), centered both axes. Clean dark rectangle with subtle rounded corners and thin border in the active character's color (1px, 30% alpha). Title "Paused" in warm white with gentle breathing scale (±1%, 2s sine). Files: `systems/ui.nim`.
 
-**Modal:** Pause card slides down from top (0.25s ease-out-cubic), perfectly centered both axes. Card is a clean dark rectangle with subtle rounded corners and a thin border in the active character's color (1px, 30% alpha). Title "Paused" in warm white, gentle breathing scale (±1%, 2s sine).
+**B-05c · Pause button layout and interaction** `[high]` · depends on: B-05b
+Four buttons stacked vertically with 12px even spacing: Resume, Restart Level, Settings, Return to Menu. Fixed-width rectangles, centered text. Hover: brighten background + scale 1.03× (0.12s ease-out) + active character color accent line slides in from left. Press: squash 0.97× vertical (0.05s) then bounce to 1.0× (0.15s ease-out-elastic). Buttons fade in with 50ms stagger on pause enter. Keyboard/gamepad navigation with sliding selection indicator (0.15s ease-out). Files: `systems/ui.nim`.
 
-**Buttons:** Four stacked vertically with 12px even spacing: Resume, Restart Level, Settings, Return to Menu. Each button: clean aligned rectangle (fixed width, centered text), idle state has subtle border. Hover: brighten background + scale 1.03× (0.12s ease-out) + active character color accent line slides in from left (0.1s). Press: squash 0.97× vertical (0.05s) then bounce to 1.0× (0.15s ease-out-elastic). Buttons fade in with 50ms stagger on pause enter. Keyboard/gamepad navigation with selection indicator that slides between options (0.15s ease-out).
+**B-06a · Fade overlay infrastructure** `[critical]` · depends on: B-01
+Add `TransitionState` enum to game: `none`, `fadeOut`, `hold`, `fadeIn`. Add `transitionAlpha`, `transitionColor`, `transitionTimer` fields to game state. Render a full-screen color overlay at `transitionAlpha` after the world pass but before UI. Provide `startTransition(color, fadeOutDur, holdDur, fadeInDur)` proc that drives the alpha through the three phases using tweens. Swap game state during the `hold` phase via a callback. Files: `game.nim`, `systems/render_backend.nim`.
 
-**Ambient detail:** Menu ambient particles from B-02 continue rendering behind the overlay at reduced density. If the game has proximity audio running (G-02), fade it to 30% volume as a gentle background hum — the friends are still there, just quiet.
+**B-06b · Level-to-level fade transitions** `[high]` · depends on: B-06a
+Replace hard-cut level changes with smooth fades. Same-act transitions: fade to active character's color (0.4s ease-in), swap level data during hold, fade into new level (0.4s ease-out). Menu-to-game and game-to-menu: fade to black (0.3s out, 0.5s in). If inter-level narration exists (H-01), hold on solid color with narration text centered before fading in. Files: `game.nim`.
 
-Files: `systems/ui.nim`, `systems/render_backend.nim`.
+**B-06c · Act transition title cards** `[high]` · depends on: B-06a
+When crossing act boundaries, show a cinematic title card. Fade to black (0.6s). Display act title card on solid dark background: act number in small text, act title ("Awakening", "Belonging", etc.) in large warm text. Card fades in over 0.5s, holds 2.0s, fades out 0.5s. Then fade into first level of new act (0.6s). These are major narrative punctuation marks. Files: `game.nim`, `systems/ui.nim`.
 
-**B-06 · Level transition system** `[critical]` · depends on: B-01
-Add `TransitionState` to game: `none`, `fadeOut`, `hold`, `fadeIn`. Replace all hard-cut state changes with smooth animated transitions.
-
-**Level-to-level (same act):** Fade to active character's color (0.4s ease-in). If inter-level narration exists (H-01), hold on solid color with narration text centered (typewriter reveal, hold until text completes + 1.0s). Swap level data during hold. Fade from color into new level (0.4s ease-out). Total: 0.8s minimum, longer with narration.
-
-**Act transitions:** Longer, more cinematic. Fade to black (0.6s). Display act title card on solid dark background: act number in small text, act title ("Awakening", "Belonging", etc.) in large warm text, fade in over 0.5s, hold 2.0s, fade out 0.5s. Then fade into first level of new act (0.6s). These are major narrative punctuation marks.
-
-**Death:** Quick white flash overlay (0.1s in, 0.1s hold, 0.1s out) — sharp and startling. Then respawn animation plays (C-07). No full-screen fade — death should feel immediate.
-
-**Menu-to-game:** Fade to black (0.3s), swap state, fade in (0.5s). Game-to-menu: same pattern.
-
-Files: `game.nim`, `systems/render_backend.nim`.
+**B-06d · Death flash overlay** `[medium]` · depends on: B-06a
+On character death: quick white flash overlay (0.1s fade in, 0.1s hold, 0.1s fade out) — sharp and startling. No full-screen fade transition — death should feel immediate. After flash, respawn animation plays (C-07). Uses the fade overlay infrastructure but with a short one-shot flash instead of a full transition sequence. Files: `game.nim`.
 
 **B-07 · Contextual HUD** `[high]` · depends on: B-01
 The HUD should be nearly invisible most of the time. Information appears when relevant and dissolves when not. No persistent clutter.
@@ -247,50 +242,44 @@ The HUD should be nearly invisible most of the time. Information appears when re
 
 Files: `systems/ui.nim`, `systems/render_backend.nim`.
 
-**B-08 · Level select screen** `[medium]`
-New game state `levelSelect`. Grid or path layout showing levels 1-12 (unlocked based on save progress). Each cell: level number, act color, completion checkmark. Locked levels show as dim silhouettes. Keyboard/gamepad navigation. Select → start level. Files: `systems/ui.nim`, `game.nim`, `systems/save.nim`.
+**B-08a · Level select state and act-grouped layout** `[medium]`
+Fresh approach: simple act-grouped grid instead of complex path map. Register `levelSelect` game state in `game.nim`. Render 5 horizontal rows, one per act. Each row: act title header on the left ("Act 1 — Awakening" in act color), then 6 level cells in a horizontal strip. Accessible from main menu via "Level Select" button (add to B-02 menu options). Back button returns to menu. Silky layout, clean spacing, dark background. Files: `game.nim`, `systems/ui.nim`.
 
-**B-09 · Squash-stretch character dynamics** `[critical]` · depends on: B-01
-The single most impactful juice system. Characters are not rigid rectangles — they deform dynamically in response to physics, making them feel alive and weighty.
+**B-08b · Level cell rendering and save integration** `[medium]` · depends on: B-08a
+Each level cell is a small square (48x48) showing the level number centered. Three visual states driven by save data: completed (filled with act color, small checkmark in corner), available (outlined in act color, bright), locked (dim gray silhouette, no number). Currently selected cell has a bright border pulse. Read completion state from save system. Files: `systems/ui.nim`, `systems/save.nim`.
 
-**Landing squash:** On ground contact after falling, character squashes: scale to 1.25× width, 0.75× height. Snap intensity proportional to fall velocity (minimum threshold so short falls don't trigger). Recovery: bounce back to 1.0× via ease-out-elastic over 0.15s. Anchor deformation to character's feet (bottom edge stays on ground, top compresses down). This is the most visible deformation — it must feel satisfying.
+**B-08c · Level select navigation and launch** `[medium]` · depends on: B-08b
+Arrow key and gamepad navigation across the level grid. Left/right moves between levels within an act row. Up/down moves between act rows, preserving column position. Select/enter key launches the chosen level (transition via B-06a). Cannot select locked levels — show brief flash rejection on attempt. Escape returns to menu. Files: `systems/ui.nim`, `game.nim`.
 
-**Jump stretch:** On jump initiation, character stretches: scale to 0.85× width, 1.2× height over 0.05s. Returns to 1.0× over 0.12s ease-out as character rises. Double jump (Pip) triggers a second smaller stretch (0.9× width, 1.12× height). Anchor to feet.
+**B-09a · Squash-stretch state fields and render integration** `[critical]` · depends on: B-01
+Add `squashX`, `squashY`, `rotation` float fields to `Character` type. Default all to 1.0/1.0/0.0. In the render pass, apply squashX/squashY as scale transform and rotation as a slight skew, anchored to character center-bottom (feet stay on ground, top deforms). All deformations layer: landing squash overrides fall stretch. This ticket only adds the fields and render integration — no triggers yet. Files: `entities/character.nim`, `systems/render_backend.nim`.
 
-**Movement lean:** While moving horizontally, character tilts 2-3° in the movement direction (via rotation or skew). Lerp to target angle over 0.08s. On direction reversal, briefly overshoot to -1° then settle (0.1s). Standing still: return to 0° over 0.12s. Subtle but essential — it makes movement feel directional.
+**B-09b · Landing squash and jump stretch** `[critical]` · depends on: B-09a
+Landing squash: on ground contact after falling, snap to 1.25× width, 0.75× height. Intensity proportional to fall velocity (minimum threshold so short falls don't trigger). Recovery via ease-out-elastic tween over 0.15s back to 1.0×. Jump stretch: on jump initiation, snap to 0.85× width, 1.2× height over 0.05s, return to 1.0× over 0.12s ease-out. Pip's double jump triggers a second smaller stretch (0.9×, 1.12×). Files: `systems/animation.nim`, `systems/physics.nim`.
 
-**Fall stretch:** When falling faster than 200 px/s, character gradually stretches vertically: up to 0.9× width, 1.15× height at terminal velocity. Proportional to fall speed. Combined with landing squash, this creates the classic cartoon "drop and splat" feel.
+**B-09c · Fall stretch and movement lean** `[high]` · depends on: B-09a
+Fall stretch: when falling faster than 200 px/s, gradually stretch to 0.9× width, 1.15× height at terminal velocity. Proportional to fall speed. Movement lean: while moving horizontally, tilt 2-3° in movement direction (lerp over 0.08s). On direction reversal, briefly overshoot to -1° then settle (0.1s). Standing still: return to 0° over 0.12s. Cara wall slide: compress 0.9× width, 1.05× height, offset 1-2px into wall. Files: `systems/animation.nim`.
 
-**Wall slide compress (Cara):** During wall slide, Cara compresses slightly against the wall: 0.9× width, 1.05× height, offset 1-2px into the wall surface. Creates a "pressing against" feel.
+**B-10a · Win screen layout and character arrangement** `[high]` · depends on: B-01, B-06a
+When the player completes the final level (L30), after H-04c's ending, transition to a dedicated `won` game state. Warm, deep background. All 6 characters arranged in a cozy group near center screen with overlapping warm glows. "Together" title reappears center-top with all 6 character color glows active. After 2s, fade in a clean stats summary below characters: levels completed, total deaths, total time. After 5s or any key press, "Thank you for playing" fades in. Another key press → return to main menu. Files: `game.nim`, `systems/ui.nim`, `systems/render_backend.nim`.
 
-**Implementation:** Track `squashX`, `squashY`, `rotation` on each character. Update each frame based on physics state. Apply as scale transform around character center-bottom in the render pass. All deformations layer additively (landing squash overrides fall stretch). Use tweens from B-01 for recovery animations.
-
-Files: `systems/animation.nim`, `systems/render_backend.nim`, `entities/character.nim`.
-
-**B-10 · Win celebration screen** `[high]` · depends on: B-01, B-06
-When the player completes the final level (L30), after H-04's narrative ending moment, show a dedicated celebration screen — the emotional payoff for the entire game.
-
-**Entry:** Fade from H-04's ending to a warm, deep background. All 6 characters are arranged in a cozy group near center screen, overlapping glows blending into rich warm light (builds on G-01 if available, or standalone warm glow). Characters do their idle personality animations (F-02) at 1.5× speed — they're happy.
-
-**Particle celebration:** Confetti-style particle burst on entry: 40-60 particles in all 6 character colors, burst upward from bottom with gravity, tumble and spin, life 3-4s. After initial burst, gentle continuous sparkle particles (similar to menu ambient but brighter, more colorful).
-
-**Title:** "Together" reappears, same styling as main menu title (B-02) but with all 6 character color glows active simultaneously. Full shimmer effect.
-
-**Stats:** After 2s, fade in a clean stats summary below the characters: levels completed, total deaths, total time, stars earned (if H-05). Clean, small, not the focus — the characters are the focus.
-
-**Exit:** After 5s or on any key press, "Thank you for playing" fades in below stats. Another key press → fade to credits or main menu.
-
-Files: `game.nim`, `systems/ui.nim`, `systems/render_backend.nim`, `systems/particles.nim`.
+**B-10b · Win screen confetti particles** `[medium]` · depends on: B-10a
+On win screen entry: confetti-style particle burst — 40-60 particles in all 6 character colors, burst upward from bottom with gravity, tumble and spin (rotate while falling), life 3-4s. After initial burst, gentle continuous sparkle particles (bright, colorful, slow upward drift, ~10 on screen). Files: `systems/particles.nim`.
 
 ```
 B-01 ──┬── B-02 ──┬── B-03
        │          └── B-04
-       ├── B-05
-       ├── B-06 ── B-10
+       ├── B-05a
+       ├── B-05b ── B-05c
+       ├── B-06a ──┬── B-06b
+       │           ├── B-06c
+       │           ├── B-06d
+       │           └── B-10a ── B-10b
        ├── B-07
-       └── B-09
+       └── B-09a ──┬── B-09b
+                   └── B-09c
 
-B-08 (no deps)
+B-08a ── B-08b ── B-08c
 ```
 
 ---
@@ -320,15 +309,11 @@ Exit zones continuously emit slow-drifting particles: 1 particle every 0.3s, cha
 **C-07 · Death dissolve and respawn reform** `[high]`
 On death: character fragments into 15-20 particles that burst outward from center, each a small rect in character color, with gravity. Takes 0.4s. On respawn: particles converge from random positions toward spawn point, reform into character shape over 0.3s. Character is invulnerable during reform. Files: `systems/particles.nim`, `systems/renderer.nim`, `game.nim`.
 
-**C-08 · Screen shake system** `[high]`
-General-purpose screen shake with intensity presets for different events. Camera offset impulse using damped sine wave (frequency ~30Hz) for natural decay feel. Multiple shakes blend additively but cap at ±12px to prevent nausea.
+**C-08a · Core screen shake system** `[high]`
+Add `shakeCamera(intensity, duration)` proc to `systems/camera.nim`. Track active shakes as a small seq (max 4 concurrent). Each shake: damped sine wave oscillation (frequency ~30Hz) that decays over its duration. Sum all active shake offsets each frame. Apply as camera translation offset before render. Cap combined offset at ±12px to prevent nausea. Multiple shakes blend additively. Files: `systems/camera.nim`.
 
-**Death shake:** ±6px, 0.25s duration. The most dramatic shake. Don't shake during respawn animation.
-**Landing shake:** ±2px, 0.1s duration. Triggers on landing from a fall exceeding 300 px/s. Pairs with landing squash (B-09) for maximum impact feel. Bruno's landing shake is ±3px (he's heavy).
-**Hazard contact flash-shake:** ±4px, 0.15s duration. Paired with a brief red-tinted screen flash (0.05s, 15% alpha red overlay). Fires on spike contact just before death.
-**Button activation rumble:** ±1px, 0.08s duration. Tiny, almost subliminal. Confirms the button registered.
-
-Implementation: `shakeCamera(intensity, duration)` proc in `systems/camera.nim`. Track active shakes as a small seq (max 4). Sum offsets each frame. Apply as camera translation before render. Files: `systems/camera.nim`.
+**C-08b · Landing and death shake triggers** `[high]` · depends on: C-08a
+Wire shake triggers into gameplay events. Landing shake: ±2px, 0.1s duration, triggers on landing from fall exceeding 300 px/s. Bruno's landing shake is ±3px (he's heavy). Pairs with landing squash (B-09b). Death shake: ±6px, 0.25s duration — the most dramatic shake. Don't shake during respawn animation. Hazard contact: ±4px, 0.15s, paired with brief red-tinted screen flash (0.05s, 15% alpha red overlay). Button activation rumble: ±1px, 0.08s, tiny and subliminal. Files: `systems/camera.nim`, `game.nim`.
 
 **C-09 · Character switch flourish** `[medium]`
 On switching active character: brief white flash ring expanding outward from new active character (0.2s, fade out). Outgoing character dims slightly (0.8 brightness, 0.3s). Play `soundCharSwitch`. Files: `systems/renderer.nim`, `systems/particles.nim`.
@@ -337,8 +322,8 @@ On switching active character: brief white flash ring expanding outward from new
 Render a full-screen gradient overlay after world, before UI. Per-act color palette: Act 1 warm gold, Act 2 soft blue, Act 3 muted purple, Act 4 deep indigo, Act 5 white/prismatic. Vignette effect (darken edges). Use multiply or soft-light blend. Files: `systems/renderer.nim`, `systems/render_backend.nim`.
 
 ```
-C-01 through C-10: all independent, no cross-dependencies
-(C-07 touches multiple files but is self-contained)
+C-01 through C-07, C-09, C-10: all independent, no cross-dependencies
+C-08a ── C-08b
 ```
 
 ---
@@ -398,26 +383,21 @@ When a character is idle for >2s, play a personality-specific fidget animation. 
 **F-03 · Proximity awareness reactions** `[medium]` · depends on: F-01
 Characters within 80px of another character react: lean 1-2px toward the nearest character, eyes look toward them, color brightens slightly via Chroma (+5% lightness). When multiple characters are nearby, face the closest. Revert smoothly over 0.3s when characters separate. Files: `systems/animation.nim`, `systems/render_backend.nim`.
 
-**F-04 · Level complete celebration moment** `[high]`
-When all characters reach their exits, the game pauses for a brief celebratory beat before the level transition fires. This moment is the player's reward — it must feel good.
+**F-04a · Level complete slow-motion beat** `[high]`
+When all characters reach their exits, trigger a celebratory state before the level transition. Game time slows to 50% for 0.4s (brief slow-motion feel), then returns to normal speed for the celebration. Add a `levelComplete` celebration timer to game state that counts through the celebration phases before handing off to the level transition (B-06b). Total celebration duration: ~1.0s from trigger. Files: `game.nim`.
 
-**Timing:** Game time slows to 50% for 0.4s (brief slow-motion), then the celebration plays at normal speed.
+**F-04b · Character happy bounce on level complete** `[high]` · depends on: F-04a
+During the level complete celebration: each character does a vertical hop (40% of their height) with squash-stretch (B-09b): anticipation squash (0.05s), launch stretch, landing squash, settle. 100ms stagger between characters (left-to-right screen order). If faces are available (F-01), eyes become happy upward arcs and mouths curve into smiles. After the last bounce, hand off to level transition. Files: `systems/animation.nim`, `game.nim`.
 
-**Happy bounce:** Each character does a vertical hop (40% of their height) with full squash-stretch (B-09): anticipation squash (0.05s), launch stretch, landing squash, settle. 100ms stagger between characters (left-to-right screen order). Eyes become happy upward arcs (F-01). Mouths curve into smiles.
-
-**Particle confetti:** Each character emits 8-10 confetti particles on their bounce apex: burst upward in a fan, character-colored with white tint, tiny rectangles that tumble (rotate while falling), life 0.8s, gravity-affected. Combined across all characters this creates a satisfying multi-colored celebration burst.
-
-**Sound:** Rising chime/arpeggio — procedural synth sweep from root to fifth (0.3s). Warm, resolved, happy. Each character's bounce triggers a tiny click at their note pitch (G-02 mapping).
-
-**Exit:** After the last character bounces and particles begin falling (total ~1.0s from trigger), the level transition (B-06) begins. The celebration particles continue rendering during the fade-out for continuity.
-
-Files: `systems/animation.nim`, `systems/particles.nim`, `systems/audio.nim`, `game.nim`.
+**F-04c · Level complete confetti particles** `[medium]` · depends on: F-04a
+During the level complete celebration: each character emits 8-10 confetti particles at their bounce apex. Particles burst upward in a fan, character-colored with white tint, tiny rectangles that tumble (rotate while falling), life 0.8s, gravity-affected. Combined across all characters this creates a multi-colored celebration burst. Confetti particles continue rendering during the fade-out transition for visual continuity. Files: `systems/particles.nim`.
 
 ```
 F-01 ── F-03
 
 F-02 (no deps)
-F-04 (no deps)
+F-04a ──┬── F-04b
+        └── F-04c
 ```
 
 ---
