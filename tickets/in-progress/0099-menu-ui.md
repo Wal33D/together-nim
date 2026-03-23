@@ -25,3 +25,5 @@ Make character cards in the main menu feel alive:
    ```nim
    var
      cardPhases: array[6, float]  # staggered sine phase per card, init at startup
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0099-menu-ui
