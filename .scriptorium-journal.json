@@ -1,0 +1,40 @@
+{
+  "operation": "assign 0123-emotional-expression, 0129-sdl2-removal, 0133-secret-orb-ongoing-sparkle-emission",
+  "timestamp": "2026-03-23T10:19:55Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0123-emotional-expression.md",
+      "destination": "tickets/in-progress/0123-emotional-expression.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0123-emotional-expression.md",
+      "content": "---\nid: \"0123\"\ntitle: \"Widen mouth during celebration\"\nfilename: \"0123-celebration-mouth-width.md\"\narea: emotional-expression\npriority: low\nstatus: open\n---\n\n**Area:** emotional-expression\n\n## Context\n\nThe F-01 spec states \"mouth wider when celebrating,\" and F-04 relies on this for\nthe happy-bounce visual. The current renderer computes mouth width as a fixed\nfraction:\n\n```nim\nlet mouthW = (dw.float * 0.25).cint\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0123-emotional-expression\n",
+      "contentHash": "2D40763445235D2B1A995C1C4710BB8B7567EECA"
+    },
+    {
+      "action": "move",
+      "source": "tickets/open/0129-sdl2-removal.md",
+      "destination": "tickets/in-progress/0129-sdl2-removal.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0129-sdl2-removal.md",
+      "content": "---\nid: \"0129\"\ntitle: \"Fix quoted import path in audio.nim\"\nfilename: \"0129-fix-quoted-import-in-audio.md\"\narea: sdl2-removal\nstatus: ready\npriority: low\n---\n\n**Area:** sdl2-removal\n\n## Context\n\n`src/systems/audio.nim` uses a quoted relative import:\n\n```nim\nimport\n  \"../constants\"\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0129-sdl2-removal\n",
+      "contentHash": "4860538581250AE36E1F03F3308F8C32DF2F453C"
+    },
+    {
+      "action": "move",
+      "source": "tickets/open/0133-secret-orb-ongoing-sparkle-emission.md",
+      "destination": "tickets/in-progress/0133-secret-orb-ongoing-sparkle-emission.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0133-secret-orb-ongoing-sparkle-emission.md",
+      "content": "---\nid: \"0133\"\ntitle: \"Secret orb ongoing sparkle emission\"\nfilename: \"0133-secret-orb-sparkle.md\"\nstatus: ready\npriority: low\narea: visual-effects\n---\n\n# Secret orb ongoing sparkle emission\n\n**Area:** visual-effects\n\n## Context\n\nSecret orbs are rendered with a 3-layer glow and pulsing alpha in `src/systems/renderer.nim`, but they emit no particles. The particle system already has `emitSparkle()` in `src/systems/particles.nim` (line 258), which produces a single small upward-drifting sparkle. Feeding it continuously from orb positions gives orbs ambient shimmer that matches their visual importance.\n\n## What to do\n\nIn `src/game.nim`, in the per-frame update loop where orbs are processed, emit 1–2 sparkles per visible orb per second:\n\n- Use a simple accumulator or a `rand(60)` gate: emit one sparkle if `rand(60) < 2` per frame (roughly 2 sparkles/sec at 60 fps). Alternatively, compare `fmod(time, 0.5)` to a small threshold.\n- Call `particles.emitSparkle(orb.x + orb.w / 2, orb.y + orb.h / 2, orbSparkleColor)` where `orbSparkleColor` is white `(r: 255, g: 255, b: 255)` or the act accent color if easily accessible.\n- Only emit for orbs that have not yet been collected.\n\nDo not add a new emission proc — `emitSparkle` in `src/systems/particles.nim` is sufficient.\n\n**Files:** `src/game.nim`\n\n## Acceptance criteria\n\n- Uncollected secret orbs emit occasional upward-drifting sparkle particles.\n- Collected orbs emit nothing.\n- Sparkle rate is subtle — 1–3 visible particles per orb at any moment.\n- No particle budget concerns — the existing `MAX_PARTICLES = 200` cap is respected via the existing guard in `emitSparkle`.\n- `make test` passes.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0133-secret-orb-ongoing-sparkle-emission\n",
+      "contentHash": "91A6AA937E6671D2D6C494E55041755BFCD66504"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0123-emotional-expression, 0129-sdl2-removal, 0133-secret-orb-ongoing-sparkle-emission"
+}
