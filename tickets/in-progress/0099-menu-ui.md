@@ -47,3 +47,31 @@ Done. Changes in `src/systems/ui.nim`:
 ```text
 sine cycle from 4s to 2s (`time * PI`), added `cardPhases` array initialized with staggered offsets (`i * PI/3`) in `triggerMenuEntrance`.\n- **Locked silhouettes**: Added `isCharLocked` using `savedContinueLevel()` against `CharUnlockLevels` (derived from first level each character appears in). Locked cards render as dark panels with a centered \"?\" label and return early before hover/glow/name rendering.","stop_reason":"end_turn","session_id":"2d02c075-89d4-40a9-b0b3-55fc0d59a9ea","total_cost_usd":0.9550660000000001,"usage":{"input_tokens":31,"cache_creation_input_tokens":41034,"cache_read_input_tokens":964147,"output_tokens":8655,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":41034,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":31,"outputTokens":8655,"cacheReadInputTokens":964147,"cacheCreationInputTokens":41034,"webSearchRequests":0,"costUSD":0.9550660000000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"35f1dcc4-b032-469a-8b41-c64bffed19b4"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m17s
+
+**Review Reasoning:** Reviewing the diff against ticket requirements:
+
+**Breathing animation (±2% scale, 2s sine cycle, staggered phase):**
+- Old formula: `time * PI / 2.0` → 4s cycle. New: `time * PI` → 2s cycle (period = 2π/π = 2s) ✓
+- `cardPhases[i] = float(i) * PI / 3.0` gives 6 evenly-distributed staggered phases ✓
+- Initialized in `triggerMenuEntrance` so phases reset consistently ✓
+- `±0.02` amplitude = ±2% scale ✓
+
+**Locked silhouettes with "?" label:**
+- `isCharLocked` uses `savedContinueLevel() < CharUnlockLevels[idx]` — clean save-aware check ✓
+- `CharUnlockLevels[0] = 0` means Pip is always unlocked (progress ≥ 0) ✓
+- Dark silhouette panel rendered, "?" centered, early `return` stops hover/glow/name rendering ✓
+
+**Code conventions:**
+- `const` block with PascalCase (`CharUnlockLevels`) ✓
+- `##` doc comment inside proc ✓
+- `fill`/`border` correctly moved to a new `let` block after the early return ✓
+
+The implementation is minimal and correct. Locked cards also subtly breathe (since `pos`/`size` are computed before the lock check), which is a reasonable design choice — silhouettes feel equally alive.
+Approved. Both ticket requirements are correctly implemented: the breathing animation is fixed to 2s cycle with properly staggered phases, and locked characters render as dark silhouettes with "?" labels and early return to skip all normal card rendering.
