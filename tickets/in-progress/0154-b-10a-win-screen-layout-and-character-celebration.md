@@ -207,3 +207,8 @@ make: *** [test] Error 1
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 6m40s.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Test failure diagnosis on an already-approved implementation — likely missing `won` case in an exhaustive match within test helpers or an unshown compilation error, requiring investigation across multiple files plus a fix-and-verify cycle.
