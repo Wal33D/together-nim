@@ -1,0 +1,29 @@
+---
+id: "0157"
+title: "Landing and death shake presets + multi-shake support"
+filename: "0157-shake-presets-and-multi-shake.md"
+area: visual-effects
+priority: high
+status: ready
+---
+
+**Area:** visual-effects
+
+Expand the camera shake system with additional presets and additive multi-shake support.
+
+**Context:** `src/systems/camera.nim` has a working single-shake system (C-08a, complete). This ticket adds: (1) multi-shake blending, (2) landing shake, (3) hazard contact shake + red flash, (4) button activation rumble, and (5) tunes the existing death shake.
+
+**What to do:**
+
+### 1. Multi-shake upgrade (`src/systems/camera.nim`)
+
+Replace the single `shakeTimer` / `shakeIntensity` fields with a fixed-size array of up to 4 active shakes:
+
+```nim
+type
+  Shake = object
+    timer: float
+    duration: float
+    intensity: float
+
+const MaxShakes = 4

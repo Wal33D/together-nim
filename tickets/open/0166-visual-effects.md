@@ -1,0 +1,39 @@
+---
+id: "0156"
+title: "Enhanced parallax depth layers"
+filename: "0156-enhanced-parallax-depth-layers.md"
+area: visual-effects
+priority: high
+status: ready
+---
+
+**Area:** visual-effects
+
+Add two additional parallax layers to each backdrop theme and introduce per-act color palettes.
+
+**What to do:**
+
+1. In `src/systems/backdrop.nim`, add two new parallax layers per theme:
+   - **Mid-ground silhouettes** at 0.4x scroll speed: procedurally generated rectangles of varying heights (suggesting trees, columns, or rocks) in a dark shade of the act color. Generate 6–10 shapes spread across the backdrop width.
+   - **Near-ground detail** at 0.8x scroll speed: small rect clusters (grass tufts, debris) in a slightly lighter shade. Generate 12–16 tiny clusters near the bottom of the backdrop.
+
+2. Use `chroma`'s `mix()` to derive per-act palette shades from a base act color:
+   - Act 1 (Awakening): warm amber/gold
+   - Act 2 (Belonging): soft blue/cyan
+   - Act 3 (Challenge): muted purple
+   - Act 4 (Separation): deep indigo
+   - Act 5 (Transcendence): white/prismatic
+
+3. On act boundary crossing, crossfade palette from old act color to new over 0.5s. Store a `paletteBlend: float` (0..1) and `prevActColor`, `nextActColor` in backdrop state; lerp per frame.
+
+4. Constants use PascalCase, variables use camelCase. Doc comments go inside procs with `##`.
+
+**Coding notes:**
+- Use `vmath` for position arithmetic.
+- Use `chroma` `mix()` for color blending, `darken()` / `lighten()` for shade variants.
+- Keep procedural generation deterministic by seeding from the level index so layouts are stable across reloads.
+- Prefer `const` for magic values (scroll speed ratios, shape count ranges, crossfade duration).
+
+**Files:** `src/systems/backdrop.nim`
+
+**Testing:** Play levels in Acts 1–5. Verify two additional depth layers are visible in each, each with the correct act-appropriate color. Cross an act boundary and verify the palette crossfades smoothly.
