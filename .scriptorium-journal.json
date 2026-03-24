@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0139",
+  "timestamp": "2026-03-24T00:21:23Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0007-0139.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0139-emotional-expression.md\n**Ticket ID:** 0139\n**Branch:** scriptorium/ticket-0139\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0139-emotional-expression\n**Summary:** Draw happy upward-arc eyes during level celebration. When character.celebrating is true, replaces normal sclera+pupil squares with parabolic upward-curving arcs (~60% eye width, 2px arc height, dark pupil color). Uses the same pixel-by-pixel parabolic approach already used for the celebrating mouth arc. Reverts to normal eyes when celebrating becomes false.\n",
+      "contentHash": "AAB552B3F4422598C036F086BF488BA6EC7951A4"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0139"
+}
