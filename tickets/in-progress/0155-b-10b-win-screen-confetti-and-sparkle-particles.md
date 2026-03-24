@@ -65,3 +65,41 @@ Done. Here's what I implemented:
 ```text
 `emitWinSparkle`** in `particles.nim`: Emits a single sparkle at a random screen position with gentle upward drift and negative gravity, 0.4-0.8s lifetime.\n- **`game.nim`**: Calls `emitWinConfetti()` on entering won state; updates particles and emits sparkles (~30% chance per frame) during won state.\n- **`renderer.nim`**: Renders the particle system in screen space (camX=0, camY=0) during the won state.","stop_reason":"end_turn","session_id":"f36da75e-a81c-4b32-befc-31a66c56c017","total_cost_usd":0.9678802500000001,"usage":{"input_tokens":29,"cache_creation_input_tokens":38103,"cache_read_input_tokens":1010633,"output_tokens":8971,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":38103,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":29,"outputTokens":8971,"cacheReadInputTokens":1010633,"cacheCreationInputTokens":38103,"webSearchRequests":0,"costUSD":0.9678802500000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"ee55af81-32c7-4c53-aa4e-00b2dfd7ab6e"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m14s
+
+**Review Reasoning:** Reviewing the diff against ticket B-10b requirements:
+
+**`emitWinConfetti` (particles.nim):**
+- 50 particles ✓ (within 40–60 range)
+- `x`: `rand(float(DEFAULT_WIDTH))` ✓
+- `y`: `float(DEFAULT_HEIGHT) + 5.0` ✓
+- `vx`: `rand(240.0) - 120.0` = [-120..120] ✓
+- `vy`: `-(150.0 + rand(250.0))` = [-400..-150] ✓
+- `color`: `CHAR_COLORS[rand(...)]` ✓
+- `size`: `4.0 + rand(5.0)` = [4..9] ✓
+- `life`: `3.0 + rand(1.0)` ✓
+- `fadeTime: 0.5` ✓
+- `maxLife: 4.0` ✓ (matches spec example)
+- Gravity via `gravityScale: 0.643` — follows existing pattern (existing `emitSparkle` uses `gravityScale: -0.2`), rather than adding a new field. Acceptable since the ticket says "check if particles already have gravity; if not, add a field."
+
+**`emitWinSparkle` (particles.nim):**
+- Random screen position ✓
+- Gentle upward drift (`vy: -10 to -30`) ✓
+- Negative `gravityScale: -0.1` (floats upward) ✓
+- Short life (0.4–0.8s) ✓
+- `CHAR_COLORS` ✓
+- Frame throttle (30% chance) ≈ 11 sparkles on-screen at any time, close to the ~10 target ✓
+
+**game.nim integration:**
+- `emitWinConfetti()` called in `enterWon` ✓
+- `particles.update(scaledDt)` + 30%-chance `emitWinSparkle()` in `won` update block ✓
+
+**renderer.nim:**
+- `renderParticleSystem(renderer, game.particles, 0, 0)` in `won` case ✓
+Approved. The implementation correctly fulfills all B-10b requirements: confetti burst on win screen entry with correct velocity/color/size/gravity parameters, continuous sparkle emission during the won state, and proper particle rendering in screen space.
