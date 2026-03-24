@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0070",
+  "timestamp": "2026-03-24T07:55:27Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0004-0070.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0070-narration-system-expansion.md\n**Ticket ID:** 0070\n**Branch:** scriptorium/ticket-0070\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0070-narration-system-expansion\n**Summary:** Added storyBeat game state for inter-level narrative screens. Extended Level with interLevelNarration field, added typewriter text reveal on a dark screen with \"Press Space to continue\" prompt, wired keyboard/gamepad input, added charactersMet bitmask derived from currentLevel, and set test narration on level 5 (Luca's intro). 6 files changed (+68/-3), all tests pass.\n",
+      "contentHash": "76B4AFE5DEECC2C83DDAF06ED4FC7443328FCDE1"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0070"
+}
