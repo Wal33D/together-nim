@@ -41,3 +41,5 @@ proc emitConfetti*(sys: var ParticleSystem) =
       fadeTime: 0.5,
       gravity: 180.0,
     ))
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0155-b-10b-win-screen-confetti-and-sparkle-particles
