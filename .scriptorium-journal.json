@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0179",
+  "timestamp": "2026-03-24T09:34:03Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0004-0179.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0179-menu-ui.md\n**Ticket ID:** 0179\n**Branch:** scriptorium/ticket-0179\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0179-menu-ui\n**Summary:** Removed the color-cycling glow halo and shimmer sweep from the menu title in renderMenu(). Replaced with a single dark drop shadow (rgba 0,0,0,0.25) drawn at (2,3) px offset before the white title text. The existing alpha fade-in tween is preserved. Cleaned up the three now-unused state variables (titleGlowHue, titleShimmerX, titleShimmerTimer).\n",
+      "contentHash": "208BA6BDFFF8D83B9981CFE0A0623FA1523DD5F9"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0179"
+}
