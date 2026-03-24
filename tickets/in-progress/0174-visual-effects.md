@@ -108,3 +108,8 @@ Review submitted as **request_changes**. Three issues flagged:
 3. **Alpha values below spec floor** — Acts 1, 3, 4, 5 peak below the spec's 0.15 minimum; elements are nearly invisible rather than subtly atmospheric.
 
 Wind streak speed (140–230 px/s vs spec's 50–100 px/s) was noted as a minor tuning concern.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Single-file revision with clear review feedback: crossfade fix requires adding a second element array and dual-rendering path (moderate logic), plus straightforward parameter tuning for speed/alpha values, one attempt expected.
