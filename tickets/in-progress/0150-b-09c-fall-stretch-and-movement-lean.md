@@ -19,3 +19,8 @@ The renderer draws characters using `drawWidth()`/`drawHeight()` via `drawX()`/`
 rotation*: float    # visual tilt in degrees; positive = lean right. Anchored at center-bottom.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0150-b-09c-fall-stretch-and-movement-lean
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Three-file change adding a rotation field, velocity-proportional fall stretch, movement lean with overshoot, and wall-slide compress — moderate logic but all patterns (lerp, field addition, render transform) are well-defined in the spec with existing squash/stretch infrastructure to follow.
