@@ -430,3 +430,51 @@ All 299 tests pass.
 ```text
 n- **`game.nim`** — Added `highestCompletedLevel` field, updates on level win\n- **`gamepad.nim`** — A button selects in level select, B returns to menu, D-pad navigates grid\n- **`together.nim`** — Loads `highestCompletedLevel` from save at startup\n- **`test_game.nim`** — 13 new level select tests\n- **`test_save.nim`** — 3 new `highestCompletedLevel` persistence tests\n\nAll 299 tests pass.","stop_reason":"end_turn","session_id":"4effda70-de34-4a01-a225-f58e3b3ab69f","total_cost_usd":2.2110605000000003,"usage":{"input_tokens":43,"cache_creation_input_tokens":84066,"cache_read_input_tokens":2516766,"output_tokens":17082,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":84066,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":43,"outputTokens":17082,"cacheReadInputTokens":2516766,"cacheCreationInputTokens":84066,"webSearchRequests":0,"costUSD":2.2110605000000003,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"6ef98d4e-a42f-4d9a-85e4-83b384ab64a4"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 4m9s
+
+**Review Feedback:** **Bug: D-pad navigation moves the cursor twice per press**
+
+The four `elif isDown and game.state == levelSelect` blocks added to `ButtonDpadLeft`, `ButtonDpadRight`, `ButtonDpadUp`, and `ButtonDpadDown` in `gamepad.nim` cause double movement.
+
+Here's why. The sync path in `gamepad.nim` (lines 293–311) unconditionally sets `padLeftPressed = true` after calling `handleControllerButton`:
+
+```nim
+if dpadLeftPressed != prevDpadLeft:
+  handleControllerButton(game, ButtonDpadLeft, dpadLeftPressed)  # ← moves cursor once
+  if dpadLeftPressed: padLeftPressed = true                       # ← flag still set
+  prevDpadLeft = dpadLeftPressed
+```
+
+Then in `together.nim`, the levelSelect handler reads the same flag and moves again:
+
+```nim
+if window.buttonPressed[KeyLeft] or window.buttonPressed[KeyA] or padLeftPressed:
+  game.levelSelectCol = (game.levelSelectCol - 1 + 6) mod 6      # ← moves cursor again
+```
+
+Every D-pad press navigates two cells instead of one.
+
+**The fix:** Remove the four `elif isDown and game.state == levelSelect` blocks from the D-pad button handlers in `gamepad.nim`. The `padUpPressed`/`padDownPressed`/`padLeftPressed`/`padRightPressed` flags already flow into `together.nim`'s levelSelect block (which handles all four directions correctly), so gamepad D-pad navigation works there without any changes to `gamepad.nim`. Only the A-button (`launchSelectedLevel`) and B-button (return to menu) additions belong in `gamepad.nim`.
+
+**Why the tests miss this:** Tests drive `game.levelSelectRow`/`game.levelSelectCol` directly and never simulate the full `syncGamepad` → `handleControllerButton` → `padXPressed` → `together.nim` pipeline.
+
+**Review Reasoning:** Let me examine the key files in the worktree to verify the diff is complete and correct.
+I found a double-movement bug in the gamepad D-pad handling for level select. Let me verify the code path before submitting.
+The bug is confirmed. The D-pad handlers in `gamepad.nim` both move the cursor directly (in the new `elif game.state == levelSelect` blocks) AND set `padLeftPressed`/`padRightPressed`/`padUpPressed`/`padDownPressed = true`. Then `together.nim` reads those flags and moves the cursor a second time. Net result: every D-pad press navigates two cells instead of one.
+
+The fix is simple: remove the four `elif isDown and game.state == levelSelect` blocks from `ButtonDpadLeft`, `ButtonDpadRight`, `ButtonDpadUp`, and `ButtonDpadDown` in `gamepad.nim`. The `padXPressed` flags already flow into `together.nim`'s levelSelect handler, so gamepad D-pad navigation works without those blocks — exactly as it did before the diff was applied. Only the A-button (select) and B-button (back) additions are needed in `gamepad.nim`.
+**Review: request changes.**
+
+The implementation is otherwise solid — save persistence, `highestCompletedLevel` tracking, A/B gamepad buttons, and the tests are all correct. The single issue is a double-movement bug in D-pad navigation:
+
+- `handleControllerButton` moves the cursor in the new `elif game.state == levelSelect` blocks
+- `padLeftPressed`/`padRightPressed`/`padUpPressed`/`padDownPressed` are still set unconditionally afterward
+- `together.nim`'s levelSelect handler then moves the cursor a second time via those same flags
+
+Fix: remove the four D-pad `elif game.state == levelSelect` blocks from `gamepad.nim`. The D-pad already feeds into `together.nim` via the `padXPressed` flags — those do all the work needed.
