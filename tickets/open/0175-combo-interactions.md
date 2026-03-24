@@ -137,3 +137,27 @@ Approved. All three issues from the previous review are correctly resolved, and 
 - `findComboPartner` checks riding and AABB gap <40px against the three combo pairs
 - Combo gates on cooldown, fires with 1.4× velocity multiplier, resets on level load
 - `emitComboReady` emits 2px/0.4s particles at 2/sec between valid pairs
+
+## Merge Queue Failure
+- Summary: Implemented combo interaction system across 5 files, addressing all 3 review fixes: (1) added together_save.json to .gitignore, (2) set ComboCooldownTime to 0.5s per spec, (3) pre-dimmed particle colors by 0.3x for alpha:0.3 appearance. New findComboPartner proc in physics.nim checks riding and AABB adjacency (<40px). Combo pairs defined in constants.nim. pressJump in game.nim checks for combo partner before normal jump and applies 1.4x velocity boost. Combo-ready sparkles emit at 2/sec between valid pairs.\n
+### Merge Output
+```text
+Auto-merging src/game.nim
+CONFLICT (content): Merge conflict in src/game.nim
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+## Metrics
+- wall_time_seconds: 1557
+- coding_wall_seconds: 431
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: merge_conflict
+- model: claude-opus-4-6
+- stdout_bytes: 506848
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 25m57s.
