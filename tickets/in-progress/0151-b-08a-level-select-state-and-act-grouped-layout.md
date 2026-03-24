@@ -22,3 +22,8 @@ GameState* = enum
   menu, playing, paused, levelWin, credits, actTitle, settings, levelSelect
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0151-b-08a-level-select-state-and-act-grouped-layout
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change adding a new game state and rendering a structured 5×6 grid layout in immediate-mode UI; moderate boilerplate but straightforward logic with no save integration or complex navigation (those are in B-08b/c).
