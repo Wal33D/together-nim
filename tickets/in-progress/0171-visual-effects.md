@@ -44,3 +44,5 @@ When drawing a pressure plate:
 - Step off — plate springs back smoothly (not instantly).
 - Bruno on a weight-sensitive plate — 3px depress, visually heavier.
 - Verify no visual pop at state transition edges.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0171-visual-effects
