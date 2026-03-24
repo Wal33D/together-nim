@@ -77,3 +77,8 @@ Let me check the stacking carry logic more carefully.
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was complex with 3 attempt(s) in 34m43s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Requires geometric reasoning across 5 level definitions to verify completability, stacking gating, and narration correctness in a single file, but the agent already failed 3 attempts (timeout/no-output), indicating the spatial reasoning and fix logic is more complex than a typical single-file task.
