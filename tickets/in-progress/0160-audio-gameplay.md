@@ -22,3 +22,8 @@ priority: low
 - predicted_difficulty: easy
 - predicted_duration_minutes: 10
 - reasoning: Two-file change extending existing audio synthesis patterns — adds a frequency array lookup and envelope in audio.nim, passes button index in ui.nim, with all patterns already established.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Two-file change extending existing audio synthesis patterns — adds a frequency array lookup and envelope in audio.nim, passes button index in ui.nim, with all patterns already established.
