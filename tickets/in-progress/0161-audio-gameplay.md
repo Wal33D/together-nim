@@ -66,3 +66,42 @@ Done. Here's what was implemented:
 ```text
 via pitch sweep\n- Amplitudes swell: 0.12, 0.15, 0.18, 0.22\n- Added no-op stub for non-audio builds\n- Kept the old `soundLevelComplete` case as fallback\n\n**`src/game.nim`:**\n- Replaced `playSound(soundLevelComplete)` with `playLevelCompleteFanfare(actForLevel(game.currentLevel))`\n\n**`tests/test_audio.nim`:**\n- Added test verifying the new proc is safe to call for all 5 acts without audio initialized","stop_reason":"end_turn","session_id":"87816e18-14f8-41d7-8665-9e42fa790944","total_cost_usd":0.7626399999999999,"usage":{"input_tokens":23,"cache_creation_input_tokens":37688,"cache_read_input_tokens":729550,"output_tokens":6488,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":37688,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":23,"outputTokens":6488,"cacheReadInputTokens":729550,"cacheCreationInputTokens":37688,"webSearchRequests":0,"costUSD":0.7626399999999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"7fc61aea-7d17-4628-a62d-ebb96830ffd7"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m46s
+
+**Review Feedback:** **Bug: Act 5 produces a DC-signal artefact on note 3**
+
+`constants.nim:83` defines the Act 5 palette with a zero placeholder in slot 2:
+```nim
+TonalPalette(baseFreqs: [261.6, 392.0, 0.0], name: "C open fifth")
+```
+
+`playLevelCompleteFanfare` reads `palette.baseFreqs[2]` unconditionally (audio.nim:696) and schedules `addNote(0.0, 0.0, 60, 0.18, envFlat)`. Because the triangle-wave callback advances phase by `freq / SAMPLE_RATE`, a 0 Hz frequency freezes `inst.phase` at `0.0` for the entire 60 ms window. The formula `2.0 * abs(2.0 * (0.0 - floor(0.5))) - 1.0` evaluates to `-1.0` on every sample, producing a 60 ms DC offset at amplitude 0.18 — an audible click/pop artefact. This directly fails the ticket's "Act 5 — open and triumphant" test criterion.
+
+**Fix:** Guard against a zero or near-zero fifth frequency. Two acceptable approaches:
+
+1. **Derive the fifth from the root when the slot is empty** (preferred — keeps the fanfare musically meaningful):
+   ```nim
+   let fifth = if palette.baseFreqs[2] > 1.0: palette.baseFreqs[2]
+               else: root * 1.498  # perfect fifth ratio
+   ```
+   For Act 5 this gives ≈ 392.0 Hz (G4), which is exactly the "open and triumphant" quality the ticket describes.
+
+2. **Update the Act 5 palette in `constants.nim`** to store a real value in slot 2 (e.g. `392.0 * 1.498 ≈ 587.3` Hz or repeat the G4 `392.0`), so there is no zero placeholder to trip over.
+
+Either way, add a specific test assertion for Act 5 in `tests/test_audio.nim` that verifies the proc does not emit a zero-frequency note, rather than only checking "safe to call."
+
+**Review Reasoning:** I can see a concrete bug. Let me verify the Act 5 palette definition and what happens when `baseFreqs[2]` is 0.0 in the synthesizer.
+I have everything I need to render a verdict. The implementation is solid overall, but there's a concrete bug with Act 5.
+
+**`constants.nim` line 83** shows Act 5's palette is `[261.6, 392.0, 0.0]` — the third slot is a zero placeholder because the "C open fifth" only has two meaningful frequencies. `playLevelCompleteFanfare` blindly reads `palette.baseFreqs[2]` (line 696), so `fifth = 0.0` for Act 5. The triangle wave synthesis then never advances phase (`freq / SAMPLE_RATE = 0`), locking at `rawSample = -1.0` — a DC signal at amplitude 0.18 for 60 ms. This will produce an audible pop/click artefact, directly contradicting the ticket's "open and triumphant" expectation and the stated requirement to test Act 5.
+**Review submitted: request_changes**
+
+**Core issue found:** Act 5's `TonalPalette` has `baseFreqs[2] = 0.0` (a placeholder since the open fifth only has two frequencies). The fanfare proc reads that slot unconditionally, schedules a 0 Hz triangle note, which freezes at phase 0 and outputs a constant `-1.0` sample value — a DC-signal click/pop for 60 ms. Exactly the act the ticket requires to sound "open and triumphant."
+
+**Requested fix:** Guard the fifth frequency with either a fallback derivation (`root * 1.498` gives the correct G4) or fill in the zero slot in `constants.nim`. Also asked for a tighter Act 5 test rather than just "doesn't crash."
