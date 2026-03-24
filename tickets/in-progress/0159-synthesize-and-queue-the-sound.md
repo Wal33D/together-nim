@@ -55,3 +55,31 @@ Done. Here's what was implemented across 3 files:
 ```text
 yLandingSound(fallVelocity, ability)` that skips sounds for hops under 100 px/s, then scales frequency (180–240 Hz), duration (30–50 ms), and amplitude (0.3–0.8) by intensity. Bruno gets +30% amplitude and -30 Hz; Pip gets -30% amplitude.\n- **game.nim**: Replaced the single `playSound(soundLand)` with per-character `playLandingSound` calls using the velocity and ability from the physics result.","stop_reason":"end_turn","session_id":"abb8f84f-68c4-4e7b-9c3f-ad91dd5bea46","total_cost_usd":1.3263622499999999,"usage":{"input_tokens":2309,"cache_creation_input_tokens":63301,"cache_read_input_tokens":1427872,"output_tokens":8210,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":63301,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":2309,"outputTokens":8210,"cacheReadInputTokens":1427872,"cacheCreationInputTokens":63301,"webSearchRequests":0,"costUSD":1.3263622499999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"0bf65876-ba7d-4a7f-8dd0-0e5fddc0fd02"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m9s
+
+**Review Reasoning:** Let me review the key files to verify the implementation.
+The implementation checks out:
+
+**physics.nim**: `preLandVy` was already captured before collision resolution zeroes `vy`. It's now bundled into the new `LandedCharacter` struct alongside `id` and `ability`, and added to `PhysicsResult.landedCharacters`.
+
+**audio.nim**: `playLandingSound` matches the spec exactly:
+- Threshold: `speed < 100.0` → silent ✓
+- `intensity = clamp((speed - 100.0) / 400.0, 0.0, 1.0)` ✓
+- `baseFreq = 180.0 + 60.0 * intensity` ✓
+- `durationMs = 30 + 20 * intensity` ms ✓
+- `amplitude = 0.3 + 0.5 * intensity` ✓
+- Bruno (`heavy`): `amplitude *= 1.3`, `baseFreq -= 30.0` ✓
+- Pip (`doubleJump`): `amplitude *= 0.7` ✓
+- Single decaying sine note, mutex-guarded slot allocation matching existing patterns ✓
+- No-op stub added for non-audio builds ✓
+
+**game.nim**: `playLandingSound(landed.fallVelocity, landed.ability)` is correctly placed outside the `if idx >= 0` guard (sound fires for every landing event; particles/animation only need the index). The old fixed `playSound(soundLand)` is fully replaced.
+
+The ability enum names (`heavy`, `doubleJump`) correctly map to the actual codebase values for Bruno and Pip respectively, adapting the pseudocode names from the ticket spec.
+Approved. The implementation is clean and correct.
