@@ -78,3 +78,76 @@ All tests pass, no regressions.
 
 All three cases use `newCharacter("pip")`/`newCharacter("bruno")`, `FIXED_TIMESTEP`, and the named constants from `src/constants.nim` as required. The suite name matches the ticket spec. Implementation is minimal and focused.
 Approved. All three test cases correctly implement the ticket requirements, use the specified helpers and constants, and the assertions match the expected physics behavior.
+
+## Merge Queue Success
+- Summary: Added three per-character acceleration unit tests in tests/test_physics.nim: (1) Pip and Bruno reach different terminal horizontal speeds matching their moveSpeed() values, (2) airborne acceleration is reduced by AirControlFactor vs ground rate, (3) deceleration at moveSpeed with no input decreases vx by the expected step within ±5%.\n
+### Quality Check Output
+```text
+s applied
+  [OK] deceleration
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 1192
+- coding_wall_seconds: 188
+- test_wall_seconds: 2
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 258045
+
+## Post-Analysis
+- actual_difficulty: medium
+- prediction_accuracy: underestimated
+- brief_summary: Predicted easy, actual was medium with 1 attempt(s) in 19m52s.
