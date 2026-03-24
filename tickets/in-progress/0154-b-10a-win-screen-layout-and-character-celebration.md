@@ -89,3 +89,8 @@ Review submitted as **request_changes**. Here's a summary of the issues found:
 5. **Stats have no 2-second fade-in delay** — spec says "After 2s, fade in a clean stats summary"; stats render immediately at full opacity
 
 6. **`loadSave()` called every render frame** — disk I/O in the hot render path; the save snapshot should be cached on `won` state entry
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Six well-specified, localized fixes (timing constants, a boolean flag for two-phase interaction, exit target swap, stat field change, fade-in alpha, and caching a call) concentrated in 2 files with no integration risk since the base implementation already exists.
