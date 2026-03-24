@@ -44,3 +44,41 @@ Done. Here's what was implemented:
 ```text
 ons (added \"Level Select\" at index 2, shifted Settings/Credits). Added `renderLevelSelect` proc rendering a 5-act × 6-level grid with act-colored cells, level numbers, and completion indicators.\n- **`src/systems/renderer.nim`**: Added `levelSelect` branch to `renderGame` (renders menu background).\n- **`src/together.nim`**: Added `levelSelect` case to keyboard input handler (Escape returns to menu).","stop_reason":"end_turn","session_id":"0b315335-0770-4a32-9fd2-7072da2c3eca","total_cost_usd":2.1985730000000006,"usage":{"input_tokens":66,"cache_creation_input_tokens":58566,"cache_read_input_tokens":2916911,"output_tokens":14950,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":58566,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":66,"outputTokens":14950,"cacheReadInputTokens":2916911,"cacheCreationInputTokens":58566,"webSearchRequests":0,"costUSD":2.1985730000000006,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"55096b38-efdd-4e5b-8e3c-aa5526f64e6c"}
 ```
+
+## Review
+**Review:** approved with warnings
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m59s
+
+**Warnings:** Implementation correctly covers all B-08a requirements: `levelSelect` state registered, 5-act × 6-level grid rendered with act-colored cells and completion indicators, "Level Select" button wired into the main menu (all array sizes/counts/loops updated from 4→5), and Escape returns to menu in both key handlers.
+
+**Warning — `together_save.json` committed:** This file (`{"fullscreen":false,"vsync":true,...,"levelStars":{0:[false,true,false]}}`) is a runtime test artifact that should not be in the repository. It is not covered by `.gitignore`. It should either be deleted from this branch or added to `.gitignore` (as `together_save.json`) before merging.
+
+**Minor — dark overlay alpha:** The `rgbx(0, 0, 0, 24)` overlay in `renderOverlay` is ~9% opacity, which is quite subtle for the "dark background" specified. Acceptable if the menu's Boxy background layer is already dark, but worth a visual check to confirm the level select grid is readable.
+
+No functional or structural concerns otherwise.
+
+**Review Reasoning:** Let me read the relevant source files to verify some details before finalizing my review.
+Now I have enough to make my decision. Let me review the key aspects:
+
+**Ticket requirements vs. implementation:**
+- ✅ `levelSelect` added to `GameState` enum
+- ✅ 5 act rows × 6 level cells rendered via `renderLevelSelect`
+- ✅ Act labels in theme colors on left, level cells in horizontal strip
+- ✅ "Level Select" button added to main menu at index 2 (with all counts/arrays updated: 4→5)
+- ✅ Escape returns to menu (wired in both `handleKey` and `handleKeyboardInput`)
+- ✅ Completion indicators present (`levelCompleted()` exists in `save.nim`)
+- ✅ Silky layout with dark background overlay
+
+**Issues found:**
+
+1. **`together_save.json` committed** — this is a runtime artifact from testing (`"levelStars":{0:[false,true,false]}`). It's not in `.gitignore` and shouldn't be in the repository. It will cause noise in diffs for every developer who runs the game.
+
+2. **Dark overlay is very thin** (`rgbx(0, 0, 0, 24)` = ~9% opacity). The spec says "dark background". This relies on the menu's existing Boxy background being dark enough. Functional but worth noting for readability of the grid.
+
+3. **`window: Window` parameter unused in `renderLevelSelect`** — consistent with the pattern of other render procs (which need it for hover/click detection that B-08c will add), so this is acceptable.
+
+The implementation is correct and complete for B-08a's scope. The only actionable issue is the committed save file.
+Review submitted as **approve with warnings**. The implementation correctly fulfills all B-08a requirements. The one actionable issue flagged is that `together_save.json` (a runtime test artifact) was committed and needs to be removed or gitignored before merging.
