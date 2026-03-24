@@ -80,3 +80,29 @@ The implementation covers all three ticket requirements cleanly:
 
 The area context note about "only the active character's footsteps play" is design guidance not reflected in the ticket requirements — and since non-active characters are typically stationary, it's low-risk in practice.
 Approved. All three ticket requirements are correctly implemented across the five touched files, the synthesis parameters match the spec exactly, and the tests are updated appropriately.
+
+## Merge Queue Failure
+- Summary: Add footstep sounds: footstepTimer field on Character, FootstepMinInterval/MaxInterval/SpeedThreshold constants, soundFootstep enum variant with per-character synthesis (Bruno 120Hz, Pip 400Hz, Cara 350Hz, Luca/Felix/Ivy 200-280Hz), and game loop wiring that triggers subliminal ticks when grounded and moving above threshold speed.\n
+### Merge Output
+```text
+Auto-merging src/constants.nim
+Auto-merging src/entities/character.nim
+CONFLICT (content): Merge conflict in src/entities/character.nim
+Auto-merging src/game.nim
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+## Metrics
+- wall_time_seconds: 750
+- coding_wall_seconds: 200
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: merge_conflict
+- model: claude-opus-4-6
+- stdout_bytes: 497074
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 12m30s.
