@@ -65,3 +65,35 @@ Done. Here's what was implemented across 3 files:
 ```text
 **`src/game.nim`**: Added `charFlashTimers: array[6, float]` to `Game`. At the double-jump trigger site, calls `emitDoubleJumpRing` and sets the flash timer to 0.15s. Flash timers decrement each frame.\n- **`src/systems/renderer.nim`**: Updated ring rendering to use per-ring `scaleRange`/`startAlpha`. Added white body flash overlay: full white when timer > 0.05s, lerps to transparent over the final 0.05s.","stop_reason":"end_turn","session_id":"a6620c15-188b-4482-bbb4-28dcfc60eab1","total_cost_usd":1.0755510000000001,"usage":{"input_tokens":31,"cache_creation_input_tokens":45694,"cache_read_input_tokens":1137267,"output_tokens":8847,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":45694,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":31,"outputTokens":8847,"cacheReadInputTokens":1137267,"cacheCreationInputTokens":45694,"webSearchRequests":0,"costUSD":1.0755510000000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"74e75ef7-79af-4ab7-8910-0b6b2354bfa4"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m5s
+
+**Review Reasoning:** Let me review the diff carefully against the ticket requirements.
+`CHAR_WIDTH = 24` — matches the ticket's "Pip's body width ≈ 24px" ✓
+
+**Review summary:**
+
+**`particles.nim`** — `emitDoubleJumpRing` is correctly implemented:
+- `baseW/baseH: size`, expands to `3×size` via `scaleRange: 2.0` (since `scale = 1.0 + 2.0 * progress = 3.0` at end) ✓
+- Lifetime `DoubleJumpRingLife = 0.25` ✓
+- Alpha from 0.6→0 via `startAlpha: 0.6` ✓
+- `emitSwitchRing` backward compat preserved with `scaleRange: 1.0, startAlpha: 1.0` giving identical old behavior ✓
+
+**`game.nim`** — trigger site wiring is correct:
+- `charFlashTimers: array[6, float]` added ✓
+- `CharFlashDuration = 0.15` (PascalCase) ✓
+- Both `emitDoubleJump()` and `emitDoubleJumpRing()` called at double-jump activation ✓
+- `float(CHAR_WIDTH)` references `constants.nim` constant (= 24) ✓
+- Flash timers decrement by `scaledDt`, clamped to 0 ✓
+
+**`renderer.nim`** — flash logic is correct:
+- `CharFlashFadeThreshold = 0.05` (PascalCase) ✓
+- Full white when `flashTimer > 0.05`, lerp back when `<= 0.05` ✓
+- Handles both rotated and non-rotated drawing paths ✓
+- Blend mode set/restored correctly ✓
+Approved. All three ticket requirements are correctly implemented, constants follow PascalCase conventions, Pip's color is sourced from `CHAR_COLORS` via `constants.nim`, and the `emitSwitchRing` backward compatibility is maintained.
