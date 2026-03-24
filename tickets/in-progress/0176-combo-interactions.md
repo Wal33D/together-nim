@@ -37,3 +37,8 @@ proc emitSuperBounce*(x, y: float) =
   ## Pink (#FF6B9D) and brown (#6B4423) mixed, velocity 100–200 px/s, life 0.4 s.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0176-combo-interactions
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Four-file change (physics, particles, audio, constants) but each modification is well-scoped and builds on existing infrastructure from J-01 combo framework and B-09b squash fields; audio synthesis layering adds moderate complexity but follows established patterns.
