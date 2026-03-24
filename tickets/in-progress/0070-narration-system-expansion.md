@@ -243,3 +243,8 @@ Merge with strategy ort failed.
 - predicted_difficulty: hard
 - predicted_duration_minutes: 25
 - reasoning: Well-patterned 6-file change but has failed merge queue 3 consecutive times on gamepad.nim conflict; agent must successfully rebase on current master before coding, and the repeated identical failure mode suggests high risk of a 4th failure requiring 2+ attempts.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Well-patterned 6-file change that codes correctly in one attempt (~5 min), but 3 consecutive merge-queue failures on gamepad.nim conflict make integration the dominant risk; agent must rebase on current master before coding and keep gamepad.nim changes minimal, likely requiring 2 attempts to finally clear the merge gate.
