@@ -561,3 +561,75 @@ file change:\n\n- **`src/systems/gamepad.nim`** — Added `of levelSelect: game.
 
 No `together_save.json`, no `normalizeAxis*` export change, no regressions to `audio.nim`, `particles.nim`, `camera.nim`, `physics.nim`, or `game.nim`.
 Approved. The diff is the minimal correct change needed — pause modal gains a "Levels" button side-by-side with Settings, `cyclePauseSelection` updated to 5, `activateFocusedAction` routes index 4 to `levelSelect`, and gamepad ButtonA dispatches `handleKey(KeyEnter)` on `levelSelect`. All previous review blockers are resolved.
+
+## Merge Queue Success
+- Summary: Add Levels button to pause modal and gamepad levelSelect confirm. Minimal 2-file change (18 insertions, 2 deletions): cyclePauseSelection count 4→5, activateFocusedAction paused case gets "of 4: levelSelect", Settings/Levels buttons side-by-side in pause modal, gamepad ButtonA handles levelSelect via handleKey(KeyEnter). No out-of-scope regressions.\n
+### Quality Check Output
+```text
+platform uses sinusoidal ease
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 1072
+- coding_wall_seconds: 162
+- test_wall_seconds: 19
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 464236
+
+## Post-Analysis
+- actual_difficulty: medium
+- prediction_accuracy: accurate
+- brief_summary: Predicted medium, actual was medium with 1 attempt(s) in 17m52s.
