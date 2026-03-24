@@ -92,3 +92,8 @@ The `launchSelectedLevel` proc only does a bounds check (`levelIdx < 0 or levelI
 
 The fix needs to: (1) check whether the target level is locked based on save data before launching, and (2) trigger a brief visual flash (e.g., a short-lived red/white overlay on the cell, or a screen flash) and play a rejection sound when the player tries to launch a locked level.
 Submitted a **request_changes** review. The single blocking issue is the missing locked-level rejection: the implementation never checks save data before launching, and there is no rejection flash or sound when the player attempts to select a locked cell — both explicitly required by the ticket spec and testing checklist.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 13
+- reasoning: Arrow key navigation is simple modular arithmetic on existing cursor vars, level launch uses existing transition infrastructure, and locked-level rejection (the part missed in attempt 1) requires a straightforward save-data check plus a timer-driven flash — all confined to three files with clear patterns, likely one clean attempt.
