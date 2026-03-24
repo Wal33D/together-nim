@@ -32,3 +32,5 @@ priority: medium
        amplitude *= 0.7
      else: discard
      # synthesize and queue the sound
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0159-synthesize-and-queue-the-sound
