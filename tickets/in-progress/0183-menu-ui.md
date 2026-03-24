@@ -36,3 +36,8 @@ In `src/systems/ui.nim`, inside `renderMenu()`, after rendering the "Continue" b
 **Files:** `src/systems/ui.nim`, `src/systems/save.nim`
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0183-menu-ui
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Single-file rendering addition in ui.nim's renderMenu() using existing tween pool and save system infrastructure; straightforward loop over 30 level squares with positioning math and three visual states, one attempt expected.
