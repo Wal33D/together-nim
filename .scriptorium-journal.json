@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0167",
+  "timestamp": "2026-03-24T08:35:33Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0014-0167.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0167-visual-effects.md\n**Ticket ID:** 0167\n**Branch:** scriptorium/ticket-0167\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0167-visual-effects\n**Summary:** Multi-shake system with 4-slot additive blending, plus landing (velocity-scaled 3px/0.15s), hazard contact (4px/0.15s + red flash), death (6px/0.25s tuned), and button rumble (1px/0.08s) presets. Added hazardCharacters to PhysicsResult for distinct spike-contact detection. All tests pass.\n",
+      "contentHash": "728DD94FAAEC386D1C27AAE227CC4E06820072FE"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0167"
+}
