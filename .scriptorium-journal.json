@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0118",
+  "timestamp": "2026-03-24T00:13:55Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0003-0118.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0118-audio-gameplay.md\n**Ticket ID:** 0118\n**Branch:** scriptorium/ticket-0118\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0118-audio-gameplay\n**Summary:** Added \"level moving platform presence\" test suite to tests/test_level.nim asserting that levels 13, 14, and 15 each contain at least one moving platform, preventing accidental removal.\n",
+      "contentHash": "68E91B6D6331D534553AFD5153D22005A3257F08"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0118"
+}
