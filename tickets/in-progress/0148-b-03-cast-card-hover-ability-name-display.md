@@ -20,3 +20,8 @@ Replace:
 discard gift
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0148-b-03-cast-card-hover-ability-name-display
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in ui.nim: remove `discard gift` and add one text render call for the ability name alongside the existing hover quote rendering, with all infrastructure already in place.
