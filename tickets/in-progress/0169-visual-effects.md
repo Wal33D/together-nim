@@ -42,3 +42,5 @@ Also set `pipFlashTimer` to trigger the body flash.
 **Files:** `src/systems/particles.nim`, `src/systems/renderer.nim`, `src/game.nim`
 
 **Testing:** Play as Pip, double-jump mid-air. Verify: expanding pink ring at feet + particle burst (from C-03) + brief white body flash. No ring or flash on ground jump.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0169-visual-effects
