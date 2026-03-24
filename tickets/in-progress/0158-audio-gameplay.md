@@ -39,3 +39,42 @@ Done. Here's what was implemented:
 ```text
 , Bruno a deep low thump, Cara a sharp quick whistle, Felix a springy two-note boing, and Ivy a gentle ascending tone. Added `CharJumpSounds` constant array for index-based lookup.\n- **`src/game.nim`**: Both `playSound(soundJump)` call sites now use `playSound(CharJumpSounds[game.activeCharacterIndex])`.\n- **`tests/test_audio.nim`**: Updated enum count check and added per-character jump sound safety test.","stop_reason":"end_turn","session_id":"34dcb0e2-9e06-451b-8a45-ddcae13101cc","total_cost_usd":0.8312710000000001,"usage":{"input_tokens":27,"cache_creation_input_tokens":37222,"cache_read_input_tokens":894047,"output_tokens":6059,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":37222,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":27,"outputTokens":6059,"cacheReadInputTokens":894047,"cacheCreationInputTokens":37222,"webSearchRequests":0,"costUSD":0.8312710000000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"57c9737e-621c-4e12-af6a-354c5d733600"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m38s
+
+**Review Feedback:** The per-character dispatch and enum additions are correct, but there are four issues to fix:
+
+**1. Missing: Pip's double-jump pitched-up sound (explicit ticket requirement)**
+The ticket states: "Pip's double-jump: same sound but pitched up 20% (multiply frequency by 1.2)". This is entirely absent. The existing codebase already has the detection pattern — `emitJumpParticles` checks `c.ability == doubleJump and c.jumpCount >= 2`. The `playSound` call sites in `game.nim` should do the same check and dispatch to a `soundJumpPipDouble` variant (or similar). Add the new `SoundKind` variant, its synthesis case with frequencies multiplied by 1.2 relative to `soundJumpPip`, and update the two call sites in `game.nim` to branch on whether this is Pip's second jump.
+
+**2. Bruno's sweep direction is inverted**
+The ticket specifies "deep thud — 150Hz base, 40ms, slight downward sweep." The implementation uses `addNote(140, 200, 100, 0.45, envDecay)` which sweeps upward (140→200Hz). A "thud" should have a higher initial attack that drops — change to a downward sweep (e.g. `addNote(200, 140, ...)`) to match the intended heavy, weighty quality.
+
+**3. Ivy's octave harmonic is missing**
+The ticket explicitly calls out "440Hz with harmonic at 880Hz (octave), 45ms, soft decay. Elegant." — the dual-oscillator approach is what creates the "gentle bell" quality and is a specific design feature. The implementation only has `addNote(400, 550, 90, 0.25, envRampUp)` with no second harmonic. Add a second `addNote` at the octave (880Hz range) with lower amplitude and `envDecay`.
+
+**4. Felix's flat envelope is not implemented**
+The ticket specifies "mellow tone — 300Hz, 35ms, flat envelope. Unhurried." The implementation uses a two-note wobble sweep (350→500 then 500→450) which contradicts both the flat envelope and the mellow/patient personality. Change to a single short note at ~300Hz with a flat envelope and short duration.
+
+**Review Reasoning:**  in synthesis (high for Pip, airy for Luca, heavy for Bruno, etc.) ✓
+
+**Issues:**
+
+1. **Missing — Pip's double-jump pitched-up sound (explicit ticket requirement):** The ticket states: *"Pip's double-jump: same sound but pitched up 20% (multiply frequency by 1.2)"*. The existing codebase already has the pattern to detect this — `emitJumpParticles` checks `c.ability == doubleJump and c.jumpCount >= 2`. The `playSound` call sites could do the same and dispatch to a `soundJumpPipDouble` variant (or equivalent). This is entirely absent.
+
+2. **Bruno's sweep direction is inverted:** The ticket specifies "deep thud — 150Hz base, 40ms, **slight downward sweep**". The implementation uses `addNote(140, 200, 100, ...)` — an upward sweep (140→200Hz). The frequency should sweep downward for a "thud" (higher initial attack, lower resonance tail).
+
+3. **Ivy's octave harmonic is missing:** The ticket explicitly specifies "**440Hz with harmonic at 880Hz (octave)**, 45ms, soft decay. Elegant." — the dual-oscillator approach is what creates the "gentle bell" quality. The implementation only has a single `addNote(400, 550, 90, ...)`.
+
+4. **Felix deviates from flat-envelope spec:** The ticket says "mellow tone — 300Hz, 35ms, **flat envelope**. Unhurried." The implementation uses a two-note wobble sweep, which contradicts the described personality.
+Review submitted as **request_changes**. The four issues flagged:
+
+1. **Pip double-jump sound missing** — the ticket explicitly requires a second variant pitched up 20%, and the existing `emitJumpParticles` already shows the detection pattern (`c.ability == doubleJump and c.jumpCount >= 2`).
+2. **Bruno sweep inverted** — should be downward (thud = high attack dropping low), not 140→200Hz upward.
+3. **Ivy octave harmonic absent** — the dual-oscillator "gentle bell" quality was the specific design call in the spec.
+4. **Felix flat envelope not implemented** — the spec says mellow/flat, the agent produced a wobble sweep.
