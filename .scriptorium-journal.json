@@ -1,0 +1,40 @@
+{
+  "operation": "assign 0118-audio-gameplay, 0144-0138-silence-character-oscillators-during-death-and-respawn, 0146-b-02-title-glow-halo-and-shimmer-sweep-rendering",
+  "timestamp": "2026-03-24T00:12:52Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0118-audio-gameplay.md",
+      "destination": "tickets/in-progress/0118-audio-gameplay.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0118-audio-gameplay.md",
+      "content": "---\nid: \"0118\"\ntitle: \"Assert moving platforms present in Act 3–5 levels\"\nfilename: \"0118-moving-platforms-in-acts-3-5.md\"\nstatus: ready\npriority: low\narea: audio-gameplay\n---\n\n**Area:** audio-gameplay\n\n## Context\n\nThe D-04 area note says moving platforms are \"introduced in Act 3, levels 13+.\" There is no automated assertion that levels 13, 14, and 15 each contain at least one moving platform — making it easy for an edit to accidentally strip them. The existing physics tests cover platform *behaviour*; this ticket covers level *data* correctness.\n\n## What to do\n\nIn `tests/test_level.nim` (create the file if it does not exist, adding `--path:\"../src\"` to `tests/config.nims` if not already present), add a suite `\"level moving platform presence\"`:\n\n```nim\nimport unittest\nimport \"../src/systems/levels\"\n\nsuite \"level moving platform presence\":\n  test \"level 13 has at least one moving platform\":\n    check level13.movingPlatforms.len >= 1\n\n  test \"level 14 has at least one moving platform\":\n    check level14.movingPlatforms.len >= 1\n\n  test \"level 15 has at least one moving platform\":\n    check level15.movingPlatforms.len >= 1\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0118-audio-gameplay\n",
+      "contentHash": "B5399791F573EA6CAFFB22545B3C1EE2D8AFC9ED"
+    },
+    {
+      "action": "move",
+      "source": "tickets/open/0144-0138-silence-character-oscillators-during-death-and-respawn.md",
+      "destination": "tickets/in-progress/0144-0138-silence-character-oscillators-during-death-and-respawn.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0144-0138-silence-character-oscillators-during-death-and-respawn.md",
+      "content": "---\nid: \"0138\"\ntitle: \"Silence character oscillators during death and respawn\"\nfilename: \"0138-oscillator-silence-on-death.md\"\narea: limbic-resonance\npriority: medium\nstatus: ready\n---\n\n# 0138 · Silence character oscillators during death and respawn\n\n**Area:** limbic-resonance\n**Priority:** medium\n\n## Problem\n\nWhen a character is dying or respawning, `game.nim` skips that character in the proximity distance loop (lines ~897-898), leaving `minDists[i]` at the sentinel value `1e9`. `setCharacterDistance(i, 1e9)` is still called, which places the oscillator in the \"far away / alone\" branch: it plays an intermittent faint tone at 0.03 amplitude on the on/off duty cycle. Dead characters should be silent — a voice that goes quiet on death and returns on rebirth.\n\n## What to do\n\n**In `src/systems/audio.nim`:**\n\nAdd a new exported proc `setCharacterActive*(charIdx: int, active: bool)`:\n```nim\nproc setCharacterActive*(charIdx: int, active: bool) =\n  ## Immediately mute a character oscillator when inactive (dying/respawning).\n  if not gAudioOpen: return\n  if charIdx < 0 or charIdx > 5: return\n  discard pthread_mutex_lock(addr gAudioMutex)\n  if not active:\n    gCharOscillators[charIdx].targetAmp = 0.0\n  discard pthread_mutex_unlock(addr gAudioMutex)\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0144-0138-silence-character-oscillators-during-death-and-respawn\n",
+      "contentHash": "2C168690E7EA008819EADAADC7A01E44C1EC129F"
+    },
+    {
+      "action": "move",
+      "source": "tickets/open/0146-b-02-title-glow-halo-and-shimmer-sweep-rendering.md",
+      "destination": "tickets/in-progress/0146-b-02-title-glow-halo-and-shimmer-sweep-rendering.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0146-b-02-title-glow-halo-and-shimmer-sweep-rendering.md",
+      "content": "**Filename:** 0138-title-glow-shimmer-rendering.md\n\n# B-02 · Title glow halo and shimmer sweep rendering\n\n**Area:** menu-ui\n**Priority:** Critical\n\n## Background\n\n`src/systems/ui.nim` already tracks the state needed for title visual effects: `titleGlowHue` (updated every frame via `game.elapsedTime / 8.0`) and `titleShimmerX` / `titleShimmerTimer` (shimmer sweeps every 4.5s, tracking a 0–1 progress value across the title width). However, the comment at line 785 explicitly says \"Title text — clean white on dark panel, no glow/shimmer\" — neither effect is actually rendered. The title fade-in tween is also 0.4s but the spec calls for 0.6s.\n\n## What to do\n\n### 1. Extend title fade-in to 0.6s\n\nIn `triggerMenuEntrance()`, change the title tween duration from `0.4` to `0.6`:\n\n```nim\ndiscard startTween(menuTweenPool, 0.0, 1.0, 0.6, easeOutCubic,\n  proc(v: float) = menuTitleAlpha = v)\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0146-b-02-title-glow-halo-and-shimmer-sweep-rendering\n",
+      "contentHash": "87FBBB762C8C79299E1CD45609058EA3EC03C083"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0118-audio-gameplay, 0144-0138-silence-character-oscillators-during-death-and-respawn, 0146-b-02-title-glow-halo-and-shimmer-sweep-rendering"
+}
