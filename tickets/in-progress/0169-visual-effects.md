@@ -123,3 +123,8 @@ Automatic merge failed; fix conflicts and then commit the result.
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 14m53s.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Three-file change following established patterns (ring particle reuses emitSwitchRing, flash is timer/lerp), but extending RingParticle with new fields requires backward-compat care and game.nim is a high-contention file with merge conflict risk.
