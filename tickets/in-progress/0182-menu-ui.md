@@ -56,3 +56,28 @@ Done. Here's a summary of the changes to `src/systems/ui.nim`:
 ```text
 dering** — fill changed to `rgbx(40, 40, 40, 200)`, removed the small color square, centered \"?\" in dim gray (`rgbx(120, 120, 120, 255)`)\n- **Breathing & idle animations** — disabled for locked cards (added `or locked` checks)\n- **`cycleMenuSpotlight`** — skips locked characters when navigating with keyboard\n- **Hero panel** — shows \"?\" instead of character name/details when spotlight is on a locked card","stop_reason":"end_turn","session_id":"409d1698-aa3d-453b-ba84-9c7b8516c0ce","total_cost_usd":1.00396175,"usage":{"input_tokens":1119,"cache_creation_input_tokens":45199,"cache_read_input_tokens":953846,"output_tokens":9558,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":45199,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":1119,"outputTokens":9558,"cacheReadInputTokens":953846,"cacheCreationInputTokens":45199,"webSearchRequests":0,"costUSD":1.00396175,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"95311775-8620-4fb5-b8b1-b27ea08e8322"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m4s
+
+**Review Reasoning:** Let me review the diff against the ticket requirements.
+The `noteHot("cast_" & name)` call at line 730 comes after the early `return` at line 713, confirming mouse hover is properly skipped for locked cards.
+
+**Review summary:**
+
+| Requirement | Status |
+|---|---|
+| `isCharLocked` uses `levelCompleted()` (fresh save shows all locked) | ✓ |
+| Locked fill `rgba(40,40,40,200)` | ✓ `rgbx(40,40,40,200)` |
+| Centered "?" in dim gray | ✓ `rgbx(120,120,120,255)` |
+| No breathing animation for locked | ✓ `if selected or locked: 1.0` |
+| No idle animation for locked | ✓ `if selected or locked: 0.0` |
+| Skip locked in keyboard nav | ✓ loop in `cycleMenuSpotlight` |
+| Skip locked in mouse hover | ✓ early `return` before `noteHot` call |
+| Hero panel shows "?" for locked spotlight | ✓ `spotlightLocked` branch |
+| Unlocked card treatment unchanged | ✓ only additive guards |
+Approved. The implementation cleanly satisfies all ticket requirements with minimal, focused changes.
