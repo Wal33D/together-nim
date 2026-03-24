@@ -33,3 +33,8 @@ In `src/systems/ui.nim`, inside the character ribbon rendering section of `rende
 **Files:** `src/systems/ui.nim`, `src/systems/save.nim`
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0182-menu-ui
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change (ui.nim and save.nim) with straightforward conditional rendering logic and a small helper function, but requires careful integration with existing menu ribbon rendering and save data flow.
