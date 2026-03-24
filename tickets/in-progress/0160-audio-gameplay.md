@@ -154,3 +154,31 @@ Done. Changes:
 ```text
 playMenuHoverNote*(buttonIndex: int)` proc with 3-stage envelope — 5ms `envRampUp` attack, 80ms `envFlat` sustain, 40ms `envDecay` — at amplitude 0.15. Stub added for non-audio builds.\n- **`src/systems/ui.nim`**: Replaced all 5 `playSound(soundMenuHover)` calls with `playMenuHoverNote(index)` in `cycleMenuSpotlight`, `cycleMenuCursor`, `cyclePauseSelection`, `cycleSettingsCursor`, and the settings mouse-hover handler.","stop_reason":"end_turn","session_id":"c782cfb3-c738-4a7c-872b-1cbef2018553","total_cost_usd":0.61335625,"usage":{"input_tokens":20,"cache_creation_input_tokens":32695,"cache_read_input_tokens":577825,"output_tokens":4800,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":32695,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":20,"outputTokens":4800,"cacheReadInputTokens":577825,"cacheCreationInputTokens":32695,"webSearchRequests":0,"costUSD":0.61335625,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"371d2d28-9ff5-4b23-a446-f71886aae715"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 29s
+
+**Review Reasoning:** Checking the diff against ticket requirements:
+
+**audio.nim:**
+- `MenuHoverFreqs* = [261.6, 329.6, 392.0, 440.0, 523.3]` ✅
+- `playMenuHoverNote*(buttonIndex: int)` with `clamp` guard ✅
+- 3-stage envelope: 5ms `envRampUp` → 80ms `envFlat` → 40ms `envDecay` ✅
+- Amplitude 0.15 on all three segments ✅
+- `wfSine` waveform (default) ✅
+- `totalSamples` correctly summed ✅
+- Non-audio stub ✅
+
+**ui.nim:**
+- All 5 call sites replaced: `cycleMenuSpotlight`, `cycleMenuCursor`, `cyclePauseSelection`, `cycleSettingsCursor`, settings mouse-hover ✅
+
+**Previous review blockers:**
+- Stray binary `src/systems/audio` — not present in this diff ✅
+- Stray `together_save.json` — not present in this diff ✅
+
+All ticket requirements are met and prior blockers are resolved.
+Approved. The implementation is complete and correct — frequency array matches spec, 3-stage envelope (attack/sustain/decay) at amplitude 0.15, all 5 call sites wired, no stray files.
