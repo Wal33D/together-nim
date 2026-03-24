@@ -28,3 +28,5 @@ priority: low
      FootstepMinInterval = 0.20   # seconds between steps at full speed
      FootstepMaxInterval = 0.30   # seconds between steps at low speed
      FootstepSpeedThreshold = 50.0  # px/s minimum to produce sound
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0163-audio-gameplay
