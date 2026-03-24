@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0166",
+  "timestamp": "2026-03-24T06:38:05Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0003-0166.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0166-visual-effects.md\n**Ticket ID:** 0166\n**Branch:** scriptorium/ticket-0166\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0166-visual-effects\n**Summary:** Restructured backdrop palette crossfade state into a PaletteState object with paletteBlend/prevActColor/nextActColor fields. Reduced crossfade duration to 0.5s. Adjusted mid-ground silhouette count to 6-10 and near-ground cluster count to 12-16. Extracted scroll speeds and shape counts into named PascalCase constants.\n",
+      "contentHash": "A42FCAA953159B4531CBD8E094C09F4BCFAB3F85"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0166"
+}
