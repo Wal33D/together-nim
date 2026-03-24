@@ -68,3 +68,12 @@ No changes needed in `physics.nim` — landing detection already fires for all 6
 ```text
 10°/0.28s)\n  - Downward arc emission with 40-80 px/s velocity, gravity-affected\n\n**`src/game.nim`**\n- Updated `emitLandingParticles` signature to accept `ability` and `fallSpeed`\n- Updated call site to pass `landed.ability` and `landed.fallVelocity` from the physics result\n\nNo changes needed in `physics.nim` — landing detection already fires for all 6 characters without any character-type guard.","stop_reason":"end_turn","session_id":"74b02f12-a242-4309-8595-862d331ea468","total_cost_usd":1.0006412500000001,"usage":{"input_tokens":25,"cache_creation_input_tokens":46251,"cache_read_input_tokens":843945,"output_tokens":11579,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":46251,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":25,"outputTokens":11579,"cacheReadInputTokens":843945,"cacheCreationInputTokens":46251,"webSearchRequests":0,"costUSD":1.0006412500000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"c22384bf-7173-4a4f-8be2-697f688b5aca"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 137
+- Wall Time: 3m17s
+
+**Review Reasoning:** Let me read the relevant files to do a thorough review.
