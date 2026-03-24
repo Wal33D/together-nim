@@ -17,3 +17,5 @@ The renderer draws characters using `drawWidth()`/`drawHeight()` via `drawX()`/`
 
 ```nim
 rotation*: float    # visual tilt in degrees; positive = lean right. Anchored at center-bottom.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0150-b-09c-fall-stretch-and-movement-lean
