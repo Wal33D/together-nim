@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0155-b-10b-win-screen-confetti-and-sparkle-particles",
+  "timestamp": "2026-03-24T02:09:50Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0155-b-10b-win-screen-confetti-and-sparkle-particles.md",
+      "destination": "tickets/in-progress/0155-b-10b-win-screen-confetti-and-sparkle-particles.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0155-b-10b-win-screen-confetti-and-sparkle-particles.md",
+      "content": "**Filename:** 0147-win-confetti-particles.md\n\n# B-10b · Win screen confetti and sparkle particles\n\n**Area:** menu-ui\n**Priority:** Medium\n**Depends:** 0146\n\n## Background\n\nTicket 0146 creates the `won` game state and the static win screen. This ticket adds the particle effects: an initial confetti burst on state entry followed by a continuous gentle sparkle layer. The particle system is `src/systems/particles.nim` which has `ParticleSystem` with `emitXxx` procs. Study the existing emitters (e.g. `emitCompletion`, `emitSparkle`) for the pattern to follow.\n\n## What to do\n\n### 1. Add `emitConfetti` to `src/systems/particles.nim`\n\nEmit 40–60 particles in a burst upward from the bottom of the screen, spread horizontally. Each particle:\n- Random `x` across the screen width, `y` just below the bottom edge\n- `vx`: random in `[-120..120]` px/s\n- `vy`: random in `[-400..-150]` px/s (upward)\n- Color: randomly chosen from all 6 `CHAR_COLORS`\n- `size`: random in `[4..9]`\n- `life`: `3.0 + rand(1.0)` seconds\n- `fadeTime`: `0.5` (fade in quickly, then the particle fades as life runs out using the existing life-ratio alpha)\n- Gravity applied each frame in `update()` — check if particles already have gravity; if not, add a `gravity: float` field and apply `p.vy += p.gravity * dt` in the update loop. Set confetti particle gravity to `~180.0` so they arc and fall naturally.\n\n```nim\nproc emitConfetti*(sys: var ParticleSystem) =\n  ## Burst 50 confetti particles upward from bottom of screen for the win celebration.\n  for _ in 0 ..< 50:\n    let color = CHAR_COLORS[rand(CHAR_COLORS.len - 1)]\n    sys.particles.add(Particle(\n      x: rand(float(DEFAULT_WIDTH)),\n      y: float(DEFAULT_HEIGHT) + 5.0,\n      vx: (rand(240.0) - 120.0),\n      vy: -(150.0 + rand(250.0)),\n      color: color,\n      size: 4.0 + rand(5.0),\n      life: 3.0 + rand(1.0),\n      maxLife: 4.0,\n      fadeTime: 0.5,\n      gravity: 180.0,\n    ))\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0155-b-10b-win-screen-confetti-and-sparkle-particles\n",
+      "contentHash": "BEE6985C03F962087DDE101622E517AE8B9CB5C9"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0155-b-10b-win-screen-confetti-and-sparkle-particles"
+}
