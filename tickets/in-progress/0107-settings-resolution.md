@@ -270,3 +270,24 @@ Done. Changes across 4 files:
 ```text
 , full settings state handling in `handleControllerButton`, extended `applyControllerSnapshot`/`pollControllerInput` for up/down params\n- **`src/together.nim`** — Drains `pendingSettingsApply` after `pollControllerInput` via `applySettingsChange`\n- **`tests/test_gamepad.nim`** — 10 new tests for settings cursor movement, wrapping, back actions, preset cycling, and pending apply. All 27 tests pass.","stop_reason":"end_turn","session_id":"8c8ae981-a628-4f92-b481-7d6f9569eceb","total_cost_usd":1.7436172500000005,"usage":{"input_tokens":44,"cache_creation_input_tokens":63553,"cache_read_input_tokens":1968582,"output_tokens":14476,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":63553,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":44,"outputTokens":14476,"cacheReadInputTokens":1968582,"cacheCreationInputTokens":63553,"webSearchRequests":0,"costUSD":1.7436172500000005,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"4372e1fd-dd52-4155-b06b-c1d4af10e89b"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m36s
+
+**Review Reasoning:**  design is correct: for cursors 1 and 2 (fullscreen/vsync), `applySettingsChange` handles the boolean toggle internally — so the gamepad code correctly sets `pendingSettingsApply = true` without pre-flipping the bool. The settings screen has exactly 5 rows (0=Window Size, 1=Fullscreen, 2=VSync, 3=Volume, 4=Back), making `SettingsCount = 5` correct.
+
+Key findings:
+- **D-pad up/down HID hatswitch mapping** is correct (up=7/0/1 = NW/N/NE, down=3/4/5 = SE/S/SW) and mirrors the existing left/right pattern
+- **All state variables** (`hidDpadUp/Down`, `dpadUpHeld/Down`, `prevDpadUp/Down`) are added and properly reset in `resetControllerState()`
+- **ButtonA behavior** on cursors 0–2 sets `pendingSettingsApply = true`, which defers to `applySettingsChange` — same as `KeyEnter/KeySpace` on keyboard
+- **D-pad left/right on cursors 1/2**: correctly sets the pending flag only; `applySettingsChange` does the toggle — confirmed by reading `together.nim:124` (`game.fullscreenEnabled = not game.fullscreenEnabled`) and `together.nim:130` (`game.vsyncEnabled = not game.vsyncEnabled`)
+- **D-pad left/right on cursor 0**: cycles the preset index first, then sets pending — correct
+- **Volume control via cursor 3**: mirrors `adjustVolume` in `together.nim`; `VolumeStep = 0.1` is duplicated in both files but is inconsequential
+- **`applyControllerSnapshot` signature** extended correctly; all existing test call sites updated
+- **10 new tests** cover cursor movement, wrapping, back actions (B/Start/A-on-row-4), preset cycling, and pending apply
+- `pendingSettingsApply` is drained in the game loop immediately after `pollControllerInput` — correct placement
+Approved. The implementation correctly adds full gamepad navigation to the settings screen across all four files. The design is clean, follows existing patterns precisely, and handles all edge cases correctly — including the deferred `pendingSettingsApply` flag for window-dependent operations and the cursor-wrapping arithmetic.
