@@ -28,3 +28,5 @@ Add a combo interaction framework to `src/systems/physics.nim` that detects vali
 ```nim
 proc emitComboReady*(x, y: float; color1, color2: chroma.Color) =
   ## Emit a single small sparkle particle at (x, y) alternating between color1 and color2.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0175-combo-interactions
