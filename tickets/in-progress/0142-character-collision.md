@@ -31,3 +31,5 @@ Do not restructure the entire level — only add the one platform + relocate Pip
 - Narration displays correctly.
 
 **Files:** `src/systems/levels.nim`
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0142-character-collision
