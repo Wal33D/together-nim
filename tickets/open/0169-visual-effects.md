@@ -97,3 +97,29 @@ Done. Here's what was implemented across 3 files:
 - Handles both rotated and non-rotated drawing paths ✓
 - Blend mode set/restored correctly ✓
 Approved. All three ticket requirements are correctly implemented, constants follow PascalCase conventions, Pip's color is sourced from `CHAR_COLORS` via `constants.nim`, and the `emitSwitchRing` backward compatibility is maintained.
+
+## Merge Queue Failure
+- Summary: Add expanding ring particle and white body flash on Pip's double-jump. New emitDoubleJumpRing proc creates a ring expanding from body width to 3x over 0.25s with alpha fading from 0.6→0. Per-character charFlashTimers array drives a white overlay (full white for 0.1s, lerp back over 0.05s). Both effects fire alongside the existing emitDoubleJump burst at the double-jump trigger site in game.nim. Extended RingParticle with scaleRange and startAlpha fields to support both switch ring and double-jump ring rendering.\n
+### Merge Output
+```text
+Auto-merging src/game.nim
+CONFLICT (content): Merge conflict in src/game.nim
+Auto-merging src/systems/particles.nim
+Auto-merging src/systems/renderer.nim
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+## Metrics
+- wall_time_seconds: 893
+- coding_wall_seconds: 227
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: merge_conflict
+- model: claude-opus-4-6
+- stdout_bytes: 481031
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 14m53s.
