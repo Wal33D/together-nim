@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0141",
+  "timestamp": "2026-03-24T00:15:51Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0004-0141.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0141-character-collision.md\n**Ticket ID:** 0141\n**Branch:** scriptorium/ticket-0141\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0141-character-collision\n**Summary:** Introduce stacking mechanic in level 17 \"Trust Fall\": raised Pip's exit platform to y:250 (unreachable by solo double-jump, requires stacking on Bruno), removed intermediate stepping stone, repositioned door to block ground passage until button is pressed, and increased star challenge time target from 80s to 95s for coordination overhead. Bruno's exit remains ground-level accessible. Button/door mechanic unchanged.\n",
+      "contentHash": "6A1E30312AAB250253ADD56A617321A9B61B5AC1"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0141"
+}
