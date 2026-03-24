@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0178-combo-interactions",
+  "timestamp": "2026-03-24T10:01:24Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0178-combo-interactions.md",
+      "destination": "tickets/in-progress/0178-combo-interactions.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0178-combo-interactions.md",
+      "content": "---\nid: \"0178\"\ntitle: \"Felix-Ivy graceful landing combo\"\npriority: medium\nstatus: open\narea: combo-interactions\ndepends: [\"0175\"]\n---\n\n**Area:** combo-interactions\n**Depends:** 0175\n\n## Summary\n\nWhen Felix and Ivy land within 0.15 s of each other, both receive a 0.5 s invulnerability window. A golden ring expands from their midpoint, both glows intensify, and a harmonic chime sounds.\n\n## What to do\n\n### Character fields (`src/entities/character.nim`)\n\nAdd two new fields to `Character`:\n\n```nim\ninvulnTimer*:    float  # seconds remaining of invulnerability; 0 = vulnerable\nlastLandingTime*: float # game.elapsedTime when this character last landed\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0178-combo-interactions\n",
+      "contentHash": "09343C802D7434C5495A2C889607D5D207623C24"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0178-combo-interactions"
+}
