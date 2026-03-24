@@ -20,3 +20,8 @@ discard startTween(menuTweenPool, 0.0, 1.0, 0.6, easeOutCubic,
   proc(v: float) = menuTitleAlpha = v)
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0146-b-02-title-glow-halo-and-shimmer-sweep-rendering
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: State tracking for glow hue and shimmer position already exists; work is adding rendering code (glow halo with color cycling, shimmer sweep highlight) in ui.nim plus the trivial tween duration tweak — moderate Pixie/Boxy rendering complexity in a single file, likely one attempt.
