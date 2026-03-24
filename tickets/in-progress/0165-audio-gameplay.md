@@ -32,3 +32,8 @@ priority: medium
      DeathDecayMs     = 100
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0165-audio-gameplay
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Two-file change adding procedural synthesis logic (detuned oscillators, pitch sweep, noise layer) to an existing soundDeath case, following established audio patterns — moderate DSP complexity but well-scoped, one attempt expected.
