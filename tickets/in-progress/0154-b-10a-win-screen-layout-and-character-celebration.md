@@ -269,3 +269,8 @@ if game.wonThankYouShown:
 **Review Reasoning:** Let me examine the critical rendering logic before submitting.
 The bug is confirmed. On line 1374 we're already inside `if game.wonThankYouShown:`, so the inner ternary on line 1376 (`if game.wonThankYouShown: 1.0 else: 0.0`) is always `1.0`, making `max(thankAlpha, 1.0)` always `1.0` and `ta` always 255. The fade-in is completely non-functional — the text pops to full opacity instantly in all cases.
 **Changes requested.** The implementation is otherwise correct — all six issues from the prior review were addressed, the test failure is fixed, and the core state machine is sound. One remaining bug: the `max(thankAlpha, 1.0)` expression on line 1376 nullifies the fade since the surrounding `if game.wonThankYouShown:` guard makes the inner ternary a constant `1.0`. The fix (shown in the feedback) is a 3-line change.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single alpha calculation fix in one file (ui.nim) — a 3-line change to distinguish key-press vs timer-triggered thank-you fade-in, with no integration risk and the exact fix already provided in the review feedback.
