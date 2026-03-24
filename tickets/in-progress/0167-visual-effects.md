@@ -104,3 +104,8 @@ Review submitted as **request_changes**. Key issues found:
 4. **Death shake duration off** — 0.4s vs spec's 0.25s.
 
 5. **Landing shake bypasses `screenEffects`** — Minor inconsistency in call path vs other shakes.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Architectural refactor of single-shake to multi-shake array across 4 files, plus wiring 3 new trigger points (landing, hazard, button) through game/physics integration boundaries — likely needs 2 attempts due to cross-module coordination and red flash overlay addition.
