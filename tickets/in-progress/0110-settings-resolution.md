@@ -67,3 +67,5 @@ if controllerConnected:
       ui.activateFocusedAction(g)
   else:
     discard
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0110-settings-resolution
