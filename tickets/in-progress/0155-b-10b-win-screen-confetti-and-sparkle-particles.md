@@ -43,3 +43,8 @@ proc emitConfetti*(sys: var ParticleSystem) =
     ))
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0155-b-10b-win-screen-confetti-and-sparkle-particles
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Single-file particle emitter addition following established patterns with near-complete code provided in the ticket; minor risk if gravity field needs adding to Particle type and update loop.
