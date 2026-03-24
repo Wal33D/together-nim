@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0152",
+  "timestamp": "2026-03-24T02:53:58Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0152.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0152-b-08b-level-select-cell-rendering-with-save-state.md\n**Ticket ID:** 0152\n**Branch:** scriptorium/ticket-0152\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0152-b-08b-level-select-cell-rendering-with-save-state\n**Summary:** Implement level select cell rendering with save-state visual modes. Changed cells from 80x50 rectangles to 40x40 squares. Added three visual states: completed (filled act color), available (outlined act color), and locked/future (dim gray). Added CellLabelFont constant using \"Small\" font. All states use levelCompleted() and levelAvailable() from the save system.\n",
+      "contentHash": "AD6E7D6028054F3CCE615CA4EA905BEE194F05B7"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0152"
+}
