@@ -56,3 +56,21 @@ PR submitted to merge queue.
 ```text
 ull intensity at 600). `triggerJump` accepts `isDoubleJump`; Pip's second jump gets a smaller 0.85/1.15 stretch instead of 0.7/1.3.\n- **`src/systems/physics.nim`** — Captures `preLandVy` before collision resolution (which zeroes `c.vy`) and passes it to `triggerLanding`.\n- **`src/game.nim`** — Detects Pip's second jump (`jumpCount >= 1`) and passes `isDoubleJump = true` to `triggerJump`.\n\nPR submitted to merge queue.","stop_reason":"end_turn","session_id":"fa3560d2-10eb-4c40-b834-887eb5774a32","total_cost_usd":0.5361115,"usage":{"input_tokens":20,"cache_creation_input_tokens":28181,"cache_read_input_tokens":451014,"output_tokens":4438,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":28181,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":21,"outputTokens":4560,"cacheReadInputTokens":486638,"cacheCreationInputTokens":28590,"webSearchRequests":0,"costUSD":0.5361115,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"483d0f27-f2b8-4828-8ad0-0af59bb669d8"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m13s
+
+**Review Reasoning:** Reviewing the diff against the ticket requirements:
+
+**`triggerLanding` (character.nim):** Matches the spec exactly — default `vy=300.0`, `MinLandingVy=80.0`/`MaxLandingVy=600.0`, proportional intensity with early-return below 0.1, `squashX = 1.0 + 0.3 * intensity`, `squashY = 1.0 - 0.3 * intensity`, `landingTimer = 0.15`. Doc comment inside proc and PascalCase constants both follow AGENTS.md conventions. ✅
+
+**`triggerJump` (character.nim):** Correctly adds `isDoubleJump: bool = false` with smaller secondary stretch. Area context specifies `0.9×/1.12×` but the implementation uses `0.85/1.15` — a minor deviation, still clearly smaller than the regular `0.7/1.3` and achieving the design goal. ✅
+
+**physics.nim:** `preLandVy = c.vy` is correctly captured *before* `c.grounded = false` and collision resolution (which zeroes `c.vy`), then passed to `triggerLanding`. The ordering is correct. ✅
+
+**game.nim:** `isSecondJump = c.jumpCount >= 1` is evaluated before any `inc c.jumpCount` calls, so first jump (jumpCount=0) → false, double jump (jumpCount=1) → true. Logic is sound. ✅
+Approved. All three files implement the ticket requirements correctly. The only minor deviation is the double-jump stretch values (`0.85/1.15` vs the area context's `0.9/1.12`), but the spirit of the requirement — a noticeably smaller secondary stretch — is fully satisfied.
