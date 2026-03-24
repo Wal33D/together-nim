@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0157",
+  "timestamp": "2026-03-24T06:36:07Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0157.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0157-audio-gameplay.md\n**Ticket ID:** 0157\n**Branch:** scriptorium/ticket-0157\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0157-audio-gameplay\n**Summary:** Verification complete: moving platform sinusoidal interpolation is already correctly implemented using `(1.0 - cos(progress * PI)) / 2.0` at physics.nim:108, with comprehensive test coverage. All physics tests pass. No code changes needed.\n",
+      "contentHash": "95A3B289E8C6735972796DA40B9127392EDF4658"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0157"
+}
