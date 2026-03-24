@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0169",
+  "timestamp": "2026-03-24T09:22:02Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0029-0169.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0169-visual-effects.md\n**Ticket ID:** 0169\n**Branch:** scriptorium/ticket-0169\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0169-visual-effects\n**Summary:** Add expanding ring particle and white body flash on Pip's double-jump. New emitDoubleJumpRing proc creates a ring expanding from body width to 3x over 0.25s with alpha fading from 0.6→0. Per-character charFlashTimers array drives a white overlay (full white for 0.1s, lerp back over 0.05s). Extended RingParticle with scaleRange and startAlpha fields for backward-compatible rendering of both switch ring and double-jump ring.\n",
+      "contentHash": "9CDCA8AC707C28E0E7ABD89A93847D606D0D570E"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0169"
+}
