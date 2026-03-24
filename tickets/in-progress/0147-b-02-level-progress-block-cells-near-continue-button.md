@@ -23,3 +23,5 @@ proc levelCompleted*(levelIdx: int): bool =
     for star in data.levelStars[levelIdx]:
       if star: return true
   false
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0147-b-02-level-progress-block-cells-near-continue-button

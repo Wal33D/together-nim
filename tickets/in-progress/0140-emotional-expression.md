@@ -25,3 +25,5 @@ Use **vmath** (`vmath` library, treeform) for Vec2 as used elsewhere in the part
 **Files:** `src/systems/particles.nim`, `src/game.nim`
 
 **Testing:** Complete a level. Verify confetti emits from near the top of each character, individual pieces visibly rotate/tumble as they fall, colors are character-tinted, and confetti persists through the fade-out.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0140-emotional-expression
