@@ -1,0 +1,29 @@
+{
+  "operation": "assign 0170-visual-effects, 0179-menu-ui",
+  "timestamp": "2026-03-24T09:25:51Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0170-visual-effects.md",
+      "destination": "tickets/in-progress/0170-visual-effects.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0170-visual-effects.md",
+      "content": "---\nid: \"0160\"\ntitle: \"Luca glide shimmer trail particles\"\nfilename: \"0160-luca-glide-shimmer-trail.md\"\narea: visual-effects\npriority: medium\nstatus: ready\n---\n\n**Area:** visual-effects\n\nWhile Luca is actively gliding (fall speed capped, jump held), emit a gentle shimmer trail from her center-top.\n\n**What to do:**\n\n### 1. `emitGlideShimmer` proc (`src/systems/particles.nim`)\n\nCreate `emitGlideShimmer(x, y: float, color: Color)`:\n- Particle size: 2–3px radius\n- Color: `chroma.mix(lucaColor, white, 0.3)` (slight white tint of Luca's yellow)\n- Alpha: 0.5, fading to 0 over lifetime\n- Velocity: `vy = -20.0` (gentle upward drift); `vx` set to `sin(time * 2 * PI / 2.0) * 15.0` for a sine wave swaying effect (pass a `time` param or use particle birth time)\n- Gravity: 0.0\n- Lifetime: 0.6s\n\n### 2. Emission rate tracking\n\nAdd a `glideShimmerTimer: float` field to the game or character state for Luca. Each frame while Luca's glide is active:\n- Decrement `glideShimmerTimer` by dt\n- When `glideShimmerTimer <= 0`, call `emitGlideShimmer(luca.x + lucaWidth/2, luca.y, lucaColor)` and reset `glideShimmerTimer = 0.08`\n- Stop emitting when Luca lands or releases jump\n\n### 3. Detect glide state\n\nWire in `src/systems/physics.nim` or `src/game.nim` at the site that caps Luca's fall speed. When the cap is active and jump is held, the glide is active.\n\n**Coding notes:**\n- Reference Luca's color from `src/constants.nim`.\n- Constants (emission interval 0.08s, drift velocity, sine amplitude, lifetime) use PascalCase.\n- Use `vmath` for position math.\n- At ~12 particles/s during glide, well within the 200-particle budget.\n\n**Files:** `src/systems/particles.nim`, `src/systems/physics.nim` or `src/game.nim`\n\n**Testing:** Play as Luca, hold jump while falling. Shimmer trail appears and sways gently. Trail stops immediately on landing or on releasing jump.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0170-visual-effects\n",
+      "contentHash": "4190AC85EF562329053A00A7C098CF17338F7A54"
+    },
+    {
+      "action": "move",
+      "source": "tickets/open/0179-menu-ui.md",
+      "destination": "tickets/in-progress/0179-menu-ui.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0179-menu-ui.md",
+      "content": "---\nid: \"0179\"\ntitle: \"Remove menu title colored glow and add dark drop shadow\"\nfilename: \"0179-title-remove-glow-add-shadow.md\"\narea: menu-ui\n---\n\n**Area:** menu-ui\n\n## Context\n\n`renderMenu()` in `src/systems/ui.nim` currently draws a color-cycling glow halo and shimmer sweep behind the \"TOGETHER\" title. The spec requires clean white text with **no colored glow** — only a subtle dark drop shadow for depth.\n\n## Task\n\n1. In `src/systems/ui.nim`, locate the title glow/shimmer code inside `renderMenu()` (the color-cycling halo and shimmer sweep). Delete it entirely.\n2. Replace with a single dark drop shadow: draw the title string once in `rgba(0, 0, 0, 0.25)` at offset `(2, 3)` before drawing the white title on top.\n3. The white title text must remain alpha-animated (0.6 s ease-out-cubic fade on menu enter) — keep that tween; only remove the glow/shimmer.\n4. Confirm no other proc re-adds a colored halo to the title.\n\n## Acceptance\n\n- Menu opens: title fades in as crisp white.\n- No colored glow, no shimmer sweep, no color cycling behind the title.\n- Subtle dark shadow visible at 2–3 px offset.\n\n**Files:** `src/systems/ui.nim`\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0179-menu-ui\n",
+      "contentHash": "6DDD29E3CBE603669461AFBD82EEB5FF013B70FE"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0170-visual-effects, 0179-menu-ui"
+}
