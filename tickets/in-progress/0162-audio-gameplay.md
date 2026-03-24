@@ -31,3 +31,5 @@ priority: medium
 **Files:** `src/systems/audio.nim`, `src/game.nim`
 
 **Testing:** Trigger an act boundary (complete the last level of an act). Hear: ambient fade → stinger in new act's key (slight flat entrance) → ambient resumes. Stinger should feel like a narrative punctuation mark, not a jarring interrupt.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0162-audio-gameplay
