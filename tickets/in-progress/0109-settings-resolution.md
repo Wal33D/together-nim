@@ -334,3 +334,29 @@ Done. Changes committed and submitted:
 ```text
 ressed`), `clearPadPressed*()` proc called at the top of `pollControllerInput`, and rising-edge flag setting in `applyControllerSnapshot` for all 4 directions.\n- **`src/together.nim`**: Menu, pause, settings, and level-select handlers now check pad one-shot flags alongside keyboard `buttonPressed` checks.\n- **`tests/test_gamepad.nim`**: 3 new tests for up one-shot, down one-shot, and clear-on-next-frame. All 30 tests pass.","stop_reason":"end_turn","session_id":"62292f60-6791-4463-b330-48a8887353da","total_cost_usd":1.165372,"usage":{"input_tokens":30,"cache_creation_input_tokens":48102,"cache_read_input_tokens":1229269,"output_tokens":9998,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":48102,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":30,"outputTokens":9998,"cacheReadInputTokens":1229269,"cacheCreationInputTokens":48102,"webSearchRequests":0,"costUSD":1.165372,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"59068493-e4b8-468f-9fe9-c97116ae8a95"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 43s
+
+**Review Reasoning:** Reviewing the diff against ticket requirements.
+
+**Constants and hat-switch decoding** — Not present in this diff, but the git history shows `c941d66 feat: add per-frame one-shot press flags for gamepad d-pad` already on master, and the area context notes describe `ButtonDpadUp`/`ButtonDpadDown` and hat-switch decoding as already implemented. The diff correctly shows only what's new relative to master.
+
+**Per-frame one-shot flags** (`padUpPressed*`, `padDownPressed*`, `padLeftPressed*`, `padRightPressed*`) — Added as exported vars. ✅
+
+**`clearPadPressed*()`** — Resets all four flags; called at the top of `pollControllerInput` **before** the `if hidManager == nil: return` early exit, so flags clear every frame regardless of controller connection state. ✅
+
+**Rising-edge detection in `applyControllerSnapshot`** — Each direction sets its one-shot flag only when `dpadXPressed != prevDpadX` and `dpadXPressed` is true (rising edge only). ✅
+
+**`resetControllerState`** — All four new vars covered. ✅
+
+**`together.nim`** — All four game states (menu, paused, settings, levelSelect) wire in pad flags alongside existing keyboard checks. ✅
+
+**Tests** — Three new tests: up one-shot, down one-shot, clear-on-next-frame. All cover the expected behavior. ✅
+
+Implementation is correct and complete.
+Approved. All requirements satisfied — one-shot flags with correct edge detection and frame-boundary clearing, wired into all menu states, covered by tests.
