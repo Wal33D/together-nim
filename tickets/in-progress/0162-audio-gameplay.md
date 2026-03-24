@@ -33,3 +33,8 @@ priority: medium
 **Testing:** Trigger an act boundary (complete the last level of an act). Hear: ambient fade → stinger in new act's key (slight flat entrance) → ambient resumes. Stinger should feel like a narrative punctuation mark, not a jarring interrupt.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0162-audio-gameplay
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 17
+- reasoning: Two-file change adding a new SoundKind with moderately complex synthesis (dual-waveform mixing, pitch bend, simultaneous notes) plus game.nim wiring, but builds directly on existing TonalPalette infrastructure and fade mechanisms from D-02.
