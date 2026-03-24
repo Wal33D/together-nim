@@ -67,3 +67,21 @@ All 45 tests pass (42 existing + 3 new).
 ```text
 TEP` frame with `inputDir = 1`, `vx` is > 0 but strictly < `moveSpeed()`\n2. **Deceleration reaches zero in fewer frames than acceleration reaches max** — counts frames for each and asserts `decelFrames < accelFrames` (3 vs 5 frames for pip)\n3. **Air control reduces horizontal acceleration** — compares per-frame `vx` gain grounded vs airborne, asserts `airborneVx < groundedVx`\n\nAll 45 tests pass (42 existing + 3 new).","stop_reason":"end_turn","session_id":"0a676dd2-7703-4c13-835a-721274a605f2","total_cost_usd":0.5414425,"usage":{"input_tokens":12,"cache_creation_input_tokens":42016,"cache_read_input_tokens":331115,"output_tokens":4529,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":42016,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":12,"outputTokens":4529,"cacheReadInputTokens":331115,"cacheCreationInputTokens":42016,"webSearchRequests":0,"costUSD":0.5414425,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"d3e76923-8f36-4a96-85c6-f0a40f82f1e2"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 41s
+
+**Review Reasoning:** The diff looks correct. Let me verify the implementation against the ticket requirements:
+
+1. **"velocity ramps up gradually"** — grounded character, `inputDir = 1`, `vx = 0`, one `updatePhysics` call, asserts `vx > 0` and `vx < moveSpeed()`. ✅
+
+2. **"deceleration reaches zero in fewer frames than acceleration reaches max"** — separate character instances for each direction, counts frames for `vx >= ms * 0.95` (accel) and `abs(vx) < 0.01` (decel), asserts `decelFrames < accelFrames`. ✅
+
+3. **"air control reduces horizontal acceleration"** — grounded vs airborne one-frame comparison, asserts `airborneVx < groundedVx`. ✅
+
+All tests use `newCharacter("pip")`, all use a minimal `Level` with a platform (or set `grounded` directly for the airborne case), and the agent reports 45/45 tests passing. The implementation exactly matches the ticket spec.
+Approved. The three tests precisely match the ticket requirements, are well-structured, and all pass.
