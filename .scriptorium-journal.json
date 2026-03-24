@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0166-visual-effects",
+  "timestamp": "2026-03-24T06:33:33Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0166-visual-effects.md",
+      "destination": "tickets/in-progress/0166-visual-effects.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0166-visual-effects.md",
+      "content": "---\nid: \"0156\"\ntitle: \"Enhanced parallax depth layers\"\nfilename: \"0156-enhanced-parallax-depth-layers.md\"\narea: visual-effects\npriority: high\nstatus: ready\n---\n\n**Area:** visual-effects\n\nAdd two additional parallax layers to each backdrop theme and introduce per-act color palettes.\n\n**What to do:**\n\n1. In `src/systems/backdrop.nim`, add two new parallax layers per theme:\n   - **Mid-ground silhouettes** at 0.4x scroll speed: procedurally generated rectangles of varying heights (suggesting trees, columns, or rocks) in a dark shade of the act color. Generate 6–10 shapes spread across the backdrop width.\n   - **Near-ground detail** at 0.8x scroll speed: small rect clusters (grass tufts, debris) in a slightly lighter shade. Generate 12–16 tiny clusters near the bottom of the backdrop.\n\n2. Use `chroma`'s `mix()` to derive per-act palette shades from a base act color:\n   - Act 1 (Awakening): warm amber/gold\n   - Act 2 (Belonging): soft blue/cyan\n   - Act 3 (Challenge): muted purple\n   - Act 4 (Separation): deep indigo\n   - Act 5 (Transcendence): white/prismatic\n\n3. On act boundary crossing, crossfade palette from old act color to new over 0.5s. Store a `paletteBlend: float` (0..1) and `prevActColor`, `nextActColor` in backdrop state; lerp per frame.\n\n4. Constants use PascalCase, variables use camelCase. Doc comments go inside procs with `##`.\n\n**Coding notes:**\n- Use `vmath` for position arithmetic.\n- Use `chroma` `mix()` for color blending, `darken()` / `lighten()` for shade variants.\n- Keep procedural generation deterministic by seeding from the level index so layouts are stable across reloads.\n- Prefer `const` for magic values (scroll speed ratios, shape count ranges, crossfade duration).\n\n**Files:** `src/systems/backdrop.nim`\n\n**Testing:** Play levels in Acts 1–5. Verify two additional depth layers are visible in each, each with the correct act-appropriate color. Cross an act boundary and verify the palette crossfades smoothly.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0166-visual-effects\n",
+      "contentHash": "F806F669FC9A7DCD366F127D6638B1281EBC9F53"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0166-visual-effects"
+}
