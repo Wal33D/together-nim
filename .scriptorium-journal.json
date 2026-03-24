@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0148",
+  "timestamp": "2026-03-24T00:57:25Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0148.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0148-b-03-cast-card-hover-ability-name-display.md\n**Ticket ID:** 0148\n**Branch:** scriptorium/ticket-0148\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0148-b-03-cast-card-hover-ability-name-display\n**Summary:** Display ability name on cast card hover: removed `discard gift` and added a second drawCenteredText call that renders the gift string in accent color below the personality quote when hovering a cast card.\n",
+      "contentHash": "669C3268CEB84A7C5EC0637D689A057240D1123E"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0148"
+}
