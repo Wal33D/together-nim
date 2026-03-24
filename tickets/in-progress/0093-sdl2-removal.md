@@ -202,3 +202,8 @@ Merge with strategy ort failed.
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted trivial, actual was complex with 1 attempt(s) in 2m44s.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Trivial two-file rename, but persistent merge-queue failures from dirty worktree state in src/systems/gamepad.nim require the agent to handle git housekeeping (stash/commit/reset) before merging master — expect one attempt with extra git resolution overhead.
