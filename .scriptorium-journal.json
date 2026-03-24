@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0154",
+  "timestamp": "2026-03-24T02:07:23Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0154.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0154-b-10a-win-screen-layout-and-character-celebration.md\n**Ticket ID:** 0154\n**Branch:** scriptorium/ticket-0154\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0154-b-10a-win-screen-layout-and-character-celebration\n**Summary:** Add `won` GameState with end-game celebration screen after completing level 30. Shows 6 animated character swatches with color glows, \"TOGETHER\" title with 6-color halos, stats summary (levels/deaths/time) fading in at 2s, and \"Thank you for playing\" at 5s or first key press. Two-phase key interaction (first shows thank-you, second returns to menu). Stats cached on entry, totalDeaths counter tracks deaths. All previous review feedback addressed including correct fade-in alpha.\n",
+      "contentHash": "99B347973C4B54A3A8923B856D0900FEB79AC384"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0154"
+}
