@@ -25,3 +25,5 @@ area: menu-ui
 - Subtle dark shadow visible at 2–3 px offset.
 
 **Files:** `src/systems/ui.nim`
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0179-menu-ui

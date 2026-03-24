@@ -43,3 +43,5 @@ Wire in `src/systems/physics.nim` or `src/game.nim` at the site that caps Luca's
 **Files:** `src/systems/particles.nim`, `src/systems/physics.nim` or `src/game.nim`
 
 **Testing:** Play as Luca, hold jump while falling. Shimmer trail appears and sways gently. Trail stops immediately on landing or on releasing jump.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0170-visual-effects
