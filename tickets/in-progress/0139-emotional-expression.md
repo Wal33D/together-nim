@@ -20,3 +20,5 @@ Use **pixie** (`pixie` library, guzba) for path/arc drawing — already a projec
 **Files:** `src/systems/renderer.nim`, `src/entities/character.nim`
 
 **Testing:** Complete a level with multiple characters. Verify all characters switch to happy upward-arc eyes during the celebration bounce, and revert when the level transitions.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0139-emotional-expression
