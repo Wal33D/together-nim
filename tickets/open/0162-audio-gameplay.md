@@ -95,3 +95,28 @@ bient(seconds)` and `fadeInAmbient(seconds)` procs\n- Added stubs for all new pr
 - The local `addNote` template inside `playActTransitionStinger` mirrors the synthesis helper pattern elsewhere in the file.
 - The `prevT < 0.8` guard ensures the palette/fade-in fires exactly once at the 0.8s crossing.
 Approved. The implementation correctly meets all ticket requirements: dual-voice synthesis with 70/30 sine-triangle mix, pitch bend from 10 cents flat, proper 0.8s total duration with 0.3s decay tail, ambient fade-out before the stinger, and palette crossfade + fade-in triggered precisely at the 0.8s mark.
+
+## Merge Queue Failure
+- Summary: Add act transition musical stinger: soundActTransition enum + playActTransitionStinger proc with dual-voice (root+fifth) synthesis using 70/30 sine-triangle waveform mix, pitch bend from 10 cents flat over 0.2s, and 0.3s decay tail. Added ambient fade-out/fade-in mechanism. Wired into showActTitle: ambient fades out over 0.3s, stinger plays, ambient resumes with palette crossfade after 0.8s.\n
+### Merge Output
+```text
+Auto-merging src/game.nim
+Auto-merging src/systems/audio.nim
+CONFLICT (content): Merge conflict in src/systems/audio.nim
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+## Metrics
+- wall_time_seconds: 838
+- coding_wall_seconds: 307
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: merge_conflict
+- model: claude-opus-4-6
+- stdout_bytes: 639245
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 13m58s.
