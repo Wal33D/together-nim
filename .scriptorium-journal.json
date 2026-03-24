@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0148-b-03-cast-card-hover-ability-name-display",
+  "timestamp": "2026-03-24T00:55:07Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0148-b-03-cast-card-hover-ability-name-display.md",
+      "destination": "tickets/in-progress/0148-b-03-cast-card-hover-ability-name-display.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0148-b-03-cast-card-hover-ability-name-display.md",
+      "content": "**Filename:** 0140-cast-card-hover-ability-name.md\n\n# B-03 · Cast card hover ability name display\n\n**Area:** menu-ui\n**Priority:** High\n\n## Background\n\n`renderCastCard` in `src/systems/ui.nim` accepts a `gift` parameter (the ability name string, e.g. `\"double jump\"`, `\"float\"`, `\"button weight\"`) but discards it at line 709: `discard gift`. The spec (B-03) requires showing the ability name on hover alongside the personality quote, so the player learns each character's unique power directly from the card.\n\nCurrently on hover only `CardHoverQuotes[idx]` is shown at `pos.y - layout.px(14)`. The ability name is visible in the hero panel at the top of the menu when the card is the spotlight character, but not directly on the card itself.\n\n## What to do\n\n### 1. Remove `discard gift` and render ability name on hover\n\nReplace:\n```nim\ndiscard gift\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0148-b-03-cast-card-hover-ability-name-display\n",
+      "contentHash": "DF38C9DB335F2A4A86AC3DC9E6F4FADC75F5D1F5"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0148-b-03-cast-card-hover-ability-name-display"
+}
