@@ -18,3 +18,5 @@ Currently on hover only `CardHoverQuotes[idx]` is shown at `pos.y - layout.px(14
 Replace:
 ```nim
 discard gift
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0148-b-03-cast-card-hover-ability-name-display
