@@ -1,0 +1,17 @@
+---
+id: "0157"
+title: "Moving platforms — verification and edge-case polish"
+filename: "0157-moving-platforms-polish.md"
+area: audio-gameplay
+priority: medium
+---
+
+**Area:** audio-gameplay
+
+**Context:** The `MovingPlatform` type, renderer, and basic physics integration exist. This ticket is verification and polish — confirm correctness and fix any remaining edge cases.
+
+**What to verify / fix:**
+
+1. **Sinusoidal interpolation** — platforms should ease in/out at waypoints. Confirm the waypoint lerp uses `smoothstep` or equivalent, not a linear `t`. If linear, replace with:
+   ```nim
+   let t2 = t * t * (3.0 - 2.0 * t)  # smoothstep

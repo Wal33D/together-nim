@@ -1,0 +1,18 @@
+---
+id: "0158"
+title: "Per-character jump sounds"
+filename: "0158-per-character-jump-sounds.md"
+area: audio-gameplay
+priority: medium
+---
+
+**Area:** audio-gameplay
+
+**Context:** A single `soundJump` plays for every character. Each character should have a unique jump sound matching their personality and size.
+
+**What to do:**
+
+1. Add six new `SoundKind` variants in `src/systems/audio.nim`:
+   ```nim
+   soundJumpPip, soundJumpLuca, soundJumpBruno,
+   soundJumpCara, soundJumpFelix, soundJumpIvy
