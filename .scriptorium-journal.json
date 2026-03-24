@@ -1,0 +1,17 @@
+{
+  "operation": "dequeue 0149",
+  "timestamp": "2026-03-24T01:00:33Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/active.md",
+      "content": "queue/merge/pending/0001-0149.md\n",
+      "contentHash": "48AC3B7EC6A12812D190E1C6E39D824CB1E85BD9"
+    },
+    {
+      "action": "remove",
+      "path": "queue/merge/pending/0001-0149.md"
+    }
+  ],
+  "commit_message": "scriptorium: cleanup merge queue dequeue 0149"
+}
