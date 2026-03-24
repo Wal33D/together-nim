@@ -55,3 +55,24 @@ Done. Here's what was implemented:
 ```text
 **`src/systems/renderer.nim`:**\n- Replaced old module-level `BgChar` system (8 instances, no save-awareness) with `renderMenuBgChars` that reads from `game.menuBgChars`\n- Unlocked characters (`charIndex in charactersMet`) render with muted character color; locked ones render as dark grey silhouettes\n- Size scales with `bg.scale` for parallax depth effect\n- Fixed pre-existing missing `storyBeat` case in `renderGame`","stop_reason":"end_turn","session_id":"84697ac7-1cc5-45c8-9b15-e35222f70c72","total_cost_usd":2.00730025,"usage":{"input_tokens":58,"cache_creation_input_tokens":57089,"cache_read_input_tokens":2605408,"output_tokens":13900,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":57089,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":58,"outputTokens":13900,"cacheReadInputTokens":2605408,"cacheCreationInputTokens":57089,"webSearchRequests":0,"costUSD":2.00730025,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"37017481-8816-453d-9a64-a2eaf5e32ee6"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 59s
+
+**Review Reasoning:** Let me review the key files to verify the implementation against the ticket requirements.
+The implementation is clean and correct. Key verification points:
+
+- `charactersMet*: set[uint8]` matches the cast `uint8(bg.charIndex) in game.charactersMet` ✅
+- `renderMenu` is called for all 4 relevant states (lines 909, 924, 926, 928) — `renderMenuBgChars` is invoked via `renderMenu` for all of them ✅
+- `MenuBgChar` struct has all required fields (`pos`, `vel`, `scale` 0.5–1.0, `colorAlpha` 0.6, `charIndex`) ✅
+- Parallax depth: velocity scaled by `s` so smaller/further chars drift slower ✅
+- Save-awareness: unlocked chars get muted character color, locked get `SilhouetteGrey` silhouette ✅
+- Old module-level `BgChar` system (8 instances, no save-awareness) cleanly replaced ✅
+- Update wired into `menu`, `settings`, `levelSelect`, and `won` states ✅
+- Initialization via `newGame()` replaces the old lazy `bgCharsInit` flag ✅
+- Project conventions followed (PascalCase constants, doc comments inside procs, grouped imports) ✅
+Approved. The implementation correctly delivers all ticket requirements: `MenuBgChar` struct with the specified fields, 6 instances owned by `Game`, parallax depth via scale-modulated velocity, bounce physics, save-aware rendering (muted color for unlocked, grey silhouette for locked), and clean removal of the old module-level `BgChar` system.
