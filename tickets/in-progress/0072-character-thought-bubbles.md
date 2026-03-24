@@ -38,3 +38,5 @@ After 0070, the narration system and proximity calculations are available. `src/
 ## Testing
 
 Place Pip and Bruno idle within 80px for 3+ seconds. Verify thought appears above one of them, holds for ~3s, fades out. Verify 15s cooldown before next thought. Verify no thought fires during active gameplay. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0072-character-thought-bubbles
