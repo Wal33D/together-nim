@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0153",
+  "timestamp": "2026-03-24T01:27:03Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0153.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0153-b-08c-level-select-keyboard-navigation-and-level-launch.md\n**Ticket ID:** 0153\n**Branch:** scriptorium/ticket-0153\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0153-b-08c-level-select-keyboard-navigation-and-level-launch\n**Summary:** Add keyboard navigation (arrow keys + WASD) across the 5×6 level select grid with wrap-around, cursor highlight (white border), and Enter/Space to launch the selected level via a new `launchSelectedLevel` proc.\n",
+      "contentHash": "616196A119189F32B3EACA5A785F0529C2B7FDD0"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0153"
+}
