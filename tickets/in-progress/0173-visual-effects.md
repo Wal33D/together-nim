@@ -28,3 +28,8 @@ var
   overviewTargetZoom: float  # zoom to fit level
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0173-visual-effects
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change (camera.nim + game.nim) adding a camera state machine with zoom math, ease-in-out interpolation, bounding box calculation, and input skip — moderate logic but well-specified with existing camera infrastructure to build on.
