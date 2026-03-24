@@ -56,3 +56,32 @@ Done. Changes across 3 files:
 ```text
 ation (`sin(elapsed * 1.5 + phase) * 15 * dt`) in `update` for ambient particles, with gravity/friction skipped.\n- **`src/game.nim`**: Added `emitMenuAmbient` and `particles.update` calls in the menu state update loop.\n- **`src/systems/renderer.nim`**: Added ambient particle rendering in `renderMenu` with proper alpha using `baseAlpha * lifeRatio`, positioned above background characters but behind UI.","stop_reason":"end_turn","session_id":"76f40891-fbb3-4f1e-a99d-df62859af531","total_cost_usd":1.4878467499999999,"usage":{"input_tokens":32,"cache_creation_input_tokens":54823,"cache_read_input_tokens":1368736,"output_tokens":18427,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":54823,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":32,"outputTokens":18427,"cacheReadInputTokens":1368736,"cacheCreationInputTokens":54823,"webSearchRequests":0,"costUSD":1.4878467499999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"49217c59-9c0a-4584-9ae7-8c7192f9584f"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 2m12s
+
+**Review Reasoning:** Let me read the relevant source files to verify the implementation against the requirements.
+The blend mode concern I had is actually resolved — `BlendMode_Blend` is set at line 66 before all the alpha-composite rendering (including the ambient particle loop at lines 79-88), so particles will render correctly with alpha.
+
+Let me do one final check on the `Particle` struct to confirm `fadeTime` exists:
+`fadeTime` exists at line 17. All fields are properly accounted for.
+
+**Review summary:**
+
+- ✅ `ambient`, `phase`, `baseAlpha` fields added to `Particle` struct
+- ✅ `emitMenuAmbient` emits one particle per call, capped at 15 alive
+- ✅ Spawn position: `rand(screenW)` x, `screenH + randRange(0, 10)` y
+- ✅ Velocity: `vy = -(10 + rand(10))`, `vx = 0`
+- ✅ Colors match spec exactly: gold `(255,215,100)`, pink `(255,180,180)`, teal `(150,230,220)`
+- ✅ `baseAlpha: 0.2 + rand(0.2)` → range `[0.2, 0.4)`
+- ✅ Life `4.0 + rand(2.0)` → `[4, 6)` seconds
+- ✅ `gravityScale: 0.0` — gravity/friction skipped for ambient particles
+- ✅ Sine-wave oscillation: `x += sin(elapsed * 1.5 + phase) * 15.0 * dt`
+- ✅ Emitted and updated in `menu` state in `game.nim`
+- ✅ Rendered in `renderMenu` within the existing `BlendMode_Blend` block (line 66 sets it, line 90 resets it), positioned after background chars but before blend mode reset
+- ✅ Fade-out via `lifeRatio` (alpha → 0 as particle dies, no sudden disappearance)
+Approved. The implementation is clean and correctly satisfies all ticket requirements.
