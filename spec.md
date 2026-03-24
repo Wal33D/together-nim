@@ -577,3 +577,48 @@ Characters are solid AABB rectangles that collide with each other like platforms
 - **Small mergeable tickets** — each change should be independently testable and shippable
 - **Performance matters** — 60fps minimum, batched rendering, no allocations in hot loops
 - **Accessibility** — colorblind support, keyboard-first UI, clear visual language
+
+---
+
+## v1.0 Final Polish Sprint — NEW WORK
+
+The following items are NOT yet implemented and need tickets generated:
+
+### Gameplay Juice (not yet done)
+- Landing dust puff particles for ALL characters (currently only some have them)
+- Jump launch particle burst at feet on takeoff
+- Wall-slide sparks for Cara
+- Double-jump ring/flash effect for Pip
+- Float shimmer trail behind Luca while gliding
+- Heavy landing camera shake for Bruno (offset + exponential decay)
+- Exit door glow pulse that intensifies as character approaches
+- Button/pressure plate visual depress + color feedback
+- Moving platform subtle rumble particles
+- Death/respawn: character dissolves into particles, reforms at spawn
+- Level complete: synchronized character bounce celebration
+- Camera: brief overview pan showing full level on start, then smooth zoom to characters
+
+### Narrative Moments (not yet done)
+- Act 1 opening crawl text before level 1 starts
+- First-meeting unique dialogue for every new character introduction (Pip+Luca, Pip+Bruno, etc.)
+- Act transition screens with act name, color fade, and emotional text
+- Character idle thought bubbles (character-specific musings after 5s idle)
+- End-game epilogue: text sequence after beating level 30, before credits
+- Narration callback moments: later levels reference earlier narration lines
+
+### Audio Polish (not yet done)
+- Unique jump sound per character (pitch/timbre based on size/personality)
+- Landing sound intensity scaled by fall distance
+- Menu hover sound as musical note (different per button)
+- Level complete short fanfare that incorporates current act's tonal palette
+- Act transition musical stinger
+- Footstep sounds varying by character weight/size
+- Button/switch activation click sound
+- Exit door activation chime
+- Death sound: gentle, not punishing (soft dissolve tone)
+
+### Level Content (not yet done)
+- Secret collectible areas hidden in 5 existing levels
+- Bonus level 36: all 6 characters, every mechanic, victory lap celebration level
+- Environmental storytelling: background visual details that change per act (clouds, stars, weather)
+- Difficulty review: ensure levels 1-6 are gentle tutorial, 7-12 teach cooperation, 13+ ramp
