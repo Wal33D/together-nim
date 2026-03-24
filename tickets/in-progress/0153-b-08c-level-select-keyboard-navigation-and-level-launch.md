@@ -30,3 +30,8 @@ if window.buttonPressed[KeyRight]:
   levelSelectCol = (levelSelectCol + 1) mod 6
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0153-b-08c-level-select-keyboard-navigation-and-level-launch
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Arrow key navigation is simple modular arithmetic on existing cursor vars, level launch uses existing transition infrastructure, and locked-level rejection is a minor visual flash — all confined to two files with clear patterns to follow.
