@@ -133,3 +133,23 @@ Done. Changes across two files:
 ```text
 ms/renderer.nim`:**\n- Replaced old module-level `BgChar` system (8 instances, no save-awareness) with `renderMenuBgChars` that reads from `game.menuBgChars`\n- Unlocked characters (`charIndex in charactersMet`) render with muted character color; locked ones render as `SilhouetteGrey`\n- Size scales with `bg.scale` for parallax depth effect\n- Fixed missing `storyBeat` case in `renderGame`\n- Removed unused `random` import","stop_reason":"end_turn","session_id":"b4dd2f81-54bd-4708-8f20-434099063f9c","total_cost_usd":1.791249,"usage":{"input_tokens":56,"cache_creation_input_tokens":54070,"cache_read_input_tokens":2280963,"output_tokens":12502,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":54070,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":56,"outputTokens":12502,"cacheReadInputTokens":2280963,"cacheCreationInputTokens":54070,"webSearchRequests":0,"costUSD":1.791249,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"f30a5764-8171-4e5f-8430-24a45bbcff3c"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 35s
+
+**Review Reasoning:** The diff cleanly delivers all ticket requirements:
+
+- `MenuBgChar` struct with all required fields (`pos`, `vel`, `scale` 0.5–1.0, `colorAlpha` 0.6, `charIndex`) ✅
+- 6 instances in `Game` as `menuBgChars: array[6, MenuBgChar]` ✅
+- Parallax depth: velocity scaled by `s` so smaller chars drift slower ✅
+- Bounce physics in `updateMenuBgChars` ✅
+- Save-aware rendering: `uint8(bg.charIndex) in game.charactersMet` → muted color vs `SilhouetteGrey` ✅
+- Update wired into all 4 relevant states (`menu`, `settings`, `levelSelect`, `won`) ✅
+- Old 8-instance module-level `BgChar` system cleanly removed ✅
+- `storyBeat` case fix and unused `random` import removal are clean, non-intrusive improvements ✅
+- Project conventions followed throughout ✅
+Approved.
