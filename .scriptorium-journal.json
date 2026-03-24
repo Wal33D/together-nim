@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0180",
+  "timestamp": "2026-03-24T09:54:49Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0004-0180.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0180-menu-ui.md\n**Ticket ID:** 0180\n**Branch:** scriptorium/ticket-0180\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0180-menu-ui\n**Summary:** Add MenuBgChar struct with 6 drifting background characters for menu UI. Replaces old module-level BgChar system with Game-owned MenuBgChar instances. Unlocked characters show muted color, locked ones render as silhouettes. Includes parallax depth via scale field and bounce physics.\n",
+      "contentHash": "1BA4CB502AB4370054CBC88DF90FCC5430FDD851"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0180"
+}
