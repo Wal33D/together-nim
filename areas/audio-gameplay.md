@@ -305,6 +305,75 @@ No dependencies.
 
 ---
 
+### D-13 · Checkpoint zones `[high]`
+
+No dependencies.
+
+**Context:** Currently, characters respawn at their initial `spawnX`/`spawnY` (set on level load) when they die. For longer levels in Acts 3-5, dying near the end forces the player to replay the entire level. Checkpoint zones are invisible mid-level respawn points that make failure less punishing and encourage experimentation.
+
+**What to do:**
+- Add `Checkpoint` type to `src/entities/level.nim`:
+  ```
+  Checkpoint* = object
+    x*, y*: float        # top-left corner of the trigger zone
+    width*, height*: float  # zone dimensions (invisible rect)
+  ```
+- Add `checkpoints*: seq[Checkpoint]` field to the `Level` type
+- Add `activeCheckpointX*, activeCheckpointY*: float` fields to `Character` (initialized to `spawnX`/`spawnY` on level load)
+- **Activation detection:** In the physics update loop, for each character, check AABB overlap with each checkpoint zone (use bumpy). On first overlap:
+  - Set `char.activeCheckpointX = checkpoint.x + checkpoint.width / 2`
+  - Set `char.activeCheckpointY = checkpoint.y` (top of zone — spawn at platform level)
+  - Mark checkpoint as activated for this character (track `activatedCheckpoints: set[int]` per character, indexed by checkpoint order)
+- **Respawn at checkpoint:** On death, set `char.spawnX = char.activeCheckpointX`, `char.spawnY = char.activeCheckpointY` before triggering respawn. The existing death/respawn animation (C-07) plays at the checkpoint location instead of level start.
+- **Checkpoints are per-character:** Each character tracks their own last activated checkpoint independently. Characters in different parts of the level respawn at their respective checkpoints.
+- **Visual feedback on first activation:** Subtle pulse of warm light (character-colored, 0.3s fade, one-shot). Use a single-frame glow burst: emit 6 particles in character color from checkpoint center, low velocity (30 px/s), upward drift, 0.4s life. Create `emitCheckpointActivation(x, y, color)` in particles.nim.
+- **Checkpoint placement:** Acts 1-2 levels are short and don't need checkpoints. Add 1-3 checkpoints to Act 3-5 levels, placed after major puzzle sections (after a button+door sequence, after a difficult jump chain, etc.). Level designers specify checkpoint zones in level definitions.
+- **No visual representation at rest:** Checkpoints are invisible during normal play. Only the activation flash reveals them. Players discover checkpoints by walking through them.
+
+**Files:** `src/entities/level.nim` (new type + field), `src/entities/character.nim` (new fields), `src/systems/physics.nim` (activation detection, respawn override), `src/systems/particles.nim` (activation effect), `src/systems/levels.nim` (place checkpoints in Act 3-5 levels), `src/game.nim` (initialize checkpoint fields on level load)
+
+**Testing:** Place a checkpoint in a test level. Die after crossing it — respawn at checkpoint, not level start. Die before crossing it — respawn at level start. Two characters cross different checkpoints — each respawns at their own. Verify activation particle flash on first crossing.
+
+---
+
+### D-14 · Bounce pads `[medium]`
+
+No dependencies.
+
+**Context:** Bounce pads are fun, playful platform elements that launch characters upward. They add variety to level design without requiring character stacking for vertical reach.
+
+**What to do:**
+- Add `BouncePad` type to `src/entities/level.nim`:
+  ```
+  BouncePad* = object
+    x*, y*: float           # position (top-left)
+    width*: float           # pad width (default 60)
+    height*: float          # pad height (default 10, thin strip)
+    launchVelocity*: float  # upward launch speed (default -600 px/s)
+  ```
+- Add `bouncePads*: seq[BouncePad]` field to the `Level` type
+- **Physics:** In the collision pass, treat bounce pads as platforms (characters land on them). On landing contact from above (character's bottom touches pad's top):
+  - Override character's vy with `bouncePad.launchVelocity` (ignoring current velocity)
+  - Character cannot hold-cancel a bounce — full launch always applies
+  - Trigger squash-stretch: wide squash (squashX=1.3, squashY=0.8) then tall stretch (squashX=0.8, squashY=1.25) via tween
+- **Visual rendering:** Colored platform strip with animated upward chevrons:
+  - Pad rendered as a filled rectangle in a bright accent color (per-act themed or level-specified)
+  - 2-3 small chevron arrows (^) drawn above the pad surface, animating upward on a 0.5s sine cycle (gentle bounce on chevron Y offset, 3-5px amplitude)
+  - Chevrons in a brighter tint of the pad color, low alpha (0.4)
+- **Particles:** On bounce, emit 6-8 particles in pad color fanning outward from the pad surface:
+  - Fan angle 120 degrees, velocity 60-120 px/s, life 0.3s
+  - Create `emitBouncePadLaunch(x, y, width, color)` in particles.nim
+- **Audio:** Springy bounce sound (procedural):
+  - Quick pitch-up sweep 200-500Hz, 60ms, amplitude 0.08
+  - Add `soundBouncePad` to `SoundKind`
+- **Level placement:** Introduce bounce pads in Act 3+ levels. Good for: reaching high platforms without stacking, launching characters across gaps, creating fun movement sequences.
+
+**Files:** `src/entities/level.nim` (new type + field), `src/systems/physics.nim` (collision + launch), `src/systems/renderer.nim` (pad rendering + chevrons), `src/systems/particles.nim` (launch particles), `src/systems/audio.nim` (bounce sound), `src/systems/levels.nim` (place pads in Act 3+ levels)
+
+**Testing:** Step onto a bounce pad — character launches upward with correct velocity. Verify: squash-stretch animation, particles, sound. Cannot cancel the bounce mid-air (only normal abilities like double-jump apply after launch). Different pad configurations launch at different velocities.
+
+---
+
 ## Dependency Graph
 
 ```
@@ -323,9 +392,11 @@ D-02 (Tonal palettes) ✓ ──┬── D-08 (Level complete fanfare)
 
 D-03 (Control curves) — no deps
 D-04 (Moving platforms) ~ — mostly complete
+D-13 (Checkpoint zones) — no deps
+D-14 (Bounce pads) — no deps
 ```
 
-**Remaining work:** D-03 (control curve tuning), D-04 (verification/polish), D-05 (per-character jump sounds), D-06 (velocity-scaled landing sounds), D-07 (musical menu hover notes), D-08 (level complete fanfare), D-09 (act transition stinger), D-10 (footstep sounds), D-11 (interactive element sounds), D-12 (death dissolve tone).
+**Remaining work:** D-03 (control curve tuning), D-04 (verification/polish), D-05 (per-character jump sounds), D-06 (velocity-scaled landing sounds), D-07 (musical menu hover notes), D-08 (level complete fanfare), D-09 (act transition stinger), D-10 (footstep sounds), D-11 (interactive element sounds), D-12 (death dissolve tone), D-13 (checkpoint zones), D-14 (bounce pads).
 
 ## Cross-Area Dependencies
 
@@ -340,6 +411,8 @@ D-04 (Moving platforms) ~ — mostly complete
 - **D-09** (act transition stinger) triggers during **B-06c** (act title cards, complete).
 - **D-11** (interactive element sounds) complements **C-05** (button shimmer, complete) and **C-14** (button visual depress) — audio + visual on same event.
 - **D-12** (death dissolve tone) pairs with **C-07** (death dissolve, complete) and **B-06d** (death flash, complete).
+- **D-13** (checkpoint zones) reduces death penalty — pairs with **C-07** (death dissolve, complete) for respawn animation at checkpoint location. Checkpoint placement in levels coordinates with **H-06** (difficulty design).
+- **D-14** (bounce pads) adds a new level element type used by **H-06** (difficulty design) in Act 3+ levels. Bounce squash-stretch uses the same fields as **B-09a** (squash-stretch, complete). Bounce sound extends `SoundKind` alongside **D-05** and **D-11**.
 - **G-02** (harmonic proximity audio) can share character note mappings with **D-05** (per-character jump sounds) and **D-11** (exit chimes) — all reference the same per-character frequency assignments.
 
 ## Technical Notes
@@ -354,3 +427,5 @@ D-04 (Moving platforms) ~ — mostly complete
 - Per-character frequency constants (D-05, D-06, D-11): define in `src/constants.nim` alongside character colors and dimensions. Keep character identity data colocated.
 - Musical menu hover notes (D-07): the button index maps to a note. If menu structure changes (B-02 adds/removes buttons), the note mapping stays indexed 0-N.
 - Death dissolve tone (D-12): the detuned-sine beating effect (3Hz) creates a gentle warble. Two oscillators at `freq` and `freq + 3.0` summed and halved.
+- Checkpoint zones (D-13): checkpoints are invisible AABB zones. Use bumpy `overlaps()` for detection. Per-character tracking means 6 independent spawn point overrides — no shared state. The `spawnX`/`spawnY` fields already exist on Character; `activeCheckpointX`/`activeCheckpointY` are new fields that override them on death.
+- Bounce pads (D-14): treat as a special platform subtype. Collision resolution is identical to platforms (character lands on top), but the response overrides vy instead of zeroing it. Bounce pads don't move — they're static. The `launchVelocity` field allows per-pad tuning (gentle bounces at -400 px/s, big launches at -800 px/s).

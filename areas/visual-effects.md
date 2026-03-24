@@ -307,6 +307,81 @@ No dependencies.
 
 ---
 
+### C-18 · Atmospheric shadow walls `[low]`
+
+No dependencies.
+
+**Context:** Shadow walls are dark, semi-transparent rectangles rendered in the background layer (behind platforms, in front of deep parallax). They have no collision — purely visual. They create depth, framing, and atmosphere, making the playable space feel like a place rather than a set of floating platforms.
+
+**What to do:**
+- Add `ShadowWall` type to `src/entities/level.nim`:
+  ```
+  ShadowWall* = object
+    x*, y*: float       # position (top-left)
+    width*, height*: float
+    alpha*: float       # 0.15-0.30 depending on depth
+  ```
+- Add `shadowWalls*: seq[ShadowWall]` field to the `Level` type
+- **Rendering:** In `src/systems/render_backend.nim` or `src/systems/renderer.nim`, render shadow walls in the background pass (after parallax layers, before platforms):
+  - Draw each shadow wall as a filled rectangle in a dark shade
+  - Per-act tinting via Chroma:
+    - Act 1 (Awakening): warm brown (#3D2B1F)
+    - Act 2 (Belonging): cool blue (#1A2B3C)
+    - Act 3 (Challenge): purple-gray (#2D1F3D)
+    - Act 4 (Separation): deep indigo (#1A1A3D)
+    - Act 5 (Transcendence): soft white-gray (#E8E8F0)
+  - Apply the shadow wall's alpha (designer-specified per wall, 0.15-0.30 range)
+  - Shadow walls parallax slightly (0.2x scroll speed) to create depth relative to the platform layer (1.0x)
+- **Level design usage:** Level designers place shadow walls to:
+  - Frame the playable space (tall shadow walls flanking the level)
+  - Create atmospheric alcoves (recesses behind platforms)
+  - Add visual weight to backgrounds (large shadow blocks suggesting distant structures)
+  - 3-6 shadow walls per level is typical
+- Place shadow walls in a selection of Act 2-5 levels (Act 1 keeps things simple)
+
+**Files:** `src/entities/level.nim` (new type + field), `src/systems/renderer.nim` or `src/systems/render_backend.nim` (rendering), `src/systems/levels.nim` (place shadow walls in level definitions)
+
+**Testing:** Add shadow walls to a test level. Verify: dark rectangles visible behind platforms, correct act tinting, slight parallax offset from platforms. No collision with characters.
+
+---
+
+### C-19 · Lens flare and warm light sources `[low]`
+
+No dependencies.
+
+**Context:** Point lights add warmth and inviting atmosphere. They make the world feel lit and lived-in without affecting gameplay. Optional lens flare creates cinematic polish.
+
+**What to do:**
+- Add `LightSource` type to `src/entities/level.nim`:
+  ```
+  LightSource* = object
+    x*, y*: float        # center position
+    color*: string       # hex color (e.g., "#FFD700")
+    radius*: float       # glow radius in pixels (40-120 typical)
+    intensity*: float    # 0.0-1.0
+  ```
+- Add `lightSources*: seq[LightSource]` field to the `Level` type
+- **Rendering:** In `src/systems/renderer.nim`, render light sources after platforms and before characters:
+  - Draw each light as a soft radial gradient (3-4 concentric circles with decreasing alpha):
+    - Inner circle: full `intensity` alpha, radius * 0.3
+    - Mid circle: 0.5 * intensity, radius * 0.6
+    - Outer circle: 0.15 * intensity, full radius
+  - Use additive blending (`BlendMode.Add`) for warm, non-occluding light
+  - Subtle animated flicker: `effectiveIntensity = intensity * (1.0 + 0.05 * sin(time * flickerFreq))` where `flickerFreq` is randomized per light (2-5 Hz range, seeded from light index for determinism)
+- **Optional lens flare:** When a light source is near the screen edge (within 15% of viewport boundary):
+  - Render 2-3 small hexagonal bokeh shapes (approximate with small rects rotated 30 degrees) trailing toward screen center
+  - 15-20% alpha, light source color mixed with white
+  - Bokeh positions: interpolate from light position toward screen center at 30%, 50%, 70% distance
+  - Only visible when the light is actually near the edge — disappears as camera moves
+- **Performance:** 4-6 light sources per level maximum. Each light is 3-4 draw calls (concentric circles). Lens flare adds 2-3 more draws for edge lights only.
+- **Level placement:** Place warm light sources near exits (beckoning), near safe rest areas, and at scenic points. Use gold/amber in early acts, cooler tones in Act 4, prismatic white in Act 5.
+
+**Files:** `src/entities/level.nim` (new type + field), `src/systems/renderer.nim` (light rendering, lens flare), `src/systems/levels.nim` (place lights in level definitions)
+
+**Testing:** Add light sources to a test level. Verify: soft glowing circles at light positions, correct colors, subtle flicker animation. Pan camera until a light is near the screen edge — verify lens flare bokeh shapes appear. Performance should not drop below 60fps with 6 lights.
+
+---
+
 ## Dependency Graph
 
 ```
@@ -320,9 +395,11 @@ C-14 (Button depress) — no deps
 C-15 (Platform rumble) ── D-04 (Moving platforms) ~
 C-16 (Camera overview) ── C-08a (Camera system) ✓
 C-02 (Parallax depth) ── C-17 (Environmental backgrounds)
+C-18 (Shadow walls) — no deps
+C-19 (Lens flare/lights) — no deps
 ```
 
-**Remaining work:** C-02 (enhanced parallax depth layers), C-08b (landing/hazard/button shake presets + multi-shake), C-11 (universal landing dust), C-12 (Pip double-jump ring), C-13 (Luca glide shimmer), C-14 (button visual depress), C-15 (moving platform rumble), C-16 (level start camera overview), C-17 (per-act environmental backgrounds).
+**Remaining work:** C-02 (enhanced parallax depth layers), C-08b (landing/hazard/button shake presets + multi-shake), C-11 (universal landing dust), C-12 (Pip double-jump ring), C-13 (Luca glide shimmer), C-14 (button visual depress), C-15 (moving platform rumble), C-16 (level start camera overview), C-17 (per-act environmental backgrounds), C-18 (atmospheric shadow walls), C-19 (lens flare and warm light sources).
 
 ## Cross-Area Dependencies
 
@@ -337,6 +414,8 @@ C-02 (Parallax depth) ── C-17 (Environmental backgrounds)
 - **C-14** (button depress) complements **C-05** (button shimmer, complete) — shimmer fires on state change, depress is continuous while pressed.
 - **C-16** (camera overview) must integrate with **H-02** (first-meeting moments) — if both would trigger on the same level start, camera overview plays first, then first-meeting intro.
 - **C-17** (environmental backgrounds) depends on **C-02** (parallax layers) and aligns with **C-10** (ambient lighting, complete) — both create per-act atmosphere.
+- **C-18** (shadow walls) renders in the same background pass as **C-02** (parallax layers) and **C-10** (ambient lighting, complete). Per-act tinting uses the same act-color logic.
+- **C-19** (lens flare/lights) renders in the same layer as **C-10** (ambient lighting, complete) — both contribute to atmospheric mood. Light sources complement **C-18** (shadow walls) for depth and framing.
 
 ## Technical Notes
 
@@ -350,3 +429,5 @@ C-02 (Parallax depth) ── C-17 (Environmental backgrounds)
 - Button depress (C-14): the `pressedAmount` float must be interpolated per-frame (not snapped), otherwise the visual will pop. Use `lerp` at 15.0 * dt.
 - Camera overview (C-16): zoom level = `max(canvasWidth / levelWidth, canvasHeight / levelHeight)`, clamped to `min(1.0, zoomLevel)` so it never zooms in beyond 1:1. The camera's existing smooth-follow logic can be reused for the zoom-to-character phase.
 - Environmental backgrounds (C-17): recycle elements when they exit the viewport. Use a fixed-size array (12 slots) to avoid allocations in the render loop.
+- Shadow walls (C-18): render at 0.2x parallax scroll speed — slightly behind the platform layer (1.0x) but in front of deep parallax (0.1x). This creates a clear depth ordering: deep parallax → shadow walls → platforms → characters. Use Chroma `mix()` for per-act color tinting.
+- Light sources (C-19): additive blending means overlapping lights brighten naturally. The flicker frequency should be seeded per-light (`flickerFreq = 2.0 + float(lightIndex) * 0.7`) for staggered, organic animation. Lens flare bokeh: only render when `abs(lightScreenX - viewportEdge) < viewport * 0.15`.

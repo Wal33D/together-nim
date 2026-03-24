@@ -284,6 +284,46 @@ No dependencies beyond existing level infrastructure.
 
 ---
 
+### H-11 · Trigger-based narration zones `[high]`
+
+**Depends on:** H-01 (narration expansion)
+
+**Context:** Currently, narration is tied to level start — a single `narration: string` per level. The spec calls for discovery-based mid-level story beats via invisible trigger zones placed throughout levels. Players walking through different parts of a level encounter narration organically, pacing emotional beats within gameplay rather than only between levels.
+
+**What to do:**
+- Add `NarrationZone` type to `src/entities/level.nim`:
+  ```
+  NarrationZone* = object
+    x*, y*: float           # top-left corner of the trigger rect
+    width*, height*: float  # zone dimensions
+    text*: string           # narration text to display
+    characterFilter*: string # if non-empty, only this character name triggers it (e.g., "Pip")
+    once*: bool             # if true (default), fires only the first time per level attempt
+    requireAll*: bool       # if true, fires only when ALL active characters are in the zone
+  ```
+- Add `narrationZones*: seq[NarrationZone]` field to the `Level` type
+- **Detection:** In the game update loop (not physics — narration is a game-level concern):
+  - For each narration zone, check AABB overlap with each active character via bumpy
+  - If `characterFilter` is non-empty, only trigger for that specific character
+  - If `requireAll` is true, trigger only when every character in the level is within the zone bounds
+  - If `once` is true (default), mark the zone as triggered for this level attempt via `triggeredZones: set[int]` (indexed by zone order) in game state. Reset on level restart.
+  - When triggered: display the narration text via the existing narration ribbon (B-07, complete). If narration is already playing, queue the new text (display after current finishes).
+- **Narration zone placement examples:**
+  - At a scenic vista: "She had never been this high. The world looked different from up here."
+  - At a dangerous ledge: "Don't look down. Or do. Sometimes the fear is the point."
+  - Where two paths reunite: "You found each other."
+  - Near a particularly beautiful light source or backdrop: "It was quiet here. The good kind of quiet."
+  - `characterFilter` example: only Pip triggers "What's up there?" near a high platform. Only Bruno triggers "I'll hold this." near a weight button.
+  - `requireAll` example: all characters must gather at a rest point before a door opens — "Everyone's here. That's what matters."
+- **Level placement:** Add 2-4 narration zones per Act 3-5 level. Acts 1-2 levels are short enough that the existing per-level narration suffices. Acts 3-5 levels are longer and benefit from mid-level story beats. Some zones should be off the main path (reward exploration with narrative).
+- Multiple triggers per level are supported. Order matters for queued narration — earlier-numbered zones that trigger simultaneously display first.
+
+**Files:** `src/entities/level.nim` (new type + field), `src/game.nim` (zone detection, trigger state tracking, narration queuing), `src/systems/levels.nim` (place narration zones in Act 3-5 levels)
+
+**Testing:** Place a narration zone in a test level. Walk a character through it — verify narration ribbon appears with zone text. Walk through again — no re-trigger (once=true). Place a characterFilter zone — verify only the specified character triggers it. Place a requireAll zone — verify it only triggers when all characters are inside.
+
+---
+
 ## Dependency Graph
 
 ```
@@ -291,7 +331,8 @@ H-01 (Narration expansion) ──┬── H-02 (First-meeting moments)
                               ├── H-03 (Thought bubbles)
                               ├── H-04 (Act 5 homecoming) ── H-09 (End-game epilogue)
                               ├── H-07 (Opening crawl)
-                              └── H-08 (Narration callbacks)
+                              ├── H-08 (Narration callbacks)
+                              └── H-11 (Trigger-based narration zones)
 
 H-02 ── B-06 (Level transitions) ✓
 
@@ -302,7 +343,7 @@ H-06 (Difficulty design) ~ ── E-02 (Stacking) ✓, D-04 (Moving platforms) ~
 H-10 (Bonus level) — no deps
 ```
 
-H-01 is the critical path — unlocks five downstream tickets (H-02, H-03, H-04, H-07, H-08). H-09 depends on H-04. H-05 is complete. H-06 is substantially complete. H-10 is independent.
+H-01 is the critical path — unlocks six downstream tickets (H-02, H-03, H-04, H-07, H-08, H-11). H-09 depends on H-04. H-05 is complete. H-06 is substantially complete. H-10 and H-11 are independent of each other.
 
 ## Cross-Area Dependencies
 
@@ -315,6 +356,7 @@ H-01 is the critical path — unlocks five downstream tickets (H-02, H-03, H-04,
 - **H-08** (narration callbacks) references narration text from **H-02** (first-meeting moments) — callbacks echo introduction lines. H-02 should be written first so callback text can reference it.
 - **H-09** (epilogue) is the narrative mirror of **H-07** (opening crawl). Together they bookend the entire experience. H-09 transitions to **B-10a** (win screen). Should play Act 5 resolved chord from **G-03** (emotional arc audio).
 - **H-10** (bonus level) should be accessible from **B-08** (level select) as a special post-game entry. Star challenges from **H-05** (complete) apply.
+- **H-11** (trigger-based narration zones) displays text via the narration ribbon from **B-07** (contextual HUD, complete). Zone detection uses bumpy AABB overlap, same pattern as **D-13** (checkpoint zones). Narration zones and checkpoints are complementary invisible zone types — both are placed by level designers in Act 3-5 levels.
 
 ## Technical Notes
 
@@ -329,3 +371,4 @@ H-01 is the critical path — unlocks five downstream tickets (H-02, H-03, H-04,
 - Narration callbacks (H-08): these are most powerful when they use slightly altered phrasing of the original line, not exact quotes. Memory is imprecise — the callback should feel like remembering, not quoting.
 - Epilogue (H-09): the "cannot skip entirely" design decision is deliberate. The player earned this moment by completing 30 levels. Rushing past it cheapens the payoff. However, space-to-advance respects player agency.
 - Bonus level (H-10): level 36 should be flagged differently from main campaign levels so the game knows L30 is still the "final" level for narrative purposes (H-04 finale, H-09 epilogue). Bonus levels don't trigger the ending sequence.
+- Trigger-based narration zones (H-11): use `set[int]` for `triggeredZones` (indexed by zone order in the level's seq) — efficient O(1) lookup, reset to empty on level restart. If narration is already playing when a zone triggers, queue the text — the existing narration system should support a `pendingNarration: seq[string]` or similar queue. Zones with `requireAll=true` require iterating all characters per frame — acceptable cost for 2-4 zones per level. `characterFilter` comparison: match against character name string for readability in level definitions.
