@@ -130,3 +130,29 @@ Done. Changes across 3 files:
 ```text
 lean 2–3° with direction-reversal overshoot (−1° for 0.1s), Cara wall-slide compress (0.90×/1.05×, 5° lean, 1.5px wall offset).\n- **`src/systems/render_backend.nim`** — Added `drawRotatedFilledRectBottom` that rotates around center-bottom anchor.\n- **`src/systems/renderer.nim`** — Character body draw uses bottom-anchored rotation when |rotation| > 0.1°; wall-slide offset applied to position.","stop_reason":"end_turn","session_id":"1969a760-fea7-48c7-a4e3-f8cb227dae56","total_cost_usd":0.8777342500000002,"usage":{"input_tokens":30,"cache_creation_input_tokens":32277,"cache_read_input_tokens":962056,"output_tokens":7793,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":32277,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":30,"outputTokens":7793,"cacheReadInputTokens":962056,"cacheCreationInputTokens":32277,"webSearchRequests":0,"costUSD":0.8777342500000002,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"7a78ca41-9d0e-4756-b0db-db6b590c4d64"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m17s
+
+**Review Reasoning:** Reviewing the diff against all five previous review items and the ticket spec:
+
+**Fall stretch:** Threshold correctly set to 200.0, deformation values −0.10/+0.15 with proper `fallT = clamp((vy - 200) / (MAX_FALL_SPEED - 200), 0, 1)` — gives exactly 0.90× width and 1.15× height at terminal velocity. ✓
+
+**Movement lean:** 2-3° range via `sign * (2.0 + 1.0 * leanT)` where leanT scales with |vx|/180. ✓
+
+**Direction reversal overshoot:** Sign change detection triggers `leanOvershootTimer = 0.1`, and during overshoot targets `overshootSign * 1.0` (−1° in the opposite direction) before lerping to the new target. ✓
+
+**Cara wall-slide compress:** Values corrected to `min(squashX, 0.90)` / `max(squashY, 1.05)`, 5° lean into wall, 1.5px offset (within spec's 1-2px range). ✓
+
+**Wall offset in renderer:** `ch.wallSlideOffsetX` correctly added to `dx` calculation. ✓
+
+**Render infrastructure:** `drawRotatedFilledRectBottom` anchors at `(cx = x + w/2, cy = y + h)` — feet stay planted. Applied consistently across dying/respawning/normal states with a 0.1° threshold to skip the transform when unnecessary. ✓
+
+**Conventions:** Import block style with `std/math` added correctly. Doc comment inside proc. ✓
+
+All five review issues from the previous round are addressed with correct values. The implementation matches the spec.
+Approved. All five previous review issues are resolved: fall stretch threshold (200 px/s), deformation magnitudes (−0.10/+0.15), direction-reversal overshoot (−1° for 0.1s), Cara wall-slide compress values (0.90×/1.05×), and wall offset (1.5px). The render infrastructure is correct throughout.
