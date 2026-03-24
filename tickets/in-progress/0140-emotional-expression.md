@@ -52,3 +52,24 @@ Done. Here's what was implemented across 4 files:
 ```text
 tered rotated rectangles.\n\n- **`src/systems/renderer.nim`**: Added confetti rendering loop after the regular particle system render, drawing each confetti piece as a rotated, alpha-faded rectangle.\n\n- **`src/game.nim`**: Updated `emitCompletionParticles` to call `emitConfetti` with each character's color and visual top position (`drawY`), producing 48-60 tumbling confetti pieces across 6 characters.","stop_reason":"end_turn","session_id":"ec31cf33-4f37-432c-90bc-0e41e9bb196a","total_cost_usd":1.5981622500000001,"usage":{"input_tokens":40,"cache_creation_input_tokens":61549,"cache_read_input_tokens":1871712,"output_tokens":11097,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":61549,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":40,"outputTokens":11097,"cacheReadInputTokens":1871712,"cacheCreationInputTokens":61549,"webSearchRequests":0,"costUSD":1.5981622500000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"afdfd912-5a01-4095-a0c0-cc5cdc63b260"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m26s
+
+**Review Reasoning:** Let me examine the key parts of the implementation before submitting my verdict.
+All key dependencies check out:
+
+- `blendWithWhite` exists at `particles.nim:84` ✓
+- `CHAR_COLORS` is a well-established constant used throughout the codebase ✓
+- `drawY()` exists on `Character` at `character.nim:231` ✓
+- `drawRotatedFilledRect` correctly uses boxy's transform stack (save/translate/rotate/drawRect/restore) ✓
+- `rand(2)` in Nim returns `[0, 2]` inclusive → `8 + rand(2)` = 8, 9, or 10 particles ✓
+- `ConfettiLife = 0.8`, `angularVelocity: randRange(-4.0, 4.0)`, gravity via `cp.vy += 280.0 * dt` all match spec ✓
+- `emitCompletionParticles` now calls `emitConfetti` with `c.drawY()` (visual top) instead of center ✓
+- Confetti rendered inside `renderGameplay` — naturally persists beneath any fade-out overlay ✓
+- Project conventions followed: PascalCase constants, doc comment inside proc with `##`, minimal implementation ✓
+Approved. The implementation correctly satisfies all ticket requirements: `ConfettiParticle` type with `angle`/`angularVelocity` fields, `emitConfetti` proc producing 8–10 particles per character with ±4 rad/s rotation, white-tinted character colors, 0.8s lifetime with gravity, emission from `drawY()` (visual top/bounce apex), rotated rect rendering via boxy's transform stack, and natural persistence through fade-out as part of `renderGameplay`.
