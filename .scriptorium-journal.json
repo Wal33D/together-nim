@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0073",
+  "timestamp": "2026-03-24T09:00:52Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0023-0073.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0073-act5-homecoming-narrative.md\n**Ticket ID:** 0073\n**Branch:** scriptorium/ticket-0073\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0073-act5-homecoming-narrative\n**Summary:** Add Act 5 homecoming narrative (interLevelNarration for levels 25-29), shared exit type for level 30 (single 200x80px zone all characters enter), multi-phase finale sequence (2s hold + 2x squash bounces, typewriter narration at 20 chars/sec, 1s delay, 2s warm white fade to credits), and enhanced credits with 6 characters side by side + \"Thank you for playing\" text.\n",
+      "contentHash": "61EBB176193024889154ADBAC20C00CFBD696569"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0073"
+}
