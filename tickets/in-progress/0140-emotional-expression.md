@@ -27,3 +27,8 @@ Use **vmath** (`vmath` library, treeform) for Vec2 as used elsewhere in the part
 **Testing:** Complete a level. Verify confetti emits from near the top of each character, individual pieces visibly rotate/tumble as they fall, colors are character-tinted, and confetti persists through the fade-out.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0140-emotional-expression
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change adding rotation fields and a new emission proc to an existing particle system; the pixie rotation rendering for tumbling rects is the main complexity, but the well-structured 328-line particle system reduces integration risk to one attempt.
