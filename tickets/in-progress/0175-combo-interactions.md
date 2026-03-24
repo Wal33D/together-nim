@@ -161,3 +161,8 @@ Automatic merge failed; fix conflicts and then commit the result.
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 25m57s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Four-file additive change touching the central physics system with merge conflict risk on game.nim (proven by prior attempt), combo detection logic integrating with existing stacking/riding mechanics, and three specific review fixes required — likely needs 2 attempts due to integration complexity and conflict resolution.
