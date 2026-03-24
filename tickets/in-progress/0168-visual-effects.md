@@ -36,3 +36,8 @@ Ensure all 6 characters emit landing dust puffs on ground contact, with intensit
 **Testing:** Drop each of the 6 characters from a height. All produce dust puffs. Bruno's dust is visibly larger/wider than Pip's. A short hop produces fewer particles than a long fall.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0168-visual-effects
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Multi-file change across particles.nim and game.nim/physics.nim, but the particle system already has 14 emission types providing clear patterns to follow; per-character branching and formula logic are well-specified, one attempt expected.
