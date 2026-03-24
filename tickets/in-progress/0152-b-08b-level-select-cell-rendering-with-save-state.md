@@ -94,3 +94,8 @@ But the code unconditionally calls `drawCenteredText` for all three states, incl
 **Verdict: Request Changes**
 
 One issue needs fixing: locked cells still render the level number (with faded gray text), but the spec explicitly says locked cells show "no number." The `drawCenteredText` call must be conditional on the cell being completed or available, not called for all three states. Everything else in the implementation is correct.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Moderate UI rendering logic in ui.nim with three visual states driven by save data lookups, follows established Silky/Boxy patterns, one attempt expected with minor review fix likely.
