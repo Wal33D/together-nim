@@ -39,3 +39,8 @@ Add two additional parallax layers to each backdrop theme and introduce per-act 
 **Testing:** Play levels in Acts 1–5. Verify two additional depth layers are visible in each, each with the correct act-appropriate color. Cross an act boundary and verify the palette crossfades smoothly.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0166-visual-effects
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file change to an existing 438-line backdrop system with moderate logic complexity (procedural shape generation, per-act color palettes via chroma, crossfade state management), but low integration risk since patterns exist in the current parallax infrastructure.
