@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0030",
+  "timestamp": "2026-03-24T08:09:44Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0006-0030.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0030-level-select.md\n**Ticket ID:** 0030\n**Branch:** scriptorium/ticket-0030\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0030-level-select\n**Summary:** Add gamepad A/B button support for level select screen and 16 new tests. A button launches selected level, B button returns to menu. D-pad navigation flows through padXPressed flags to together.nim (no handlers in gamepad.nim) to avoid the double-movement bug from prior attempts. Tests cover level select state, cursor wrapping, locked level rejection, gamepad interactions, and save system level availability.\n",
+      "contentHash": "69EBECCADCD69A4CB642E3475A73CD5B9D717B2A"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0030"
+}
