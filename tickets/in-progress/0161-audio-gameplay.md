@@ -35,3 +35,8 @@ priority: medium
 **Testing:** Complete a level in each act. Act 1 (C major) — warm bright arpeggio. Act 3 (D minor) — subtly darker. Act 4 (A minor) — melancholy. Act 5 (C open fifth) — open and triumphant. Duration stays short (~300 ms total).
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0161-audio-gameplay
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change building on existing TonalPalette infrastructure (D-02 complete); main work is replacing fixed arpeggio frequencies with palette lookups, adding triangle wave synthesis with vibrato on the final note, and threading the act index from game.nim to the audio proc — moderate synthesis logic but low integration risk since the palette system is already in place.
