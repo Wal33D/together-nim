@@ -425,3 +425,47 @@ All tests pass. No `together_save.json` committed, no `normalizeAxis*` export ma
 ```text
 amepad.nim`** — Added `of levelSelect: game.handleKey(KeyEnter)` to ButtonA handler.\n- **`src/systems/ui.nim`** — Added 5th \"Levels\" button to pause modal (panel height 280→330, Settings/Levels side-by-side), `cyclePauseSelection` count 4→5, `of 4: game.state = levelSelect` in `activateFocusedAction`.\n\nAll tests pass. No `together_save.json` committed, no `normalizeAxis*` export marker touched.","stop_reason":"end_turn","session_id":"d1abb99e-c5f9-42cc-8736-f9c8861d4ae0","total_cost_usd":0.9224117500000001,"usage":{"input_tokens":24,"cache_creation_input_tokens":47887,"cache_read_input_tokens":855246,"output_tokens":7815,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":47887,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":24,"outputTokens":7815,"cacheReadInputTokens":855246,"cacheCreationInputTokens":47887,"webSearchRequests":0,"costUSD":0.9224117500000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"bc8251da-56ed-4943-8b1c-0945cf5da61a"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 2m52s
+
+**Review Feedback:** The diff contains unintended changes far outside the ticket scope that must be reverted before merge.
+
+**1. `.gitignore` regression — critical**
+The diff removes `together_save.json` from `.gitignore`. On master this file is correctly gitignored. This branch undoes that, which will allow the save file to be committed again (the exact issue that caused two prior review rejections). Revert the `.gitignore` change — `together_save.json` must stay gitignored.
+
+**2. `src/systems/camera.nim` — out of scope**
+The multi-slot camera shake system (4 concurrent slots, additive offsets, `Shake` type, `MaxShakes` constant) is replaced with a single-slot implementation. This downgrades C-08a functionality that was already shipped to master. Revert entirely.
+
+**3. `src/systems/physics.nim` — out of scope**
+`hazardCharacters` is removed from `PhysicsResult`. This field was added for the hazard contact flash-shake in C-08b. Revert.
+
+**4. `src/game.nim` — out of scope**
+Multiple screen-effect triggers are removed: hazard contact flash-shake, velocity-scaled landing shake, button activation rumble, and death shake parameters are changed. These are C-08b features on master. Revert all of them.
+
+**5. `tests/test_camera.nim` and `tests/test_screen_effects.nim` — out of scope**
+Multi-shake tests are deleted and test assertions updated to match the simplified single-slot API. Revert.
+
+**What should remain in the diff (and is correct):**
+- `src/systems/gamepad.nim`: `of levelSelect: game.handleKey(KeyEnter)` ✓
+- `src/systems/ui.nim`: 5th "Levels" button in pause modal (panelH 280→330, Settings/Levels side-by-side, cyclePauseSelection 4→5, `of 4: game.state = levelSelect`) ✓
+
+The pause modal and gamepad changes are correct. Only the six out-of-scope file changes need to be reverted.
+
+**Review Reasoning:** Let me examine the current state of the relevant files to evaluate the diff properly.
+The full diff against master reveals significantly more changes than what was shown in the ticket summary. I need to flag these before submitting my review.
+**Review: Changes Requested**
+
+The ticket summary only showed `gamepad.nim` and `ui.nim`, but the full diff against master contains 8 files with significant unintended changes:
+
+1. **`.gitignore`** — `together_save.json` is being *removed* from gitignore (regression — it's correctly gitignored on master)
+2. **`camera.nim`** — multi-slot shake system (4 slots, additive, C-08a) replaced with single-slot downgrade
+3. **`physics.nim`** — `hazardCharacters` removed from `PhysicsResult`
+4. **`game.nim`** — hazard flash-shake, landing shake, and button rumble all removed (C-08b features)
+5. **`test_camera.nim` / `test_screen_effects.nim`** — multi-shake tests deleted
+
+The two changes that ARE correct (`gamepad.nim` + `ui.nim` pause modal) should remain. Everything else needs to be reverted.
