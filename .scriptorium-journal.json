@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0161",
+  "timestamp": "2026-03-24T09:07:23Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0024-0161.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0161-audio-gameplay.md\n**Ticket ID:** 0161\n**Branch:** scriptorium/ticket-0161\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0161-audio-gameplay\n**Summary:** Replace fixed-frequency level-complete arpeggio with act-themed fanfare. New playLevelCompleteFanfare(actIndex) proc derives 4-note fanfare from the act's TonalPalette (root, third, fifth, octave). Uses triangle waveform, legato timing (~300ms total), swelling amplitudes, and ±3 Hz vibrato on the final note. game.nim now passes actForLevel(currentLevel) at the level-complete trigger.\n",
+      "contentHash": "17FE144AFA5B852975418F124E1BB36CC108FACB"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0161"
+}
