@@ -46,3 +46,8 @@ When drawing a pressure plate:
 - Verify no visual pop at state transition edges.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0171-visual-effects
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Three-file change with well-specified constants and straightforward lerp/render logic — adding a float field, per-frame interpolation, and three visual effects (offset, color lighten, highlight line) — one attempt expected.
