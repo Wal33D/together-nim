@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0095",
+  "timestamp": "2026-03-24T07:51:17Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0095.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0095-sdl2-removal.md\n**Ticket ID:** 0095\n**Branch:** scriptorium/ticket-0095\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0095-sdl2-removal\n**Summary:** Export normalizeAxis (added `*` export marker) and added 6 unit tests covering min/max boundaries, near-zero midpoint, zero/negative span, and non-zero-based ranges. All 36 tests pass.\n",
+      "contentHash": "47B6682E3BB7E68F339A10FC3392742410409215"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0095"
+}
