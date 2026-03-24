@@ -230,3 +230,42 @@ Done. Changes across 5 files:
 ```text
 alos, stats fade-in at 2s, \"Thank you for playing\" at 5s/keypress, and Continue button. Added `won` case to `renderOverlay`.\n- **`src/systems/renderer.nim`**: Added `won` case to exhaustive `renderGame` switch.\n- **`src/systems/gamepad.nim`**: Added `won` case so gamepad A button triggers `handleKey`.\n- **`tests/test_game.nim`**: Updated test to expect `won` state (not `credits`) after final level.","stop_reason":"end_turn","session_id":"968eb07d-0efa-4cd8-9bd5-59db134a9443","total_cost_usd":3.0026712500000006,"usage":{"input_tokens":71,"cache_creation_input_tokens":77213,"cache_read_input_tokens":4185270,"output_tokens":17084,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":77213,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":71,"outputTokens":17084,"cacheReadInputTokens":4185270,"cacheCreationInputTokens":77213,"webSearchRequests":0,"costUSD":3.0026712500000006,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"24794787-9dc7-474c-ae35-7670f5614fbe"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m39s
+
+**Review Feedback:** **"Thank you for playing" never actually fades in**
+
+`src/systems/ui.nim` line 1376:
+```nim
+if game.wonThankYouShown:
+    let thankAlpha = clamp((t - 5.0) * 2.0, 0.0, 1.0)
+    let ta = uint8(max(thankAlpha, if game.wonThankYouShown: 1.0 else: 0.0) * 255)
+```
+
+The code is inside `if game.wonThankYouShown:`, so the inner ternary `if game.wonThankYouShown: 1.0 else: 0.0` is always `1.0`. That makes `max(thankAlpha, 1.0) = 1.0` in every case, and `ta = 255` always. The text instantly appears at full opacity; the fade computed by `clamp((t - 5.0) * 2.0, ...)` is never used.
+
+The spec says "After 5s or any key press, 'Thank you for playing' **fades in**."
+
+Fix the alpha calculation to distinguish the two triggers:
+
+```nim
+if game.wonThankYouShown:
+  # Key-press triggered before 5 s → show immediately.
+  # Timer triggered at 5 s+ → fade in over 0.5 s.
+  let ta = if game.wonTimer >= 5.0:
+    uint8(clamp((game.wonTimer - 5.0) * 2.0, 0.0, 1.0) * 255)
+  else:
+    uint8(255)
+  let thankY = baseY + 270
+  drawCenteredText(sk, layout, "Body", "Thank you for playing.", layout.centerX,
+                   layout.p(0, thankY).y, rgbx(200, 210, 228, ta))
+```
+
+**Review Reasoning:** Let me examine the critical rendering logic before submitting.
+The bug is confirmed. On line 1374 we're already inside `if game.wonThankYouShown:`, so the inner ternary on line 1376 (`if game.wonThankYouShown: 1.0 else: 0.0`) is always `1.0`, making `max(thankAlpha, 1.0)` always `1.0` and `ta` always 255. The fade-in is completely non-functional — the text pops to full opacity instantly in all cases.
+**Changes requested.** The implementation is otherwise correct — all six issues from the prior review were addressed, the test failure is fixed, and the core state machine is sound. One remaining bug: the `max(thankAlpha, 1.0)` expression on line 1376 nullifies the fade since the surrounding `if game.wonThankYouShown:` guard makes the inner ternary a constant `1.0`. The fix (shown in the feedback) is a 3-line change.
