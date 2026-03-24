@@ -60,3 +60,47 @@ Done. Here's what was implemented:
 ```text
 city (up to 3px, 150ms), only triggers above a 0.4 threshold\n- **Death shake**: tuned from 4px/300ms to 6px/400ms, now includes a red flash overlay (180,30,30 for 180ms)\n- **Button rumble**: 1.5px/120ms on button activation edge\n\n**Tests** - Updated `test_camera.nim` and `test_screen_effects.nim` to use the new `shakes[0]` array access. Added tests for multi-slot occupancy and additive magnitude. All 30 tests pass.","stop_reason":"end_turn","session_id":"3576cf5c-af10-4983-b401-04f77d58a0f0","total_cost_usd":1.50947975,"usage":{"input_tokens":40,"cache_creation_input_tokens":58389,"cache_read_input_tokens":1697197,"output_tokens":11830,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":58389,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":40,"outputTokens":11830,"cacheReadInputTokens":1697197,"cacheCreationInputTokens":58389,"webSearchRequests":0,"costUSD":1.50947975,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"3b18a133-2b62-420d-b53c-e00c32167dbc"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 59s
+
+**Review Feedback:** Several issues need to be fixed before this can merge:
+
+## Critical: Hazard contact flash-shake not implemented
+
+The ticket explicitly requires: **"Hazard contact flash-shake: ±4px, 0.15s duration. Paired with brief red-tinted screen flash (0.05s, 15% alpha red overlay). Fires on spike contact just before death."**
+
+This is entirely absent from the diff. The red flash added to the death sequence (`triggerFlash((r: 180, g: 30, b: 30), 0.18)`) fires *after* death is confirmed, not on hazard contact. The spec calls for a distinct event triggered on spike contact — check wherever hazard/spike collision is detected (likely `physics.nim` or the death handling in `game.nim` just before the death branch) and fire both the shake and flash there, separately from the death shake.
+
+## Minor: `together_save.json` accidentally committed
+
+The file `together_save.json` (a runtime save file) was committed to the repo. This should not be tracked in version control. Remove it and add it to `.gitignore` if not already present.
+
+## Minor: Button rumble parameters don't match spec
+
+Spec: **±1px, 0.08s**. Implemented: `1.5px / 0.12s`. Adjust to match the spec values — the intent is a subtle, subliminal rumble.
+
+## Minor: Death shake duration doesn't match spec
+
+Spec: **±6px, 0.25s**. Implemented: `6.0px / 0.4s`. The intensity is correct but the duration should be 0.25s, not 0.4s.
+
+## Minor: Inconsistent shake call path for landing
+
+The landing shake calls `game.camera.triggerShake(...)` directly, bypassing `screenEffects`. Death and button shakes (from `screenEffects.triggerShake`) go through the wrapper. The landing shake should use the same path for consistency.
+
+**Review Reasoning:** Now let me carefully review the diff against the ticket requirements.
+Review submitted as **request_changes**. Key issues found:
+
+1. **Critical** — Hazard contact flash-shake is completely missing. The spec requires a distinct shake+flash event on spike contact (before death), not just at death. This is a listed requirement that was skipped.
+
+2. **`together_save.json` committed** — Runtime save file shouldn't be in the repo.
+
+3. **Button rumble parameters off** — 1.5px/120ms vs spec's 1px/80ms.
+
+4. **Death shake duration off** — 0.4s vs spec's 0.25s.
+
+5. **Landing shake bypasses `screenEffects`** — Minor inconsistency in call path vs other shakes.
