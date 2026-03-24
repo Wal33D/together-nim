@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0110-settings-resolution",
+  "timestamp": "2026-03-24T07:09:54Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0110-settings-resolution.md",
+      "destination": "tickets/in-progress/0110-settings-resolution.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0110-settings-resolution.md",
+      "content": "---\n**ID:** 0108\n**Title:** Wire gamepad one-shot press flags to settings and pause menu navigation\n**Area:** settings-resolution\n**Priority:** medium\n**Status:** open\n**Depends:** 0107\n---\n\n## Context\n\nWith ticket 0107 adding `padUpJustPressed` / `padDownJustPressed` /\n`padLeftJustPressed` / `padRightJustPressed` / `padConfirmJustPressed` /\n`padBackJustPressed` flags to `src/systems/gamepad.nim`, `src/together.nim`\ncan now route these to the settings and pause menu handlers.\n\nCurrently the gamepad can only toggle pause (ButtonStart → KeyEscape) and jump\nin gameplay. It cannot navigate the pause menu or the settings screen at all.\n\n## Task\n\nIn `src/together.nim`, in `proc main()`, after the `pollControllerInput(g)`\ncall, add a block that reads and consumes the one-shot flags when a controller\nis connected:\n\n```nim\nif controllerConnected:\n  case g.state\n  of settings:\n    if padUpJustPressed:\n      g.cycleSettingsCursor(-1)\n    if padDownJustPressed:\n      g.cycleSettingsCursor(1)\n    if padLeftJustPressed:\n      case g.settingsCursor\n      of 0:\n        g.settingsWindowPreset =\n          (g.settingsWindowPreset - 1 + WindowPresets.len) mod WindowPresets.len\n        applySettingsChange(window, g, windowMode)\n      of 1, 2:\n        applySettingsChange(window, g, windowMode)\n      else: discard\n    if padRightJustPressed:\n      case g.settingsCursor\n      of 0:\n        g.settingsWindowPreset =\n          (g.settingsWindowPreset + 1) mod WindowPresets.len\n        applySettingsChange(window, g, windowMode)\n      of 1, 2:\n        applySettingsChange(window, g, windowMode)\n      else: discard\n    if padConfirmJustPressed:\n      if g.settingsCursor == 3:   # Back row\n        g.state = g.previousState\n        playSound(soundMenuBack)\n      elif g.settingsCursor >= 0 and g.settingsCursor <= 2:\n        applySettingsChange(window, g, windowMode)\n    if padBackJustPressed:\n      g.state = g.previousState\n      playSound(soundMenuBack)\n  of paused:\n    if padUpJustPressed:\n      ui.cyclePauseSelection(-1)\n    if padDownJustPressed:\n      ui.cyclePauseSelection(1)\n    if padConfirmJustPressed:\n      ui.activateFocusedAction(g)\n  else:\n    discard\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0110-settings-resolution\n",
+      "contentHash": "03A08D8AE43439EA268B970F70C7893A5AEC8EC7"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0110-settings-resolution"
+}
