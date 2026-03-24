@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0155",
+  "timestamp": "2026-03-24T02:13:34Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0155.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0155-b-10b-win-screen-confetti-and-sparkle-particles.md\n**Ticket ID:** 0155\n**Branch:** scriptorium/ticket-0155\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0155-b-10b-win-screen-confetti-and-sparkle-particles\n**Summary:** Added emitWinConfetti and emitWinSparkle procs to particles.nim. emitWinConfetti bursts 50 particles upward from the bottom of the screen with random CHAR_COLORS, gravity arc, and 3-4s lifetime. emitWinSparkle emits single gentle sparkles at random screen positions. Integrated into won state: confetti burst on entry, continuous sparkle emission during update, and particle rendering in the won renderer case.\n",
+      "contentHash": "A91B49622C001945B1786474F69E372E93ACC405"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0155"
+}
