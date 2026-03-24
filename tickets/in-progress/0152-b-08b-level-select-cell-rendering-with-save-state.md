@@ -115,3 +115,13 @@ Done. The fix hides the level number on locked cells and properly differentiates
 ```text
 ration_ms":71213,"duration_api_ms":68986,"num_turns":13,"result":"Done. The fix hides the level number on locked cells and properly differentiates all three visual states:\n\n- **Completed**: filled act color (alpha 200), bright white text, green completion bar\n- **Available**: low-alpha act color fill (40), outlined with act color (160), act-colored text\n- **Locked**: dim gray fill (60,64,72), muted edges, no level number","stop_reason":"end_turn","session_id":"e17b81a2-8d53-481a-b8f0-1d4ff6f77d83","total_cost_usd":0.2757035,"usage":{"input_tokens":15,"cache_creation_input_tokens":11210,"cache_read_input_tokens":273082,"output_tokens":2761,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":11210,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":15,"outputTokens":2761,"cacheReadInputTokens":273082,"cacheCreationInputTokens":11210,"webSearchRequests":0,"costUSD":0.2757035,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"91d17a96-82a2-4d7c-9f16-5abd3a39cc19"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 43s
+
+**Review Reasoning:** The fix directly addresses the requested change: `drawCenteredText` is now wrapped in `if not locked:`, so locked cells render as a dim gray silhouette with no number. All three visual states are correctly distinct, and the save system integration was already correct. This is ready to merge.
+Approved. The fix is correct — locked cells no longer render the level number, satisfying the ticket spec's "dim gray silhouette, no number" requirement.
