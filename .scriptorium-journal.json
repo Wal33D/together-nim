@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0103",
+  "timestamp": "2026-03-24T09:07:24Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0026-0103.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0103-menu-ui.md\n**Ticket ID:** 0103\n**Branch:** scriptorium/ticket-0103\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0103-menu-ui\n**Summary:** Add Levels button to pause modal and gamepad levelSelect confirm. Minimal 2-file change (18 insertions, 2 deletions): cyclePauseSelection count 4→5, activateFocusedAction paused case gets \"of 4: levelSelect\", Settings/Levels buttons side-by-side in pause modal, gamepad ButtonA handles levelSelect via handleKey(KeyEnter). No out-of-scope regressions.\n",
+      "contentHash": "25E624F1C6E827B0E44E2D8BC4EC647D29793273"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0103"
+}
