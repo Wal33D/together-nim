@@ -502,3 +502,22 @@ All 351 tests pass.
 ```text
 st double-movement regression).\n- **`test_save.nim`** — 4 new tests: `savedContinueLevel` default, `levelAvailable` for unlocked/locked, `levelCompleted` default.\n\nAll 351 tests pass.","stop_reason":"end_turn","session_id":"8f5ad446-746a-4724-aa3a-20d0079327fa","total_cost_usd":3.312075700000001,"usage":{"input_tokens":55,"cache_creation_input_tokens":91010,"cache_read_input_tokens":4104047,"output_tokens":19500,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":91010,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":55,"outputTokens":19500,"cacheReadInputTokens":4104047,"cacheCreationInputTokens":91010,"webSearchRequests":0,"costUSD":3.108611000000001,"contextWindow":200000,"maxOutputTokens":64000},"claude-haiku-4-5-20251001":{"inputTokens":139,"outputTokens":7002,"cacheReadInputTokens":833607,"cacheCreationInputTokens":67964,"webSearchRequests":0,"costUSD":0.2034647,"contextWindow":200000,"maxOutputTokens":32000}},"permission_denials":[],"fast_mode_state":"off","uuid":"67d35702-22f5-44b3-86ea-d9f18987ed4b"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 2m11s
+
+**Review Reasoning:** Let me read the relevant files to verify the implementation before making my decision.
+The implementation is confirmed. Key checks:
+
+- `levelSelect` GameState present in the enum and handled in `handleKey` (Escape → menu), `update` (timer decay), and `ui.nim` (full grid rendering)
+- `launchSelectedLevel` correctly rejects locked levels (`levelAvailable` check) and sets `levelSelectRejectTimer = 0.25` on rejection
+- Gamepad A button calls `launchSelectedLevel()`, B button sets `game.state = menu` — both correct
+- No D-pad handlers in `gamepad.nim` for levelSelect — navigation flows through `padXPressed` flags in `together.nim`, avoiding the double-movement bug
+- Cursor zero-initialized by Nim (always starts at 0,0), sidestepping the -1 bug entirely — no `enterLevelSelect` proc needed
+- Regression test guards D-pad doesn't directly move cursor
+- 16 new tests, 351 total pass
+Approved. The gamepad A/B support is correctly wired, the double-movement regression is guarded by a test, and the cursor initialization avoids the prior -1 bug entirely by relying on Nim's zero-initialization rather than an explicit `enterLevelSelect` proc. All 351 tests pass.
