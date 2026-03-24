@@ -210,3 +210,8 @@ Merge with strategy ort failed.
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted trivial, actual was complex with 1 attempt(s) in 1m32s.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: The code change itself is trivial (find-and-replace rename across 2 files), but three consecutive merge-queue failures due to dirty worktree state in gamepad.nim mean the agent must first resolve the uncommitted local changes before performing the rename and merging — this operational prerequisite elevates it from trivial to easy with slightly more overhead.
