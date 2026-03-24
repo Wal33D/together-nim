@@ -98,3 +98,39 @@ Done. Changes:
 ```text
 te(buttonIndex: int)` proc with a 3-stage envelope — 5ms ramp-up attack, 80ms flat sustain, 40ms exponential decay — at amplitude 0.15. Stub added for non-audio builds.\n- **`src/systems/ui.nim`**: Replaced all 5 `playSound(soundMenuHover)` calls with `playMenuHoverNote(index)` in `cycleMenuSpotlight`, `cycleMenuCursor`, `cyclePauseSelection`, `cycleSettingsCursor`, and the settings mouse-hover handler.","stop_reason":"end_turn","session_id":"dcb7f82c-5bb8-4a7a-ab82-2f26fb82930e","total_cost_usd":0.7197072500000004,"usage":{"input_tokens":23,"cache_creation_input_tokens":33735,"cache_read_input_tokens":703597,"output_tokens":6278,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":33735,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":23,"outputTokens":6278,"cacheReadInputTokens":703597,"cacheCreationInputTokens":33735,"webSearchRequests":0,"costUSD":0.7197072500000004,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"03887b1a-f6dd-4ec1-8e9a-d97e01647e37"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 44s
+
+**Review Feedback:** The audio synthesis and ui.nim wiring are correct — all three previous review issues (duration, amplitude, envelope) are now properly fixed. However two stray files were accidentally included in the commit:
+
+1. `src/systems/audio` — a compiled binary executable was committed (shown as a binary diff from /dev/null). Remove this from git (`git rm src/systems/audio`) and ensure it is gitignored.
+
+2. `together_save.json` — a runtime save file was committed. Remove it from git and add it to .gitignore if not already present.
+
+The implementation itself is ready to merge once these two files are removed from the branch.
+
+**Review Reasoning:** Reviewing the diff against ticket requirements:
+
+**Implementation — correct:**
+- `MenuHoverFreqs` const with exact spec values ✅
+- `playMenuHoverNote*(buttonIndex: int)` with `clamp` guard ✅
+- 3-stage envelope: 5ms `envRampUp` → 80ms `envFlat` → 40ms `envDecay` ✅
+- Amplitude 0.15 on all three notes ✅
+- `wfSine` waveform ✅
+- `totalSamples` summed correctly ✅
+- Non-audio stub added ✅
+- All 5 call sites in `ui.nim` updated ✅
+
+**Issues — two stray files in the diff:**
+1. `src/systems/audio` (binary, 100755) — a compiled executable was accidentally committed. Should never be in git.
+2. `together_save.json` — a runtime save file was accidentally committed. Should be gitignored.
+
+These need to be removed before merge.
+Review submitted as **request_changes**.
+
+The audio implementation is correct and fully addresses all prior feedback (3-stage envelope, 0.15 amplitude, 125ms total duration). The only blocker is two accidentally committed files: the compiled `src/systems/audio` binary and `together_save.json`. Once those are removed from the branch, this is ready to approve.
