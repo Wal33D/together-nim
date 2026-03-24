@@ -44,3 +44,8 @@ directly where the test is solely about the acceleration formula, not landing).
 ## Testing
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0119-audio-gameplay
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file test addition requiring understanding of physics system internals and careful setup of test fixtures (character, level, grounded state), but no production code changes — moderate logic complexity with frame-counting assertions, one attempt expected.
