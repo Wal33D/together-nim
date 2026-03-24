@@ -35,3 +35,5 @@ Add:
 proc emitSuperBounce*(x, y: float) =
   ## Emit 10 particles in a 90-degree upward fan from (x, y).
   ## Pink (#FF6B9D) and brown (#6B4423) mixed, velocity 100–200 px/s, life 0.4 s.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0176-combo-interactions
