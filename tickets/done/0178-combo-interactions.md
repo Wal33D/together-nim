@@ -85,3 +85,75 @@ Review submitted as **approve with warnings**. The core mechanic (landing detect
 1. **Glow doesn't hold for the invulnTimer duration** — the proximity lerp immediately starts decaying the boost; should be conditioned on `invulnTimer > 0` in the render path or restored on timer expiry.
 2. **Ring lifetime 0.5s vs 0.3s specified.**
 3. **Audio amplitude (0.25/0.20 vs 0.08) and duration (120ms vs 60ms)** — louder and longer than the spec.
+
+## Merge Queue Success
+- Summary: Implement Felix-Ivy graceful landing combo: when both land within 0.15s, they receive 0.5s invulnerability, a golden ring expands from their midpoint, glows intensify, and a harmonic chime plays. Changes span character fields (invulnTimer, lastLandingTime), physics (invulnerability guard in hazard check), particles (golden ring emitter), audio (dual-tone harmonic chime), and game loop (landing combo detection).\n
+### Quality Check Output
+```text
+trigger for non-Pip character
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 726
+- coding_wall_seconds: 228
+- test_wall_seconds: 20
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 561191
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: overestimated
+- brief_summary: Predicted medium, actual was easy with 1 attempt(s) in 12m6s.
