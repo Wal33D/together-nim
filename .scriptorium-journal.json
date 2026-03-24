@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0180",
+  "timestamp": "2026-03-24T10:18:15Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0003-0180.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0180-menu-ui.md\n**Ticket ID:** 0180\n**Branch:** scriptorium/ticket-0180\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0180-menu-ui\n**Summary:** Add MenuBgChar struct with 6 Game-owned drifting background characters for menu UI. Replaces old module-level BgChar system with save-aware rendering (muted color for unlocked, dark silhouette for locked). Includes parallax depth via scale field and bounce physics. Fixes missing storyBeat case in renderGame.\n",
+      "contentHash": "7F9CA034AE6A78D7499D13221C9D5BC20E41E074"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0180"
+}
