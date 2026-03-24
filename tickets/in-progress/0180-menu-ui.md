@@ -25,3 +25,8 @@ type
     charIndex*: int
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0180-menu-ui
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: New struct definition plus update/render logic across 2-3 files (game.nim, render_backend.nim), straightforward bounce physics and alpha-blended rendering with save-awareness for locked characters, one attempt expected.
