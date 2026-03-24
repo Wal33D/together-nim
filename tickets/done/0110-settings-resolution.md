@@ -203,3 +203,75 @@ ume, confirm on cursor 0-2 and back on cursor 4, back button) and paused (d-pad 
 
 The implementation is correct and clean.
 Approved. The implementation correctly wires gamepad one-shot flags to settings and pause menu navigation. The two deviations from the ticket spec (cursor 4 for Back row, added volume control on cursor 3) both align with the actual codebase. No double-firing, clean separation of concerns, all 35 tests pass.
+
+## Merge Queue Success
+- Summary: Wire gamepad one-shot press flags (padConfirmPressed, padBackPressed) to settings and pause menu navigation. Moves settings-specific gamepad handling from handleControllerButton to a one-shot flag block in main(), enabling d-pad/confirm/back in both settings and pause menus without double-handling. Removes pad flag checks from handleKeyboardInput for settings/paused states. All 35 tests pass.\n
+### Quality Check Output
+```text
+platform uses sinusoidal ease
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 701
+- coding_wall_seconds: 368
+- test_wall_seconds: 21
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 523851
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: accurate
+- brief_summary: Predicted easy, actual was easy with 1 attempt(s) in 11m41s.
