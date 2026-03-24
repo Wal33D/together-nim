@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0161",
+  "timestamp": "2026-03-24T09:17:25Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0028-0161.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0161-audio-gameplay.md\n**Ticket ID:** 0161\n**Branch:** scriptorium/ticket-0161\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0161-audio-gameplay\n**Summary:** Add act-themed level complete fanfare with triangle waveform. Replaces fixed 300-400-500-600 Hz arpeggio with palette-derived 4-note fanfare (root→third→fifth→octave). Uses triangle waveform, swelling amplitudes (0.12→0.22), and vibrato on final note. Fixes Act 5 zero-frequency bug by falling back to root×1.498 when baseFreqs[2] is zero.\n",
+      "contentHash": "74D5A90A1F95026057F95460062962DC5E3F6755"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0161"
+}
