@@ -33,3 +33,5 @@ priority: medium
 **Files:** `src/systems/audio.nim`, `src/game.nim`
 
 **Testing:** Complete a level in each act. Act 1 (C major) — warm bright arpeggio. Act 3 (D minor) — subtly darker. Act 4 (A minor) — melancholy. Act 5 (C open fifth) — open and triumphant. Duration stays short (~300 ms total).
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0161-audio-gameplay
