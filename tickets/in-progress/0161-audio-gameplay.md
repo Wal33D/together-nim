@@ -137,3 +137,24 @@ Done. Here's what was implemented:
 ```text
 n- Amplitudes swell: 0.12, 0.15, 0.18, 0.22\n- Added no-op stub for non-audio builds\n\n**`src/game.nim`:**\n- Replaced `playSound(soundLevelComplete)` with `playLevelCompleteFanfare(actForLevel(game.currentLevel))`\n\n**`tests/test_audio.nim`:**\n- Added test verifying the proc is safe for all 5 acts\n- Added specific Act 5 test asserting the zero-frequency fallback produces a valid frequency (>1.0 Hz)","stop_reason":"end_turn","session_id":"70f09d3a-fd34-4be4-ad0c-d2d7793151ee","total_cost_usd":1.2477857500000002,"usage":{"input_tokens":831,"cache_creation_input_tokens":43555,"cache_read_input_tokens":1456524,"output_tokens":9726,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":43555,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":831,"outputTokens":9726,"cacheReadInputTokens":1456524,"cacheCreationInputTokens":43555,"webSearchRequests":0,"costUSD":1.2477857500000002,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"b4761047-8f88-40ca-b7b6-9b908b632390"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m6s
+
+**Review Reasoning:** The diff looks correct. Let me verify the key implementation details before submitting.
+
+The implementation correctly addresses all ticket requirements and the previous review's Act 5 bug:
+
+- **Triangle waveform**: `wfTriangle` added with correct formula `2.0 * abs(2.0 * (phase - floor(phase + 0.5))) - 1.0`
+- **4-note fanfare**: root → third → fifth → octave, derived from `ActPalettes[idx]`
+- **Act 5 fix**: `if palette.baseFreqs[2] > 1.0: palette.baseFreqs[2] else: root * 1.498` prevents the DC-signal artifact
+- **Durations**: 60ms × 3 (80ms - 20ms overlap) + 120ms for note 4
+- **Amplitudes**: 0.12, 0.15, 0.18, 0.22 swell
+- **Vibrato on note 4**: Linear sweep ±3 Hz — a reasonable approximation given the synthesis system's linear `freqStart`/`freqEnd` interpolation (the 6 Hz rate would produce < 1 full cycle in 120ms anyway)
+- **game.nim**: Correctly passes `actForLevel(game.currentLevel)`
+- **Tests**: Both the "safe for all acts" and Act 5 zero-frequency fallback tests are present
+Approved. The implementation correctly handles all ticket requirements including the Act 5 zero-frequency fix from the prior review cycle.
