@@ -45,3 +45,19 @@ Done. Here's what was implemented across 3 files:
 ```text
 alized to 0.0\n- **`src/game.nim`**: After the existing `isolationTimer` logic, `isolationSat` ramps toward 1.0 over ~10s of isolation (proportional to timer), and decays quickly (4x/sec multiplier) when a neighbour is within range\n- **`src/systems/renderer.nim`**: When `isolationSat > 0.001`, applies `chroma.desaturate` (up to 85% desaturation at full isolation) to the character's display color before any other color effects","stop_reason":"end_turn","session_id":"387da330-938c-4896-ad36-b17b7b722835","total_cost_usd":0.761832,"usage":{"input_tokens":28,"cache_creation_input_tokens":35450,"cache_read_input_tokens":792609,"output_tokens":5753,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":35450,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":28,"outputTokens":5753,"cacheReadInputTokens":792609,"cacheCreationInputTokens":35450,"webSearchRequests":0,"costUSD":0.761832,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"67c914b6-0d3a-47d9-8270-e04c7de83455"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 46s
+
+**Review Reasoning:** The diff is clean and complete. Let me verify the key requirements:
+
+1. **`character.nim`** — `isolationSat*: float` added with exact comment from spec, initialized to `0.0` ✅
+2. **`game.nim`** — `targetSat` ramps to 1.0 over ~10s (`isolationTimer * 0.1`), lerps smoothly toward it; on reconnect, multiplicative decay (`1.0 - 4.0 * scaledDt`) provides fast bloom-back ✅
+3. **`renderer.nim`** — guarded by `> 0.001`, converts to chroma color, applies up to 85% desaturation, clamps output, applied before other color effects ✅
+
+Code style is correct: `let` for immutable, complete-sentence comments, no unrelated changes.
+Approved. The implementation is minimal, correct, and matches the ticket spec exactly across all three files.
