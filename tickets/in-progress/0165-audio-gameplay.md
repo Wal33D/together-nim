@@ -30,3 +30,5 @@ priority: medium
      DeathAttackMs    = 10
      DeathSustainMs   = 200
      DeathDecayMs     = 100
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0165-audio-gameplay
