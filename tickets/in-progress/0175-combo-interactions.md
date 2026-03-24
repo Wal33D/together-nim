@@ -30,3 +30,8 @@ proc emitComboReady*(x, y: float; color1, color2: chroma.Color) =
   ## Emit a single small sparkle particle at (x, y) alternating between color1 and color2.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0175-combo-interactions
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Four-file additive change with well-specified combo detection logic in physics.nim, new particle proc following existing patterns, and simple state additions — moderate integration risk touching the central physics system but all changes are additive with clear specs.
