@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0138",
+  "timestamp": "2026-03-24T00:11:58Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0138.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0138-emotional-expression.md\n**Ticket ID:** 0138\n**Branch:** scriptorium/ticket-0138\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0138-emotional-expression\n**Summary:** Add slow-motion beat before level complete celebration. Added dynamicTimeScale and slowMotionTimer fields to Game. On win trigger, dynamicTimeScale is set to 0.5 for a 0.4s real-time pause. When the timer expires, dynamicTimeScale restores to 1.0 and the celebration sequence (bounces, particles, flash, transition) begins.\n",
+      "contentHash": "D365863F7ADECF0E37CBBFF16E0062952BFCC3D9"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0138"
+}
