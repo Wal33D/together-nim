@@ -32,3 +32,8 @@ proc setCharacterActive*(charIdx: int, active: bool) =
   discard pthread_mutex_unlock(addr gAudioMutex)
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0144-0138-silence-character-oscillators-during-death-and-respawn
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Adds a small 7-line exported proc to audio.nim and hooks it into existing death/respawn logic in game.nim; oscillator infrastructure already exists, minimal integration risk, one attempt expected.
