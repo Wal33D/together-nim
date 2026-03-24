@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0177-combo-interactions",
+  "timestamp": "2026-03-24T09:36:33Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0177-combo-interactions.md",
+      "destination": "tickets/in-progress/0177-combo-interactions.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0177-combo-interactions.md",
+      "content": "---\nid: \"0177\"\ntitle: \"Cara-Luca wall-float relay combo\"\npriority: medium\nstatus: open\narea: combo-interactions\ndepends: [\"0175\"]\n---\n\n**Area:** combo-interactions\n**Depends:** 0175\n\n## Summary\n\nWhen Cara wall-slides and Luca is directly below her within 60 px horizontally, Luca's float ability slows Cara's wall-slide descent to half speed. A faint animated connection line and boosted glow provide visual feedback.\n\n## What to do\n\n### Physics (`src/systems/physics.nim`)\n\n- Detect relay condition each frame (no jump input required — this is a continuous passive effect):\n  - Cara is in wall-slide state: touching a wall and falling (`vy > 0`, capped at 120 px/s).\n  - Luca's `x` position is within 60 px horizontally of Cara's `x`.\n  - Luca is at any `y` below Cara (`luca.y > cara.y`).\n- While the relay is active, cap Cara's wall-slide `vy` at `60` px/s instead of `120` px/s. Add `WallFloatRelaySpeedCap = 60.0` to `src/constants.nim`.\n- Break the link and restore the normal cap when Cara leaves the wall or Luca moves > 60 px out of horizontal alignment. Use **bumpy**/**vmath** for the distance check.\n\n### Visual feedback (`src/systems/renderer.nim`)\n\n- **Glow boost:** While link is active, multiply Luca's glow alpha by `1.5`. Both characters' glows pulse in sync using a shared sine phase (`sin(game.elapsedTime * TwoPi / 3.0)`).\n- **Connection line:** Render a 2 px wide line from Luca's position to Cara's position:\n  - Color: blend of Luca's yellow (`#FFD166`) and Cara's teal (`#06D6A0`), alpha 0.40\n  - Gentle horizontal wave: add `sin(game.elapsedTime * TwoPi / 3.0) * 2.0` px offset to X at the midpoint (approximate as a quadratic bezier or two-segment polyline)\n  - Render after all character sprites, before UI layer\n\n## Constants to add in `src/constants.nim`\n\n```nim\nconst\n  WallFloatRelaySpeedCap   = 60.0   # px/s — slowed wall-slide cap during relay\n  WallFloatRelayMaxHorizDist = 60.0 # px — horizontal alignment window\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0177-combo-interactions\n",
+      "contentHash": "212C999EEA4EB9AF8B522FE337E7B5A5F71BF4E9"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0177-combo-interactions"
+}
