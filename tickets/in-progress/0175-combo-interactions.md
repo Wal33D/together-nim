@@ -263,3 +263,28 @@ All files pass `nim check`. Trial merge against master shows no conflicts.
 ```text
  2px particle (life 0.4s) with colors pre-dimmed by 0.3x\n- **`src/game.nim`**: `comboActive`/`comboCooldown`/`comboReadyTimer` fields; `pressJump` checks for combo partner before normal jump and applies 1.4x velocity boost; update loop decrements cooldown and emits combo-ready particles at 2/sec; level load resets combo state\n\nAll files pass `nim check`. Trial merge against master shows no conflicts.","stop_reason":"end_turn","session_id":"9e6fa95c-d2eb-4535-81d5-b234c9998a41","total_cost_usd":1.3462197500000002,"usage":{"input_tokens":178,"cache_creation_input_tokens":55637,"cache_read_input_tokens":1575147,"output_tokens":8401,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":55637,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":178,"outputTokens":8401,"cacheReadInputTokens":1575147,"cacheCreationInputTokens":55637,"webSearchRequests":0,"costUSD":1.3462197500000002,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"aa75a93b-ec1e-4319-8744-48f85b5e5daa"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 3m2s
+
+**Review Reasoning:** Let me review the diff carefully against the ticket requirements.
+All checks pass. Here's my assessment:
+
+**J-01 requirements verified:**
+
+- `findComboPartner` — checks `ridingCharacterId` (both directions) and AABB gap <40px in both axes, skips dying/respawning partners ✓
+- `ComboPairs` — compile-time const array: Pip(0)+Bruno(2), Cara(3)+Luca(1), Felix(4)+Ivy(5) ✓
+- Jump override — `elif comboCooldown <= 0 and (grounded or coyote) and findComboPartner >= 0` fires 1.4× boost ✓
+- `comboActive`, `comboCooldown` fields in Game type ✓
+- `ComboCooldownTime = 0.5` ✓
+- Cooldown decremented by `scaledDt` each frame ✓
+- `emitComboReady` — 2px, 0.4s life, colors pre-dimmed by 0.3× ✓
+- 2 particles/sec (one per 0.5s timer tick) at midpoint between characters ✓
+- Combo state reset on `loadLevel` ✓
+- `together_save.json` in `.gitignore`, not committed to branch (`git log --all` shows no commits containing it) ✓
+- Trial merge with master confirmed no conflicts per agent ✓
+Approved. All J-01 requirements are correctly implemented and all three issues from the first review cycle remain resolved.
