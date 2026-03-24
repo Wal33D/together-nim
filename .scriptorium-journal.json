@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0171-visual-effects",
+  "timestamp": "2026-03-24T09:34:15Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0171-visual-effects.md",
+      "destination": "tickets/in-progress/0171-visual-effects.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0171-visual-effects.md",
+      "content": "---\nid: \"0161\"\ntitle: \"Pressure plate visual depress and color feedback\"\nfilename: \"0161-button-visual-depress.md\"\narea: visual-effects\npriority: medium\nstatus: ready\n---\n\n**Area:** visual-effects\n\nPressure plates should visually depress and change color while a character stands on them, with a smooth spring-back on release.\n\n**What to do:**\n\n### 1. Add `pressedAmount` to button state (`src/entities/level.nim`)\n\nIf not already present, add a `pressedAmount: float` field (0.0 = unpressed, 1.0 = fully pressed) to the button/pressure-plate type. This is a value type field — use `float`, not `ref`.\n\n### 2. Animate `pressedAmount` per frame (`src/game.nim`)\n\nEach frame for every button:\n- If button is pressed (`button.pressed == true`): lerp `pressedAmount` toward 1.0 at rate `15.0 * dt`\n- If not pressed: lerp `pressedAmount` toward 0.0 at rate `10.0 * dt` (slightly slower spring-back)\n- Use `lerp(pressedAmount, target, rate)` — do not snap.\n\n### 3. Render depress effect (`src/systems/renderer.nim`)\n\nWhen drawing a pressure plate:\n- **Vertical offset:** draw the plate `pressedAmount * 2px` lower than its rest position (visual press into ground).\n  - Bruno-only (weight-sensitive) plates: offset = `pressedAmount * 3px`.\n- **Color:** `chroma.lighten(baseColor, pressedAmount * 0.15)` — brightens toward saturated when pressed.\n- **Highlight line:** when `pressedAmount > 0.1`, draw a 1px horizontal line along the top edge of the plate in `rgba(255, 255, 255, int(0.3 * pressedAmount * 255))` (white catch-light).\n\n**Coding notes:**\n- Constants (depress pixels, lerp rate, lighten amount) use PascalCase at the top of the renderer file.\n- Use `chroma` `lighten()` for the color shift.\n- Do not use `boxy` additive blending for the highlight line — `BlendMode.Blend` is sufficient.\n\n**Files:** `src/systems/renderer.nim`, `src/entities/level.nim`, `src/game.nim`\n\n**Testing:**\n- Stand on a standard pressure plate — verify 2px visual depress and color brighten.\n- Step off — plate springs back smoothly (not instantly).\n- Bruno on a weight-sensitive plate — 3px depress, visually heavier.\n- Verify no visual pop at state transition edges.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0171-visual-effects\n",
+      "contentHash": "653D48FA69233F71FBD523364E0472A7D858C0B0"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0171-visual-effects"
+}
