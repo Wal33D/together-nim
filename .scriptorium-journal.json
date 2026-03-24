@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0164",
+  "timestamp": "2026-03-24T10:42:29Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0164.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0164-audio-gameplay.md\n**Ticket ID:** 0164\n**Branch:** scriptorium/ticket-0164\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0164-audio-gameplay\n**Summary:** Add button press/release and character-aware exit-reached sounds. Button press uses 800Hz spike + 200Hz resonance (deeper 400Hz/100Hz variant for Bruno's heavy ability). Button release sweeps 200→400Hz. Exit chime plays base note + fifth on triangle wave per character. Wired in game.nim on button state edges and exit contact.\n",
+      "contentHash": "B1E06F59625D3856B2A78B96C5253C6E9F57AFD1"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0164"
+}
