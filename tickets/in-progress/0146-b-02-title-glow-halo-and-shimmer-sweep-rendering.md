@@ -18,3 +18,5 @@ In `triggerMenuEntrance()`, change the title tween duration from `0.4` to `0.6`:
 ```nim
 discard startTween(menuTweenPool, 0.0, 1.0, 0.6, easeOutCubic,
   proc(v: float) = menuTitleAlpha = v)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0146-b-02-title-glow-halo-and-shimmer-sweep-rendering

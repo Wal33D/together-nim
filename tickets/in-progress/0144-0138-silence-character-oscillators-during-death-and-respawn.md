@@ -30,3 +30,5 @@ proc setCharacterActive*(charIdx: int, active: bool) =
   if not active:
     gCharOscillators[charIdx].targetAmp = 0.0
   discard pthread_mutex_unlock(addr gAudioMutex)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0144-0138-silence-character-oscillators-during-death-and-respawn
