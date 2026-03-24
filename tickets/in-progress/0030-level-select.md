@@ -404,3 +404,8 @@ Merge with strategy ort failed.
 - predicted_difficulty: hard
 - predicted_duration_minutes: 30
 - reasoning: Cross-module feature touching 8+ files (game state, menu, grid UI, input handling, save persistence, gamepad, renderer, tests) with persistent merge conflict in gamepad.nim that has caused 3 consecutive merge queue failures — coding completes in 1 attempt but merge integration resolution adds significant overhead.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 32
+- reasoning: Cross-module feature touching 8+ files with ~340 insertions consistently completing coding in 1 attempt, but persistent merge conflict in gamepad.nim has caused 3 consecutive merge queue failures — coding is reliable (~10min) but merge resolution adds significant overhead and risk of another reopen cycle.
