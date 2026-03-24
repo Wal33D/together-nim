@@ -126,3 +126,18 @@ Now let me check the physics to understand gravity application and jump mechanic
 ```text
       # Check if i is riding j or j is riding i.\n      for (upper, lower) in [(i, j), (j, i)]:\n        if not characters[upper].grounded:\n          continue\n        let feetY = characters[upper].y + float(characters[upper].height)\n        let topY = characters[lower].y\n        if abs(feetY - topY) > 2.0:\n          continue\n        let overlapX = characters[upper].x < characters[lower].x + float(characters[lower].width) and\n                       characters[upper].x + float(characters[upper].width) > characters[lower].x\n        if overlapX:\n          characters[upper].ridingCharacterId = lower\n\n  # Carry riders: process sorted by Y descending (base characters first).\n  var order = newSeq[tuple[y: float, idx: int]](characters.len)\n  for i in 0..<characters.len:\n    order[i] = (y: characters[i].y, idx: i)\n  order.sort(proc(a, b: tuple[y: float, idx: int]): int =\n    cmp(b.y, a.y))\n  for entry in order:\n    let idx = entry.idx\n    let dx = characters[idx].x - prevX[idx]\n    if abs(dx) > 0.0001:\n      for r in 0..<characters.len:\n        if characters[r].ridingCharacterId == idx:\n          characters[r].x += dx\n","numLines":347,"startLine":1,"totalLines":347}}}
 ```
+
+## Metrics
+- wall_time_seconds: 1279
+- coding_wall_seconds: 1165
+- test_wall_seconds: 0
+- attempt_count: 3
+- outcome: reopened
+- failure_reason: timeout_no_output
+- model: claude-opus-4-6
+- stdout_bytes: 125927
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was complex with 3 attempt(s) in 21m19s.
