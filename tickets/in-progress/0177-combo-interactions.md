@@ -41,3 +41,8 @@ const
   WallFloatRelayMaxHorizDist = 60.0 # px — horizontal alignment window
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0177-combo-interactions
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Three-file change (physics, constants, renderer) with straightforward proximity detection and a moderately involved connection-line renderer; all logic is conditional caps and sine-wave visuals with no architectural risk, one attempt expected.
