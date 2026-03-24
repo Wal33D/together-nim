@@ -17,3 +17,8 @@ priority: medium
    let t2 = t * t * (3.0 - 2.0 * t)  # smoothstep
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0157-audio-gameplay
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Verification-focused ticket on an already-implemented feature — primarily reading 4 files to confirm correctness, with at most a small smoothstep fix in physics.nim if the lerp is linear.
