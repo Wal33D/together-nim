@@ -27,3 +27,8 @@ area: menu-ui
 **Files:** `src/systems/ui.nim`
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0179-menu-ui
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in ui.nim: delete existing glow/shimmer code block and add two lines for a dark drop shadow draw call, with a quick grep to confirm no other proc re-adds the halo.
