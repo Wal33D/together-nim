@@ -491,3 +491,36 @@ All prior review issues avoided: no `together_save.json`, no `normalizeAxis*` ex
 ```text
 amepad.nim`** — Added `of levelSelect: game.handleKey(KeyEnter)` to ButtonA handler.\n- **`src/systems/ui.nim`** — Added 5th \"Levels\" button to pause modal (Settings/Levels side-by-side at halfBtnW), `cyclePauseSelection` count 4→5, `of 4: game.state = levelSelect` in `activateFocusedAction`.\n\nAll prior review issues avoided: no `together_save.json`, no `normalizeAxis*` export change, no out-of-scope regressions.","stop_reason":"end_turn","session_id":"e35410a0-e213-4b35-905f-c33387969719","total_cost_usd":1.0171485,"usage":{"input_tokens":28,"cache_creation_input_tokens":45670,"cache_read_input_tokens":1086942,"output_tokens":7524,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":45670,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":28,"outputTokens":7524,"cacheReadInputTokens":1086942,"cacheCreationInputTokens":45670,"webSearchRequests":0,"costUSD":1.0171485,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"19303284-147c-40ee-83e2-4cd9eb0fb998"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m35s
+
+**Review Feedback:** The branch regresses three recently-merged master features that are outside the ticket scope. The two intended changes (`gamepad.nim` + `ui.nim` pause modal) are correct — only the following need to be reverted.
+
+**1. `src/systems/audio.nim` — regression (commit 8447b89)**
+`MenuHoverFreqs` constant and `playMenuHoverNote` proc are deleted. These were added to master by "feat: play distinct musical notes on menu hover navigation". Revert these deletions so both remain.
+
+**2. `src/systems/particles.nim` — regression (commit cb8b674)**
+The full per-character, velocity-scaled `emitLanding` proc (with `LandingMinSpeed`/`LandingMaxSpeed`/`LandingGrayMix` constants, `blendWithGray`, per-ability radius/spread/life branching) is replaced by a single `emitBurst` call. This was added to master by "feat: add per-character landing dust puffs scaled by fall velocity". Revert to the original 2-parameter `emitLanding(x, y, color, ability, fallSpeed)` implementation.
+
+**3. `src/game.nim` — regression (follows from #2)**
+`emitLandingParticles` is stripped from `(game, idx, ability, fallSpeed)` to `(game, idx)`, losing the pass-through of `landed.ability` and `landed.fallVelocity`. Revert to the original 4-parameter signature and call site.
+
+**What should remain:**
+- `src/systems/gamepad.nim`: `of levelSelect: game.handleKey(KeyEnter)` ✓
+- `src/systems/ui.nim`: 5th "Levels" button in pause modal (panelH 280→330, Settings/Levels side-by-side, `cyclePauseSelection` 4→5, `of 4: game.state = levelSelect`) ✓
+
+**Review Reasoning:** Let me check the actual state of the key files to verify correctness before approving.
+The ticket diff is incomplete. Let me verify the full diff against master.
+The branch contains three out-of-scope regressions not shown in the provided ticket diff:
+The branch contains the correct gamepad and pause-modal changes, but also reverts two features recently merged to master:
+
+1. **`audio.nim`** — deletes `MenuHoverFreqs` and `playMenuHoverNote` (commit `8447b89`: "play distinct musical notes on menu hover navigation")
+2. **`particles.nim`** — replaces the per-character, velocity-scaled `emitLanding` with a simple `emitBurst` call (commit `cb8b674`: "add per-character landing dust puffs scaled by fall velocity")
+3. **`game.nim`** — strips `ability`/`fallSpeed` from `emitLandingParticles` as a consequence of #2
+
+Review submitted as **request_changes**. The two in-scope changes are correct; the three regressions need to be reverted.
