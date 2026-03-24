@@ -323,3 +323,75 @@ The implementation looks solid. All six issues from prior reviews are addressed.
 
 **One minor visual edge case** (not a blocker): If the user presses a key at `t < 5s` (setting `wonThankYouShown = true`, showing text at full opacity), then waits past `t = 5.0` without pressing again, the alpha formula at line 1384 switches to the timer-based path (`clamp((wonTimer - 5.0) * 2.0, 0.0, 1.0) * 255`), which starts at 0 at exactly t=5.0. This causes a brief pop-to-invisible before fading back to full over 0.5s. The sequence required to trigger it is: key press in the 0–5s window → do nothing → wait past 5s. It's a minor cosmetic glitch in an uncommon path and doesn't affect correctness or test coverage.
 Approved with a warning. The implementation is correct and ready to merge. The only issue noted is a minor visual edge case where "Thank you for playing" briefly flashes invisible if the user presses a key before 5s and then waits past the 5s mark — a trivial one-line fix for a follow-up ticket.
+
+## Merge Queue Success
+- Summary: Add `won` GameState with end-game celebration screen after completing level 30. Shows 6 animated character swatches with color glows, "TOGETHER" title with 6-color halos, stats summary (levels/deaths/time) fading in at 2s, and "Thank you for playing" at 5s or first key press. Two-phase key interaction (first shows thank-you, second returns to menu). Stats cached on entry, totalDeaths counter tracks deaths. All previous review feedback addressed including correct fade-in alpha.\n
+### Quality Check Output
+```text
+platform uses sinusoidal ease
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 616
+- coding_wall_seconds: 474
+- test_wall_seconds: 1
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 994171
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: overestimated
+- brief_summary: Predicted medium, actual was easy with 1 attempt(s) in 10m16s.
