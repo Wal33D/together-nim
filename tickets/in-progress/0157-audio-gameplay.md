@@ -15,3 +15,5 @@ priority: medium
 1. **Sinusoidal interpolation** — platforms should ease in/out at waypoints. Confirm the waypoint lerp uses `smoothstep` or equivalent, not a linear `t`. If linear, replace with:
    ```nim
    let t2 = t * t * (3.0 - 2.0 * t)  # smoothstep
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0157-audio-gameplay
