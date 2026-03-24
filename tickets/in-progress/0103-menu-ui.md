@@ -524,3 +524,8 @@ The branch contains the correct gamepad and pause-modal changes, but also revert
 3. **`game.nim`** — strips `ability`/`fallSpeed` from `emitLandingParticles` as a consequence of #2
 
 Review submitted as **request_changes**. The two in-scope changes are correct; the three regressions need to be reverted.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 22
+- reasoning: Minimal 2-file change is well-understood after 7 attempts, but persistent worktree contamination keeps introducing out-of-scope regressions (audio.nim, particles.nim, game.nim deletions) that fail review — agent must ensure a pristine worktree diff against current master, likely needing 2 attempts to land cleanly.
