@@ -33,3 +33,8 @@ Do not restructure the entire level — only add the one platform + relocate Pip
 **Files:** `src/systems/levels.nim`
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0142-character-collision
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file modification to an existing level constant in levels.nim — adding one platform, relocating one exit, and bumping a timer — with 35 existing level definitions (including 5 stacking levels) as clear templates, no cross-module changes or new logic.
