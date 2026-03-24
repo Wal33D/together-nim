@@ -91,3 +91,8 @@ Review submitted as **request_changes** with three required fixes:
 1. Remove the committed `together_save.json` (generated runtime file, not source)
 2. Change `ComboCooldownTime` from `2.0` to `0.5` (area context and technical notes both specify 0.5s)
 3. Implement `alpha: 0.3` for combo-ready particles — the `Particle` type has no alpha field and `Color` is RGB-only, so either add an `alpha` field to `Particle` or pre-dim the color components by 0.3×
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Four-file additive change with well-specified combo detection logic in physics.nim, new particle proc following existing patterns, and simple state additions — moderate integration risk touching the central physics system but all changes are additive with clear specs.
