@@ -38,3 +38,5 @@ After 0070, `Game` has `charactersMet: set[int]` tracking which characters have 
 ## Testing
 
 Start level 5 (Luca's first appearance). Verify: gameplay pauses ~2s in, camera snaps to Luca, glow intensifies, narration appears. Resume after narration. Restart level 5: introduction does NOT replay. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0071-first-meeting-moments
