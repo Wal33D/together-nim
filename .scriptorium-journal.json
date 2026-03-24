@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0162",
+  "timestamp": "2026-03-24T09:34:03Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0003-0162.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0162-audio-gameplay.md\n**Ticket ID:** 0162\n**Branch:** scriptorium/ticket-0162\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0162-audio-gameplay\n**Summary:** Add act transition musical stinger: soundActTransition enum + playActTransitionStinger proc with dual-voice (root+fifth) synthesis using 70/30 sine-triangle waveform mix, pitch bend from 10 cents flat over 0.2s, and 0.3s decay tail. Added ambient fade-out/fade-in mechanism. Wired into showActTitle: ambient fades out over 0.3s, stinger plays, ambient resumes with palette crossfade after 0.8s.\n",
+      "contentHash": "F96AE57FD0F430B222599D9DCA142B25CE29176C"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0162"
+}
