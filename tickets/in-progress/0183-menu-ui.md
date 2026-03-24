@@ -34,3 +34,5 @@ In `src/systems/ui.nim`, inside `renderMenu()`, after rendering the "Continue" b
 - Strip is horizontally centered under Continue button and not clipped.
 
 **Files:** `src/systems/ui.nim`, `src/systems/save.nim`
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0183-menu-ui
