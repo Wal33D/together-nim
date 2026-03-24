@@ -31,3 +31,5 @@ In `src/systems/ui.nim`, inside the character ribbon rendering section of `rende
 - Locked cards are visually dim and do not respond to hover or keyboard selection.
 
 **Files:** `src/systems/ui.nim`, `src/systems/save.nim`
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0182-menu-ui
