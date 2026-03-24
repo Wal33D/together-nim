@@ -74,3 +74,8 @@ if controllerConnected:
 - predicted_difficulty: easy
 - predicted_duration_minutes: 10
 - reasoning: Single-file change in src/together.nim with the exact code block provided in the ticket; just wiring existing one-shot flags to already-implemented menu navigation procs, one attempt expected.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in src/together.nim with the exact code block provided in the ticket; just wiring existing one-shot flags to already-implemented menu navigation procs, one attempt expected.
