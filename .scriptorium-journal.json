@@ -1,0 +1,29 @@
+{
+  "operation": "assign 0158-audio-gameplay, 0167-visual-effects",
+  "timestamp": "2026-03-24T06:40:48Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0158-audio-gameplay.md",
+      "destination": "tickets/in-progress/0158-audio-gameplay.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0158-audio-gameplay.md",
+      "content": "---\nid: \"0158\"\ntitle: \"Per-character jump sounds\"\nfilename: \"0158-per-character-jump-sounds.md\"\narea: audio-gameplay\npriority: medium\n---\n\n**Area:** audio-gameplay\n\n**Context:** A single `soundJump` plays for every character. Each character should have a unique jump sound matching their personality and size.\n\n**What to do:**\n\n1. Add six new `SoundKind` variants in `src/systems/audio.nim`:\n   ```nim\n   soundJumpPip, soundJumpLuca, soundJumpBruno,\n   soundJumpCara, soundJumpFelix, soundJumpIvy\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0158-audio-gameplay\n",
+      "contentHash": "45B883FF3730B7FF07CA91126B0065174D0966C8"
+    },
+    {
+      "action": "move",
+      "source": "tickets/open/0167-visual-effects.md",
+      "destination": "tickets/in-progress/0167-visual-effects.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0167-visual-effects.md",
+      "content": "---\nid: \"0157\"\ntitle: \"Landing and death shake presets + multi-shake support\"\nfilename: \"0157-shake-presets-and-multi-shake.md\"\narea: visual-effects\npriority: high\nstatus: ready\n---\n\n**Area:** visual-effects\n\nExpand the camera shake system with additional presets and additive multi-shake support.\n\n**Context:** `src/systems/camera.nim` has a working single-shake system (C-08a, complete). This ticket adds: (1) multi-shake blending, (2) landing shake, (3) hazard contact shake + red flash, (4) button activation rumble, and (5) tunes the existing death shake.\n\n**What to do:**\n\n### 1. Multi-shake upgrade (`src/systems/camera.nim`)\n\nReplace the single `shakeTimer` / `shakeIntensity` fields with a fixed-size array of up to 4 active shakes:\n\n```nim\ntype\n  Shake = object\n    timer: float\n    duration: float\n    intensity: float\n\nconst MaxShakes = 4\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0167-visual-effects\n",
+      "contentHash": "846CFD272C76D6049A6F9A1AE925EDECB7156CEE"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0158-audio-gameplay, 0167-visual-effects"
+}
