@@ -297,3 +297,75 @@ The diff covers all required files. Let me check the key implementation details:
 
 Everything functional is correctly implemented.
 Approved. The implementation correctly covers all ticket requirements across all 6 files: `interLevelNarration` on `Level`, `storyBeat` game state with typewriter reveal and two-press advance, `charactersMet` bitmask derived from `currentLevel`, `renderStoryBeat` UI, and keyboard/gamepad input wiring. The only aesthetic note (prompt fade-in timer not resetting on text completion) is minor and doesn't affect functionality.
+
+## Merge Queue Success
+- Summary: Added storyBeat game state for inter-level narrative screens. Extended Level with interLevelNarration field, added typewriter text reveal on a dark screen with "Press Space to continue" prompt, wired keyboard/gamepad input, added charactersMet bitmask derived from currentLevel, and set test narration on level 5 (Luca's intro). 6 files changed (+68/-3), all tests pass.\n
+### Quality Check Output
+```text
+platform uses sinusoidal ease
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 1576
+- coding_wall_seconds: 386
+- test_wall_seconds: 4
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 973371
+
+## Post-Analysis
+- actual_difficulty: medium
+- prediction_accuracy: accurate
+- brief_summary: Predicted medium, actual was medium with 1 attempt(s) in 26m16s.
