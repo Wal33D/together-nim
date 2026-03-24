@@ -45,3 +45,8 @@ Wire in `src/systems/physics.nim` or `src/game.nim` at the site that caps Luca's
 **Testing:** Play as Luca, hold jump while falling. Shimmer trail appears and sways gently. Trail stops immediately on landing or on releasing jump.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0170-visual-effects
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Adds a new particle emission proc following 14 existing examples in the well-established particle system, plus timer field and glide-state detection across 2-3 files — straightforward pattern replication with one attempt expected.
