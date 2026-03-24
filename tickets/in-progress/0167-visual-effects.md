@@ -34,3 +34,8 @@ const MaxShakes = 4
 - predicted_difficulty: hard
 - predicted_duration_minutes: 28
 - reasoning: Architectural refactor of single-shake to multi-shake array across 4 files, plus wiring 3 new trigger points (landing, hazard, button) through game/physics integration boundaries — likely needs 2 attempts due to cross-module coordination and red flash overlay addition.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Architectural refactor of single-shake to multi-shake array across 4 files, plus wiring 3 new trigger points (landing, hazard, button) through game/physics integration boundaries — likely needs 2 attempts due to cross-module coordination and red flash overlay addition.
