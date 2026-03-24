@@ -49,3 +49,48 @@ Done. Changes in `src/systems/ui.nim`:
 ```text
 lor (160), act-colored text\n  - **Locked**: dim gray fill (60,64,72), muted gray edges, faded text (100,106,116)\n- Uses `levelCompleted()` and `levelAvailable()` from `save.nim` to determine state","stop_reason":"end_turn","session_id":"cb31e916-10dc-49c7-b20b-911f08b8bdef","total_cost_usd":0.7739543,"usage":{"input_tokens":23,"cache_creation_input_tokens":26075,"cache_read_input_tokens":530030,"output_tokens":6738,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":26075,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":23,"outputTokens":6738,"cacheReadInputTokens":530030,"cacheCreationInputTokens":26075,"webSearchRequests":0,"costUSD":0.59654875,"contextWindow":200000,"maxOutputTokens":64000},"claude-haiku-4-5-20251001":{"inputTokens":74,"outputTokens":6787,"cacheReadInputTokens":643653,"cacheCreationInputTokens":63225,"webSearchRequests":0,"costUSD":0.17740555000000002,"contextWindow":200000,"maxOutputTokens":32000}},"permission_denials":[],"fast_mode_state":"off","uuid":"c004aad0-2557-4b41-ae65-d5a07b2c9971"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 49s
+
+**Review Feedback:** Locked cells must not show a level number. The ticket spec says: "Locked: dim gray silhouette, no number."
+
+The current code calls `drawCenteredText` unconditionally for all three states, rendering the level number with faded gray (`rgbx(100, 106, 116, 140)`) on locked cells. The number should not be rendered at all for locked levels.
+
+Fix: wrap the `drawCenteredText` call so it only executes when the cell is not locked:
+
+```nim
+if completed or available:
+  let textColor = if completed: rgbx(240, 244, 250, 255)
+                  else: rgbx(tc.r, tc.g, tc.b, 220)
+  drawCenteredText(sk, layout, CellLabelFont, levelNum,
+                   cellPos.x + cellSz.x * 0.5,
+                   cellPos.y + layout.px(8), textColor)
+```
+
+Everything else looks correct — cell size, visual states, font constant, save system integration, completion bar, and selected-cell border are all properly implemented.
+
+**Review Reasoning:** Reviewing the diff against the ticket requirements:
+
+**Cell size and constants** — `CellSize = 40.0'f32` and `CellLabelFont = "Small"` match the code stub in the ticket. ✓
+
+**Three visual states** — Fill/edge colors for completed, available, and locked states are all implemented correctly. ✓
+
+**Save system** — Uses `levelCompleted()` and `levelAvailable()` as specified. ✓
+
+**Selected cell border** — Preserved and works correctly. ✓
+
+**Completion indicator** — Green bar at bottom of cell is a reasonable interpretation of "small checkmark in corner." ✓
+
+**Locked cells: show number vs. no number** — This is the key issue. The spec states:
+
+> Locked: dim gray silhouette, no number
+
+But the code unconditionally calls `drawCenteredText` for all three states, including locked. The level number is rendered for locked cells with `rgbx(100, 106, 116, 140)` — faded but visible. The ticket is explicit: locked cells show no number.
+**Verdict: Request Changes**
+
+One issue needs fixing: locked cells still render the level number (with faded gray text), but the spec explicitly says locked cells show "no number." The `drawCenteredText` call must be conditional on the cell being completed or available, not called for all three states. Everything else in the implementation is correct.
