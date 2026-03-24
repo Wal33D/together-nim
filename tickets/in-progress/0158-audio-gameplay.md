@@ -108,3 +108,24 @@ Done. Here's what was implemented:
 ```text
 one, 35ms, flat envelope\n  - **Ivy**: 440Hz + 880Hz octave harmonic, 45ms, dual-note bell\n\n- **`src/game.nim`**: Both `playSound(soundJump)` call sites now dispatch per-character via `CharJumpSounds[ci]`, with a special check for Pip's double-jump (`ability == doubleJump and jumpCount >= 2`).\n\n- **`tests/test_audio.nim`**: Updated enum count to 19, added `CharJumpSounds` mapping test, and safety test for all new sounds.","stop_reason":"end_turn","session_id":"2c4e0bf0-a70c-4aac-beff-7b51ff987fd2","total_cost_usd":0.8924445,"usage":{"input_tokens":23,"cache_creation_input_tokens":39208,"cache_read_input_tokens":838209,"output_tokens":9127,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":39208,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":23,"outputTokens":9127,"cacheReadInputTokens":838209,"cacheCreationInputTokens":39208,"webSearchRequests":0,"costUSD":0.8924445,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"75c93da0-cf1a-4f19-8a52-438b1a349c61"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m28s
+
+**Review Reasoning:** Let me read the key changed files to verify the implementation.
+All four issues from the first review have been correctly addressed:
+
+1. **Pip double-jump** — `soundJumpPipDouble` added with 720→960Hz (600×1.2=720, 800×1.2=960). Both `pressJump` and buffered-jump call sites in game.nim correctly detect `ability == doubleJump and jumpCount >= 2`.
+
+2. **Bruno sweep direction** — now correctly downward: 200→140Hz (was upward 140→200Hz in the first attempt).
+
+3. **Ivy octave harmonic** — dual `addNote` at 440Hz + 880Hz, both with `envDecay`. The gentle bell character is correctly implemented.
+
+4. **Felix flat envelope** — single 300Hz note, 35ms, `envFlat`. Matches spec exactly.
+
+The `CharJumpSounds` array correctly maps indices 0-5 to the six character variants, enum count is 19 (up from 12), and tests cover the mapping and all new sounds.
+Approved. All four issues from the first review were correctly resolved: Pip's double-jump pitched-up variant, Bruno's downward sweep, Ivy's octave harmonic, and Felix's flat envelope. The dispatch logic in both game.nim call sites is correct and the tests are properly updated.
