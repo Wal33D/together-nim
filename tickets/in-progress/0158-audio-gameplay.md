@@ -78,3 +78,8 @@ Review submitted as **request_changes**. The four issues flagged:
 2. **Bruno sweep inverted** — should be downward (thud = high attack dropping low), not 140→200Hz upward.
 3. **Ivy octave harmonic absent** — the dual-oscillator "gentle bell" quality was the specific design call in the spec.
 4. **Felix flat envelope not implemented** — the spec says mellow/flat, the agent produced a wobble sweep.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 22
+- reasoning: Seven SoundKind variants with precise per-character synthesis parameters across audio.nim and conditional dispatch (including Pip double-jump detection) in game.nim — multi-file with moderate integration logic, but high risk of parameter-level errors (sweep direction, harmonics, envelope shape) likely requiring a second attempt.
