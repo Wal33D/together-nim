@@ -67,3 +67,43 @@ aracter.nim`** — Added `celebrateSquash: float` field (default 0.8, set to 0.6
 ```text
 \n**`src/systems/renderer.nim`** — Darker overlay during finale narration phases. Enhanced credits with Phase 4: 6 characters side by side with glow + \"Thank you for playing\" text bar.\n\n**`src/systems/ui.nim`** — Finale narration typewriter text rendering during `levelWin` state when `finalePhase >= 2`.\n\n**`tests/test_scripted_moments.nim`** — Updated tests to match new finale architecture.","stop_reason":"end_turn","session_id":"07001bd5-b665-4dfe-bf6c-a401211977c8","total_cost_usd":4.392022749999999,"usage":{"input_tokens":83,"cache_creation_input_tokens":108033,"cache_read_input_tokens":5826403,"output_tokens":32128,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":108033,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":83,"outputTokens":32128,"cacheReadInputTokens":5826403,"cacheCreationInputTokens":108033,"webSearchRequests":0,"costUSD":4.392022749999999,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"4415294a-f3bc-4bca-bc4c-b5acd0e447e2"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 2m5s
+
+**Review Reasoning:** s` updated consistently ✓
+
+**Finale sequence:**
+- Phase 1: 2s extra hold in `levelWin` with `celebrateSquash = 0.65` (2× intensity vs normal 0.8) ✓
+- Phase 2: Typewriter at `FinaleNarrationSpeed = 20.0` chars/sec ✓
+- `FinaleNarrationText` matches spec exactly ✓
+- Phase 3: 1s post-narration hold ✓
+- Phase 4: Warm white fade `(255, 250, 240)` over 2.0s tween ✓
+- `enterCredits()` called after phase 4 timer ✓
+
+**Credits enhancement:**
+- Phase 4 in `renderCredits` with 6 character squares side by side with glow ✓
+- "Thank you for playing." text bar above ✓
+- Phase 3 now fades out (t > 21.0) before Phase 4 starts at 22s — clean sequencing ✓
+- `credits` handler uses `game.state = menu` (any key) instead of enter-only ✓
+
+**State cleanup:** `loadLevel` resets `finalePhase = 0` and `finaleNarrationRevealed = 0` ✓
+
+**Tests:** Updated to match new architecture with appropriate comments ✓
+
+One subtle note: the tween callback in phase 3 sets `transitionPendingNextLevel = false` (preventing the normal next-level load), while `enterCredits()` is called explicitly from the phase 4 timer. This is intentional and correct — it prevents the transition infrastructure from trying to load a non-existent "next level."
+
+The implementation is complete, correct, and well-structured.
+Approved. The implementation correctly covers all ticket requirements:
+
+- `interLevelNarration` strings added to levels 25-29 with exact spec text
+- `sharedExit: bool` field added to `Exit` type; level 30 replaced 6 individual exits with a single 200×80px shared zone
+- Physics and particle emission updated to handle shared exits
+- 4-phase finale sequence in `levelWin`: 2s hold with 2× squash bounces (0.65) → typewriter narration at 20 chars/sec → 1s delay → 2s warm white fade `(255, 250, 240)` → credits
+- Enhanced credits with Phase 4 showing all 6 characters side by side with glow + "Thank you for playing"
+- Any key returns to menu from credits
+- Tests updated appropriately
