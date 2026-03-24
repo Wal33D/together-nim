@@ -52,3 +52,24 @@ Done. Changes:
 ```text
 dio.nim`**: Added `setCharacterActive*` proc (+ stub) that sets `targetAmp = 0.0` under mutex when `active` is false, immediately silencing a character's oscillator.\n- **`src/game.nim`**: In the proximity oscillator loop, dying/respawning characters now call `setCharacterActive(i, false)` instead of `setCharacterDistance(i, minDists[i])`, preventing the faint intermittent tone from the `1e9` sentinel path.","stop_reason":"end_turn","session_id":"30cb41e6-a486-4457-ada6-4dd9496147a7","total_cost_usd":0.5383275000000001,"usage":{"input_tokens":20,"cache_creation_input_tokens":27464,"cache_read_input_tokens":516555,"output_tokens":4332,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":27464,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":20,"outputTokens":4332,"cacheReadInputTokens":516555,"cacheCreationInputTokens":27464,"webSearchRequests":0,"costUSD":0.5383275000000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"c28261b7-c26d-4cce-aa3c-1502a249e440"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 35s
+
+**Review Reasoning:** Let me review the diff against the ticket requirements.
+The implementation looks correct. Let me verify the key details:
+
+1. **`setCharacterActive` in audio.nim**: Matches the ticket spec exactly — guards for `gAudioOpen` and invalid index, locks mutex, sets `targetAmp = 0.0` when `not active`, unlocks mutex. Doc comment is inside the proc per project conventions.
+
+2. **No-audio stub**: Correctly added to the `else` branch so non-audio builds compile.
+
+3. **game.nim hook**: Dying/respawning characters now call `setCharacterActive(i, false)` instead of `setCharacterDistance(i, 1e9)`, which eliminates the faint intermittent tone. Active characters still go through `setCharacterDistance` normally — so oscillators re-activate naturally once a character is alive again.
+
+4. **Thread safety**: Mutex is acquired before touching `gCharOscillators` and released after. No issues.
+
+The change is minimal, correct, and exactly what was specified.
+Approved. The implementation is a clean, minimal, correct solution — exactly matching the ticket spec.
