@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0142-character-collision",
+  "timestamp": "2026-03-24T00:24:07Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0142-character-collision.md",
+      "destination": "tickets/in-progress/0142-character-collision.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0142-character-collision.md",
+      "content": "---\n**ID:** 0139\n**Filename:** 0139-add-stacking-to-level-22.md\n**Title:** Add stacking-gated path to level 22 \"Strength\"\n**Area:** character-collision\n**Priority:** medium\n**Depends:** 0138\n---\n\n## Context\n\nAfter introducing 2-character stacking in level 17, the campaign needs a second stacking moment in Act 4 (levels 21-24) to reinforce the mechanic before the finale. Level 22 \"Strength\" (`src/systems/levels.nim`) features all six characters and carries the narration \"Strength was not size. Bruno had always known this.\" — thematically perfect for Bruno serving as a physical foundation.\n\n## Task\n\nModify the `level22` constant in `src/systems/levels.nim` to add one stacking-gated element:\n\n1. Add a high platform (e.g. around `y: 280.0`) reachable only by Pip standing on Bruno (Bruno 40px + Pip's jump clears ~120px from Bruno's top = effective reach of ~240px above ground; set target platform bottom at ~230-240px from ground, i.e. `y: 240.0`).\n2. Place Pip's exit on that high platform (move her current exit from the ground cluster).\n3. Ensure Bruno remains on the ground near the high platform so he can serve as a base; his exit stays at ground level.\n4. The remaining 4 characters (Luca, Cara, Felix, Ivy) keep their existing paths unmodified.\n5. Adjust `starChallenge.timeTarget` upward by ~20s.\n\nDo not restructure the entire level — only add the one platform + relocate Pip's exit. Keep all existing hazards, buttons, and doors intact.\n\n## Verification\n\n- Pip cannot reach her exit without stacking on Bruno.\n- All other characters (Luca, Cara, Felix, Ivy, Bruno) can reach their exits via existing routes.\n- Existing button/door/hazard mechanics still work.\n- Narration displays correctly.\n\n**Files:** `src/systems/levels.nim`\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0142-character-collision\n",
+      "contentHash": "55D7357D636ECF058DA598ACAE4F1008403F24D2"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0142-character-collision"
+}
