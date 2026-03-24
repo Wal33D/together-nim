@@ -14,3 +14,5 @@ status: ready
 
 ```nim
 let t = (1.0 - cos(mp.progress * PI)) / 2.0
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0120-audio-gameplay

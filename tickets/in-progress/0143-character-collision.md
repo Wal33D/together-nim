@@ -43,3 +43,5 @@ For each level, confirm:
 Do not change level IDs, character lists, or the `allLevels` array.
 
 **Files:** `src/systems/levels.nim`
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0143-character-collision
