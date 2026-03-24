@@ -25,3 +25,8 @@ const
   CellLabelFont = "Small"
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0152-b-08b-level-select-cell-rendering-with-save-state
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Moderate UI rendering logic across 2 files with three visual states driven by save data lookups, following established Silky/Boxy patterns in the codebase, one attempt expected.
