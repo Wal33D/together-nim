@@ -25,3 +25,8 @@ invulnTimer*:    float  # seconds remaining of invulnerability; 0 = vulnerable
 lastLandingTime*: float # game.elapsedTime when this character last landed
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0178-combo-interactions
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Touches 4 files (character, physics, particles, audio) with well-specified but moderate logic — landing-time tracking, invulnerability guard, ring particle emission, and dual-tone procedural audio — all building on the existing combo framework from J-01.
