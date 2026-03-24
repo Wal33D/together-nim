@@ -239,3 +239,8 @@ Automatic merge failed; fix conflicts and then commit the result.
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 13m7s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 28
+- reasoning: Four-file additive change with well-specified logic, but game.nim is a proven merge-conflict hotspot — two prior attempts passed review then failed at merge queue, so the agent must rebase against current master and trial-merge before committing, likely needing careful conflict resolution.
