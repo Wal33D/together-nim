@@ -38,3 +38,8 @@ After 0070, `Level` has `interLevelNarration` and `storyBeat` state exists. `src
 Play level 30 (once created). Verify all 6 must be in the shared exit. Verify 2s hold, happy bounces, slow typewriter narration, extended white fade, enhanced credits. `make test` passes.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0073-act5-homecoming-narrative
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Multi-phase timed finale sequence across 3 files (level.nim, game.nim, renderer.nim) with shared exit detection, coordinated animation timing, slow typewriter narration, extended fade transitions, and enhanced credits rendering — sequencing complexity and cross-module integration likely require 2 attempts.
