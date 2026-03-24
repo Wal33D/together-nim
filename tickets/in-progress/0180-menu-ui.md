@@ -23,3 +23,5 @@ type
     scale*: float   # 0.5–1.0 for parallax depth
     colorAlpha*: float  # 0.6 for muted appearance
     charIndex*: int
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0180-menu-ui
