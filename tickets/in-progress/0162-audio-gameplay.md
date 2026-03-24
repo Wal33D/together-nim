@@ -149,3 +149,34 @@ Changes submitted. Here's what was implemented:
 ```text
 tes: 200ms pitch bend (freq×0.994 → true), 300ms sustain, 300ms decay\n- Added stubs for all three new procs in the non-audio build path\n\n**`src/game.nim`:**\n- `showActTitle`: calls `fadeOutAmbient(0.3)` + `playActTransitionStinger(ai)` when entering the act title state\n- `actTitle` state handler: at the 0.8s mark, triggers `setActPalette` for the new palette crossfade and `fadeInAmbient(0.5)` to restore ambient","stop_reason":"end_turn","session_id":"b430d351-4991-4073-947d-34a75ec6c8d4","total_cost_usd":1.38431175,"usage":{"input_tokens":46,"cache_creation_input_tokens":46033,"cache_read_input_tokens":1662201,"output_tokens":10611,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":46033,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":46,"outputTokens":10611,"cacheReadInputTokens":1662201,"cacheCreationInputTokens":46033,"webSearchRequests":0,"costUSD":1.38431175,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"53b40c8f-4016-46f5-9517-0d717149504a"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 38s
+
+**Review Reasoning:** Reviewing the diff against ticket requirements:
+
+**Checklist:**
+1. `soundActTransition` added to `SoundKind` enum ✓
+2. Stinger parameters:
+   - Dual-voice via two `makeVoice` calls (root + fifth) ✓
+   - Duration: 200ms bend + 300ms sustain + 300ms decay = 800ms total, 0.3s decay tail ✓
+   - `wfSineTriMix`: `0.7 * sinePart + 0.3 * triPart` ✓
+   - Amplitude 0.20 on all notes ✓
+   - Pitch bend: `flatFreq = baseFreq * 0.994` → true pitch over 200ms ✓
+3. Game sequencing:
+   - `fadeOutAmbient(0.3)` in `showActTitle` ✓
+   - `playActTransitionStinger(ai)` with act index ✓
+   - `prevT < 0.8` guard fires `setActPalette` + `fadeInAmbient(0.5)` exactly once ✓
+4. Act index passed and used to look up `TonalPalette` frequencies ✓
+5. Non-audio stubs for all three new procs ✓
+
+**Implementation quality notes:**
+- Fifth frequency uses `palette.baseFreqs[2]` with `root * 1.5` fallback for Act 5's two-note palette — correct.
+- Ambient fade applied per-buffer in `mixMusicTracks` by multiplying `gAmbientFadeLevel` into `amp`, consistent with the existing audio callback pattern.
+- Mutex guards on `fadeOutAmbient`/`fadeInAmbient` match existing patterns; `gAmbientFadeLevel` updated only inside the audio callback (no mutex needed there).
+- `soundActTransition` synthesis case is a no-op `discard` since the actual synthesis is done via `playActTransitionStinger` — reasonable design given the dual-voice allocation that doesn't fit the single-instance synthesis pattern.
+Approved. The implementation correctly satisfies all ticket requirements: dual-voice synthesis with 70/30 sine-triangle mix, pitch bend from 10 cents flat over 0.2s, proper 0.8s total duration with 0.3s decay tail, ambient fade-out before the stinger, and palette crossfade + fade-in triggered precisely at the 0.8s mark.
