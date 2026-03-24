@@ -42,3 +42,44 @@ Done. Changes:
 ```text
  C4 E4 G4 A4 C5) and `playMenuHoverNote(buttonIndex: int)` proc that plays a 15ms decaying sine at the frequency for the given button index. Stub added for non-audio builds.\n- **`src/systems/ui.nim`**: Updated `cycleMenuCursor`, `cyclePauseSelection`, `cycleSettingsCursor`, and the settings mouse-hover handler to call `playMenuHoverNote` with the current cursor index instead of `playSound(soundMenuHover)`.","stop_reason":"end_turn","session_id":"4cc964b2-cc36-4dbb-9946-962b1b80e812","total_cost_usd":0.7078307499999998,"usage":{"input_tokens":24,"cache_creation_input_tokens":28637,"cache_read_input_tokens":762009,"output_tokens":5909,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":28637,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":24,"outputTokens":5909,"cacheReadInputTokens":762009,"cacheCreationInputTokens":28637,"webSearchRequests":0,"costUSD":0.7078307499999998,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"8e282fa9-89c6-4f3e-9fea-e47bf9372fdd"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 55s
+
+**Review Feedback:** The wiring in ui.nim is correct, and the frequency values match the spec. However the note synthesis parameters in audio.nim have three significant deviations:
+
+1. **Duration is 15ms, should be ~125ms.** The ticket specifies "5ms fade-in, 80ms sustain, 40ms decay" (≈125ms total). The implementation uses `(15 * SAMPLE_RATE) div 1000` — identical to the old soundMenuHover click. At 15ms a sine wave sounds like a click at a different pitch, not a musical note. Navigation won't form a "pleasant scale."
+
+2. **Amplitude is 0.25, should be 0.15.** The ticket says "Amplitude 0.15 — gentle, not intrusive." 0.25 is 67% louder.
+
+3. **Missing attack and sustain phases.** The ticket explicitly calls for a soft 5ms fade-in attack followed by an 80ms sustain, then a 40ms decay. The implementation only uses `envDecay` (immediate full-amplitude onset, then decay). There is no attack ramp. This will sound harsh compared to the intended "gentle, not intrusive" feel.
+
+Fix: increase duration to ~125ms, drop amplitude to 0.15, and implement a 3-stage envelope (5ms attack ramp up, 80ms sustain at full amplitude, 40ms decay — or approximate with available envelope infrastructure). If the existing `SoundNote`/envelope system doesn't natively support a 3-stage envelope, the simplest acceptable approach is to use two consecutive notes (attack+sustain as one note at flat amplitude, decay as a second note at envDecay) or increase duration to 120ms with a short linear fade-in applied at the start of the waveform generation.
+
+**Review Reasoning:** Reviewing the diff against ticket requirements:
+
+**What's correct:**
+- `MenuHoverFreqs` const with correct values (C4–C5 scale) ✅
+- `playMenuHoverNote(buttonIndex: int)` proc added ✅
+- `wfSine` waveform used ✅
+- All four call sites in `ui.nim` updated (cycleMenuCursor, cyclePauseSelection, cycleSettingsCursor, settings mouse hover) ✅
+- Non-audio stub added ✅
+
+**Issues:**
+
+1. **Duration is 15ms instead of ~125ms.** The ticket specifies "5ms fade-in, 80ms sustain, 40ms decay" (≈125ms total). The implementation uses `(15 * SAMPLE_RATE) div 1000` — the same duration as the old `soundMenuHover` click. A 15ms sine tone will sound like a click at a different pitch, not a musical note. This doesn't achieve the goal of navigation forming "a pleasant scale."
+
+2. **Amplitude is 0.25 instead of 0.15.** The ticket says "Amplitude 0.15 — gentle, not intrusive." 0.25 is 67% louder than specified.
+
+3. **Missing soft attack envelope.** The ticket explicitly calls for a "soft attack (5ms fade-in)" but the implementation uses `envDecay` only — no attack phase. This causes a hard onset that won't sound like a gentle musical note.
+
+4. **No sustain phase.** The spec is a 3-stage envelope (attack → sustain → decay); the implementation has only decay.
+Review submitted as **request_changes**. The implementation correctly wires the call sites and uses the right frequencies, but the note synthesis parameters need fixing:
+
+- Duration: 15ms → ~125ms (5ms attack + 80ms sustain + 40ms decay)
+- Amplitude: 0.25 → 0.15
+- Envelope: add a soft attack ramp; current `envDecay`-only approach replicates the old click behavior at a different pitch rather than producing a musical note
