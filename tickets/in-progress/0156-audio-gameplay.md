@@ -20,3 +20,8 @@ priority: medium
      AirControlFactor = 0.6   # multiplier on ground accel while airborne
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0156-audio-gameplay
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Two-file change adding constants and replacing instant velocity with acceleration/deceleration ramps in physics — well-specified math logic with moderate integration into existing per-character movement, one attempt expected.
