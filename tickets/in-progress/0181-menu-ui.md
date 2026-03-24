@@ -35,3 +35,8 @@ In `src/systems/particles.nim`, add an `emitMenuAmbient(particles: var seq[Parti
 **Files:** `src/systems/particles.nim`, `src/game.nim`
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0181-menu-ui
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Straightforward particle emission proc with well-specified parameters, building on existing particle infrastructure and menuAtmosphere hook in game.nim; two files touched with simple math (sine wave, random color selection), one attempt expected.
