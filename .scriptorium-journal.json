@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0030",
+  "timestamp": "2026-03-24T07:51:16Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0030.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0030-level-select.md\n**Ticket ID:** 0030\n**Branch:** scriptorium/ticket-0030\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0030-level-select\n**Summary:** Add gamepad support for level select (A=select, B=back, D-pad=navigate), track highestCompletedLevel in Game object with save file persistence, and add 16 new tests. All 299 tests pass.\n",
+      "contentHash": "62B580739D5A8C0503859B1A6BAEF1B95BC087C8"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0030"
+}
