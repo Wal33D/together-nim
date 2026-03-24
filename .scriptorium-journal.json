@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0174-visual-effects",
+  "timestamp": "2026-03-24T10:05:49Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0174-visual-effects.md",
+      "destination": "tickets/in-progress/0174-visual-effects.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0174-visual-effects.md",
+      "content": "---\nid: \"0164\"\ntitle: \"Per-act environmental background atmosphere details\"\nfilename: \"0164-per-act-environmental-backgrounds.md\"\narea: visual-effects\npriority: medium\nstatus: ready\n---\n\n**Area:** visual-effects\n\n**Depends:** 0156\n\nAdd act-specific atmospheric detail layers to the backdrop: clouds in Act 1, rain in Act 2, wind streaks in Act 3, falling leaves in Act 4, rising light particles in Act 5.\n\n**What to do:**\n\n### 1. Environmental element type (`src/systems/backdrop.nim`)\n\n```nim\nconst MaxEnvElements = 12\n\ntype\n  EnvElement = object\n    x, y: float\n    vx, vy: float\n    alpha: float\n    width, height: float\n    phase: float   # for sinusoidal variation\n\nvar\n  envElements: array[MaxEnvElements, EnvElement]\n  envFadeAlpha: float      # 0..1, used during act crossfade\n  prevActEnvFade: float    # fade-out of old act's elements\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0174-visual-effects\n",
+      "contentHash": "EC373F9D6A1DD1507515949E262533E5BBD52609"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0174-visual-effects"
+}
