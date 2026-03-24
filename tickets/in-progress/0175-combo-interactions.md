@@ -114,3 +114,26 @@ Done. Here's what was implemented across 5 files:
 ```text
 s a single 2px particle (life 0.4s) with colors pre-dimmed by 0.3x to approximate alpha 0.3 (review fix #3)\n- **`src/game.nim`**: Added `comboActive`/`comboCooldown`/`comboReadyTimer` fields. Modified `pressJump` to check for combo partner before normal jump and apply 1.4x velocity boost. Added cooldown decrement and combo-ready particle emission (2/sec) in update loop. Reset combo state on level load.","stop_reason":"end_turn","session_id":"4c72c53a-b4f5-4d3a-b4a3-3d6ed6361c00","total_cost_usd":1.3117512500000001,"usage":{"input_tokens":25,"cache_creation_input_tokens":65891,"cache_read_input_tokens":1042715,"output_tokens":15138,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":65891,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":25,"outputTokens":15138,"cacheReadInputTokens":1042715,"cacheCreationInputTokens":65891,"webSearchRequests":0,"costUSD":1.3117512500000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"9b92e00f-ab66-43a0-9c54-954780596347"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m31s
+
+**Review Reasoning:** Now let me read the key changed files to verify the implementation.
+The implementation looks solid. Let me verify the key checks:
+
+1. **`.gitignore`** — `together_save.json` is present on line 15, and `git ls-files` confirms it's not tracked. ✓
+2. **`ComboCooldownTime = 0.5`** — confirmed in constants.nim line 62. ✓
+3. **Particle alpha** — colors pre-dimmed by `* 0.3` factor before storing in particle, approximating constant 0.3 alpha. ✓
+4. **Core requirements**: `findComboPartner` checks riding + AABB gap <40px, combo pairs defined in constants.nim, `comboActive`/`comboCooldown`/`comboReadyTimer` in Game type, cooldown decremented by `scaledDt`, combo gated on `cooldown <= 0`, `emitComboReady` emits 2px/0.4s particles at midpoint at 2/sec (one per 0.5s timer tick), level reset clears combo state. All present and correct. ✓
+Approved. All three issues from the previous review are correctly resolved, and the full ticket spec is implemented:
+
+- `together_save.json` in `.gitignore`, not tracked in git
+- `ComboCooldownTime = 0.5` (was 2.0)
+- Particle colors pre-dimmed by 0.3× to approximate constant alpha 0.3
+- `findComboPartner` checks riding and AABB gap <40px against the three combo pairs
+- Combo gates on cooldown, fires with 1.4× velocity multiplier, resets on level load
+- `emitComboReady` emits 2px/0.4s particles at 2/sec between valid pairs
