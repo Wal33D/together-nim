@@ -20,3 +20,5 @@ In `src/game.nim`:
 ```nim
 GameState* = enum
   menu, playing, paused, levelWin, credits, actTitle, settings, levelSelect
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0151-b-08a-level-select-state-and-act-grouped-layout
