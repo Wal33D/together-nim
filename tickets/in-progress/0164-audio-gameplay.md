@@ -35,3 +35,5 @@ priority: medium
 **Files:** `src/systems/audio.nim`, `src/game.nim`, `src/systems/physics.nim`
 
 **Testing:** Step on a button — click. Step off — softer reverse click. Bruno on a weight button — deeper thud. Character reaches exit — ascending two-note chime unique to that character.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0164-audio-gameplay
