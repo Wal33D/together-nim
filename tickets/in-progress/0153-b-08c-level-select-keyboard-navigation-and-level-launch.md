@@ -114,3 +114,29 @@ Done. Here's what was implemented across 4 files:
 ```text
 ect` case in `update` to tick down the reject timer.\n- **`src/together.nim`**: Extended the `levelSelect` case in `handleKeyboardInput` with arrow key + WASD navigation (mod 5 rows, mod 6 cols) with hover sound, Enter/Space to launch.\n- **`src/systems/ui.nim`**: Added white 2px border cursor highlight and red flash overlay (driven by `levelSelectRejectTimer`) on the selected cell in `renderLevelSelect`.","stop_reason":"end_turn","session_id":"8c52d848-4b36-47ae-97af-718c37aa85c1","total_cost_usd":0.9751832500000003,"usage":{"input_tokens":33,"cache_creation_input_tokens":32435,"cache_read_input_tokens":1135199,"output_tokens":8188,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":32435,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":33,"outputTokens":8188,"cacheReadInputTokens":1135199,"cacheCreationInputTokens":32435,"webSearchRequests":0,"costUSD":0.9751832500000003,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"b7ee1e4c-5624-41e9-b244-cf62016edb3c"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 44s
+
+**Review Reasoning:** Reviewing the diff against ticket B-08c requirements, including the previously blocking locked-level rejection:
+
+**Navigation** — Arrow keys + WASD with `mod 5` rows / `mod 6` cols, `soundMenuHover` on each step. ✅
+
+**Level launch** — Enter/Space calls `launchSelectedLevel`, which computes `levelIdx = row * 6 + col` and launches via `showActTitle`/`loadLevel` with `soundMenuSelect`. ✅
+
+**Locked-level rejection (previously missing):**
+- `levelAvailable` in `save.nim` returns true only if `levelCompleted(idx)` or `idx == savedContinueLevel()` — correctly gates on save data. ✅
+- `launchSelectedLevel` calls `levelAvailable` before launching; on failure sets `levelSelectRejectTimer = 0.25` and plays `soundMenuBack`. ✅
+- `renderLevelSelect` reads the timer and draws a red overlay (`rgbx(255,60,60,flashAlpha)`) fading from alpha 180→0 over 0.25s. ✅
+- `update` ticks the timer down via `scaledDt`. ✅
+
+**Escape** — returns to `menu` with `soundMenuBack`. ✅
+
+**Cursor highlight** — 2px white border drawn on the selected cell. ✅
+
+All requirements are satisfied. The `levelAvailable` logic is correct and the flash is visible but brief. Code follows project conventions (doc comments inside procs, PascalCase constants, grouped var declarations).
+Approved. The second attempt correctly addresses the one blocking issue from the first review — locked-level rejection now reads save data via `levelAvailable`, triggers a 0.25s red flash overlay on the selected cell, and plays `soundMenuBack`. All B-08c requirements are satisfied.
