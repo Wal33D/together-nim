@@ -172,6 +172,51 @@ No dependencies.
 
 ---
 
+### C-20 · Directional landing dust `[medium]`
+
+No dependencies.
+
+**Context:** Landing dust particles currently emit symmetrically downward. The spec calls for directional bias based on horizontal movement, making landings feel dynamic — a character running and landing kicks up dust behind them.
+
+**What to do:**
+- Modify `emitLanding()` (or the landing dust emission) to bias particle velocities by the character's horizontal movement at landing:
+  - If moving right on landing: particles fan rightward — velocity bias up to +30° offset from the default downward arc
+  - If moving left: fan leftward with the same magnitude
+  - If landing with no horizontal velocity: symmetric downward fan (current behavior)
+  - Bias angle proportional to horizontal speed: `biasAngle = 30.0 * (abs(vx) / maxSpeed)` degrees
+- Applies to all characters equally (directional bias is universal, not character-specific)
+- Layers with C-11 (universal landing dust) — C-11 ensures all characters emit dust, C-20 adds directionality
+
+**Files:** `src/systems/particles.nim`
+
+**Testing:** Run a character and land — dust fans in the movement direction. Land from a straight fall — dust is symmetric. Fast horizontal landing = strong directional bias.
+
+---
+
+### C-21 · Scaled impact effects `[medium]`
+
+No dependencies.
+
+**Context:** Dust and splash particle effects should scale with fall distance, not just fall velocity. Track where the fall started to compute total distance fallen.
+
+**What to do:**
+- Track `fallStartY: float` per character (set when the character leaves the ground — transitions from grounded to airborne)
+- On landing, compute fall distance: `fallDist = abs(char.y - char.fallStartY)`
+- Three impact tiers:
+  - **Short falls (<80px):** small puff — 4 particles, low velocity (40-60 px/s), 0.2s life
+  - **Medium falls (80-200px):** standard burst — 8 particles, medium velocity (80-120 px/s), 0.3s life
+  - **Long falls (>200px):** big impact cloud — 12-16 particles, high velocity spread (100-180 px/s), 0.5s life, 1.5x particle size
+- **Bruno:** effects are 1.3x scale at all tiers (particle count, velocity, size — he's heavy)
+- **Pip:** effects are 0.7x scale at all tiers (she's light)
+- Add `fallStartY: float` field to `Character` type
+- Pairs with screen shake (C-08b) and landing squash (B-09b) for maximum impact feel at the long-fall tier
+
+**Files:** `src/systems/particles.nim`, `src/systems/physics.nim` (track fallStartY), `src/entities/character.nim` (new field)
+
+**Testing:** Fall from a short height — small puff. Fall from medium height — standard burst. Fall from a tall platform — big impact cloud with larger particles. Bruno's impact visibly larger than Pip's at the same height.
+
+---
+
 ### C-12 · Pip double-jump ring effect `[medium]`
 
 No dependencies.
@@ -397,9 +442,11 @@ C-16 (Camera overview) ── C-08a (Camera system) ✓
 C-02 (Parallax depth) ── C-17 (Environmental backgrounds)
 C-18 (Shadow walls) — no deps
 C-19 (Lens flare/lights) — no deps
+C-20 (Directional landing dust) — no deps
+C-21 (Scaled impact effects) — no deps
 ```
 
-**Remaining work:** C-02 (enhanced parallax depth layers), C-08b (landing/hazard/button shake presets + multi-shake), C-11 (universal landing dust), C-12 (Pip double-jump ring), C-13 (Luca glide shimmer), C-14 (button visual depress), C-15 (moving platform rumble), C-16 (level start camera overview), C-17 (per-act environmental backgrounds), C-18 (atmospheric shadow walls), C-19 (lens flare and warm light sources).
+**Remaining work:** C-02 (enhanced parallax depth layers), C-08b (landing/hazard/button shake presets + multi-shake), C-11 (universal landing dust), C-12 (Pip double-jump ring), C-13 (Luca glide shimmer), C-14 (button visual depress), C-15 (moving platform rumble), C-16 (level start camera overview), C-17 (per-act environmental backgrounds), C-18 (atmospheric shadow walls), C-19 (lens flare and warm light sources), C-20 (directional landing dust), C-21 (scaled impact effects).
 
 ## Cross-Area Dependencies
 
@@ -416,6 +463,8 @@ C-19 (Lens flare/lights) — no deps
 - **C-17** (environmental backgrounds) depends on **C-02** (parallax layers) and aligns with **C-10** (ambient lighting, complete) — both create per-act atmosphere.
 - **C-18** (shadow walls) renders in the same background pass as **C-02** (parallax layers) and **C-10** (ambient lighting, complete). Per-act tinting uses the same act-color logic.
 - **C-19** (lens flare/lights) renders in the same layer as **C-10** (ambient lighting, complete) — both contribute to atmospheric mood. Light sources complement **C-18** (shadow walls) for depth and framing.
+- **C-20** (directional landing dust) layers on top of **C-11** (universal landing dust) — C-11 ensures all characters emit dust, C-20 adds horizontal bias. Both fire on the same landing event.
+- **C-21** (scaled impact effects) pairs with **C-08b** (landing shake), **B-09b** (landing squash), and **D-06** (velocity-scaled landing sounds) — all fire at landing. C-21 adds fall-distance-based tiering to particle counts and sizes. The `fallStartY` field on Character is set when leaving ground, same transition point tracked by physics.nim.
 
 ## Technical Notes
 
@@ -431,3 +480,5 @@ C-19 (Lens flare/lights) — no deps
 - Environmental backgrounds (C-17): recycle elements when they exit the viewport. Use a fixed-size array (12 slots) to avoid allocations in the render loop.
 - Shadow walls (C-18): render at 0.2x parallax scroll speed — slightly behind the platform layer (1.0x) but in front of deep parallax (0.1x). This creates a clear depth ordering: deep parallax → shadow walls → platforms → characters. Use Chroma `mix()` for per-act color tinting.
 - Light sources (C-19): additive blending means overlapping lights brighten naturally. The flicker frequency should be seeded per-light (`flickerFreq = 2.0 + float(lightIndex) * 0.7`) for staggered, organic animation. Lens flare bokeh: only render when `abs(lightScreenX - viewportEdge) < viewport * 0.15`.
+- Directional dust (C-20): bias angle calculation is a simple rotation offset applied to the particle emission arc. `biasAngle = 30.0 * clamp(abs(vx) / maxSpeed, 0.0, 1.0)` degrees, sign matches movement direction. Apply to each particle's initial velocity angle.
+- Scaled impact (C-21): `fallStartY` must be set when grounded transitions to airborne (same frame that `onGround` goes false). Fall distance is more intuitive than fall velocity for tiering — a character falling 200px always gets a big impact regardless of glide/float modifications to velocity. Bruno's 1.3x multiplier applies to particle count (round up), velocity range, and particle size. Pip's 0.7x scales them down.

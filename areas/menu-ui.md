@@ -21,15 +21,20 @@
 - Keyboard support (1-6 keys for cast preview)
 
 **What's missing vs spec vision for B-02:**
-- No animated bouncing characters background (characters drifting across screen)
-- No title glow/shimmer effect (color cycling through 6 character hues, ~8s cycle)
-- No title shimmer sweep (white highlight traveling across letterforms every 4-5s)
-- Menu uses single "Begin Journey" button instead of 4-button structure (New Game / Continue / Settings / Credits)
+- No layout budget system (spec requires fixed 500px vertical layout with absolute Y positions for every element)
+- No hero panel (compact dark panel y=20-140 with title, tagline, character preview)
+- Title still uses colored glow — spec now requires clean white "TOGETHER" text with NO colored glow (only subtle dark shadow for depth)
+- No tagline ("A quiet platformer about color, cooperation, and timing")
+- No character preview in hero panel (updates on ribbon hover)
+- Menu uses single "Begin Journey" button instead of 4-button structure (New Game / Continue / Settings / Credits) at y=160-320
 - No "Continue" button with save-awareness (dimmed when no save exists)
 - No level progress indicator (act-colored blocks showing completion near Continue)
+- No character ribbon at y=340-400 — currently uses cast cards with different layout. Spec requires all 6 cards evenly spaced in 60px ribbon
 - Cards don't breathe (no ±2% scale sine oscillation with staggered phase)
 - Cards don't have hover personality animations (Pip bounces, Luca sways, Bruno settles)
+- Card hover doesn't update hero panel preview
 - No "?" silhouettes for locked characters
+- No animated bouncing characters background (characters drifting across screen behind all UI)
 
 **Tween system:** `src/systems/animation.nim` (116 lines) — `TweenPool` with 64 slots, delayed start, completion callbacks. Easing functions: linear, easeInOutCubic, easeOutCubic, easeIn, easeOutElastic, easeOutBounce. Complete.
 
@@ -65,34 +70,58 @@
 
 **Depends on:** B-01
 
-Complete redesign of the main menu for emotional resonance. Thomas Was Alone-inspired: minimalist but warm.
+Complete redesign of the main menu for emotional resonance. Thomas Was Alone-inspired: minimalist but warm. Strict layout-budgeted design — every element has a fixed vertical slot.
 
 **What exists:** Title fade-in, cast card entrance animations, single "Begin Journey" button with polish, settings link, atmosphere particles, keyboard cast preview.
 
 **What to build — the full spec vision:**
 
-**Animated background:** Characters (unlocked ones from save, or all 6 as silhouettes on fresh start) drift and bounce playfully across the screen. Slow, floaty physics — gentle bounces off screen edges and each other. Muted versions of their colors (60% alpha). Subtle parallax depth: smaller characters drift slower in the back, larger ones closer to the viewer. Creates a living, breathing backdrop that says "these are your friends."
+**Layout budget (500px design height, all Y values absolute):**
+The menu must fit within the visible window. Every element has a fixed vertical slot. Nothing overlaps; nothing is pushed off-screen.
 
-**Title:** "Together" rendered large, center-top. Soft glow halo behind text (character-colored gradient, slow color cycling through all 6 character hues, ~8s full cycle). Shimmer effect: a light sweep passes across the title text every 4-5 seconds (left to right, subtle white highlight traveling across letterforms). Text fades in on menu enter (0.6s ease-out).
+| Zone | Y range | Height | Content |
+|------|---------|--------|---------|
+| Hero panel | 20–140 | 120px | Title, tagline, selected character preview |
+| Gap | 140–160 | 20px | Empty breathing room |
+| Buttons | 160–320 | 160px | 4 buttons, 34px tall each, 6px gap between |
+| Gap | 320–340 | 20px | Empty breathing room |
+| Character ribbon | 340–400 | 60px | All 6 character cards, evenly spaced |
+| Gap | 400–420 | 20px | Empty |
+| Help text | 420 | — | Navigation hints |
+| Version stamp | 460 | — | Build version |
 
-**Menu options:** Four vertically stacked buttons, center-screen below title: "New Game", "Continue" (dimmed if no save exists), "Settings", "Credits". Clean rectangles with soft edges. Each button: hover brightens + slight scale (1.03x, 0.12s ease-out), press squash (0.97x vertical, 0.05s) then bounce (1.0x, 0.15s ease-out-elastic). Keyboard/gamepad navigation with animated selection indicator that slides between options (0.15s ease-out). 60ms stagger fade-in on menu enter.
+**Hero panel (y=20 to y=140, max 120px):** A compact dark panel. Contains only: title, tagline, and a small character preview for the currently selected/hovered character. The panel must NOT exceed 140px bottom edge — this is the hard constraint that keeps buttons visible.
+
+**Title:** "TOGETHER" rendered in clean white text, horizontally centered within the hero panel. **No colored glow behind the title text.** The old green/yellow glow effect is removed entirely. If any glow is used, it must be a very subtle dark shadow (black at 20-30% alpha, 2-3px offset) for depth only — never a bright or colored halo. The title must read as crisp white on dark background. Text fades in on menu enter (0.6s ease-out).
+
+**Tagline:** "A quiet platformer about color, cooperation, and timing" — rendered below the title with **at least 20px vertical gap** from the title baseline to the tagline top. Small warm-white text, centered. Must not crowd the title.
+
+**Character preview in hero panel:** When a character card is hovered/selected in the ribbon below, a small preview appears in the hero panel: character name, role text (e.g., "nimble, precise / double jump"), and a one-line personality hint. Each text line within the preview must have **at least 20px vertical spacing** between lines. No cramming.
+
+**Menu buttons (y=160 to y=320):** Four vertically stacked buttons centered horizontally: "New Game", "Continue" (dimmed if no save exists), "Settings", "Credits". **All four buttons must be visible at all times.** Each button is 34px tall with 6px vertical gap between them. Buttons are positioned BELOW the hero panel with a clear 20px gap — never behind or overlapping the panel. Clean rectangles with soft edges. Each button: hover brightens + slight scale (1.03x, 0.12s ease-out), press squash (0.97x vertical, 0.05s) then bounce (1.0x, 0.15s ease-out-elastic). Keyboard/gamepad navigation with animated selection indicator that slides between options (0.15s ease-out). 60ms stagger fade-in on menu enter.
 
 **Level progress indicator:** If save exists, show a compact progress row near the Continue button: small act-colored blocks representing levels (filled = complete, outline = unlocked incomplete, dim = locked). Non-intrusive. Fades in 0.2s after buttons appear.
 
-**Character cards:** Row of character portraits near bottom of screen. Each card: character rectangle at actual proportions with name below in small text, soft glow in character color. Unlocked characters are bright and alive; locked ones are dark silhouettes with "?" mark. Cards breathe (+-2% scale, 2s sine, staggered phase per card). On hover: card brightens, glow intensifies, brief personality animation (Pip bounces, Luca sways, Bruno settles weight).
+**Character ribbon (y=340 to y=400):** Horizontal row of **all 6** character cards, evenly spaced across the screen width. Every card must be visible — no cards hidden or clipped. Each card: character rectangle at actual proportions (scaled to fit within 60px height) with name below in small text, soft glow in character color. Unlocked characters are bright and alive; locked ones are dark silhouettes with "?" mark. Cards breathe (+-2% scale, 2s sine, staggered phase per card). On hover: card brightens, glow intensifies, brief personality animation (Pip bounces, Luca sways, Bruno settles weight), and the hero panel preview updates to show that character's details.
+
+**Animated background:** Characters (unlocked ones from save, or all 6 as silhouettes on fresh start) drift and bounce playfully across the screen behind all UI elements. Slow, floaty physics — gentle bounces off screen edges and each other. Muted versions of their colors (60% alpha). Subtle parallax depth: smaller characters drift slower in the back, larger ones closer to the viewer.
 
 **Ambient particles:** Gentle particle field across the entire menu. Slow-drifting dots in warm colors (soft gold, pale pink, light teal). ~15 particles on screen, life 4-6s, gentle upward drift (10-20 px/s), slight sine wave on X axis. Low alpha (0.2-0.4). Creates warmth without distraction.
 
 **Overall mood:** Warm color palette — soft golds, gentle pinks, deep comforting background. The screen should feel like a cozy invitation to play. Every element breathes. Nothing is static.
 
 **Implementation delta (what needs to change):**
-- Replace single "Begin Journey" button with 4-button vertical menu (New Game, Continue, Settings, Credits)
+- Replace single "Begin Journey" button with 4-button vertical menu (New Game, Continue, Settings, Credits) at fixed Y=160-320
+- Add hero panel (y=20-140) with title, tagline, and character preview — max 120px tall
+- Title: clean white "TOGETHER", **remove all colored glow/shimmer**. Only subtle dark shadow for depth. No color cycling.
+- Add tagline below title with 20px gap
+- Add character preview in hero panel that updates on ribbon hover
 - Add "Continue" save-awareness: read save data to determine if progress exists, dim button if not
-- Add animated bouncing characters to menu background (separate from cast cards — these are background decoration)
-- Add title glow halo with color cycling (6 hues, 8s period) and shimmer sweep (4-5s period)
+- Replace old cast card layout with character ribbon (y=340-400) — all 6 cards evenly spaced, 60px height zone
+- Add animated bouncing characters to menu background (behind all UI elements)
 - Add level progress indicator bar near Continue button
 - Add card breathing animation (+-2% scale sine, staggered phase)
-- Add card hover personality animations
+- Add card hover personality animations + hero panel preview update
 - Add locked character "?" silhouettes based on save progress
 - Extend title fade-in to 0.6s (currently 0.4s)
 - Move settings from bottom-right link to proper menu button
@@ -100,7 +129,7 @@ Complete redesign of the main menu for emotional resonance. Thomas Was Alone-ins
 
 **Files:** `src/systems/ui.nim`, `src/systems/render_backend.nim`, `src/systems/particles.nim`, `src/systems/save.nim`
 
-**Testing:** Visual — enter menu, verify animated background with bouncing characters, title glow/shimmer, 4-button menu, progress indicator (if save exists), breathing character cards, ambient particles. "Continue" should be dimmed on fresh start. Keyboard navigation should slide between all 4 options.
+**Testing:** Visual — enter menu, verify layout budget (hero panel ≤140px, buttons at 160-320, ribbon at 340-400). Title is clean white with NO colored glow. All 4 buttons visible. All 6 character cards visible in ribbon. Hovering a card updates the hero panel preview. Animated background with bouncing characters behind UI. "Continue" dimmed on fresh start. Keyboard navigation slides between all 4 options.
 
 ---
 
@@ -396,9 +425,12 @@ B-08a (Level select state) ── B-08b (Cell render) ── B-08c (Navigation)
 
 - Silky is immediate-mode: animation state must be stored externally and applied each frame during `renderOverlay()`.
 - The three tween pools (menu, pause, HUD) are already in ui.nim — B-02 can extend the menu pool.
-- The animated bouncing characters background (B-02) should be rendered in `renderer.nim`'s `renderMenu()` proc (Boxy layer), not in the Silky overlay — they're world-space decorations, not UI elements.
+- The layout budget (500px design height) is the hard constraint. All Y positions are absolute — no dynamic layout. If the window is taller than 500px, center the layout vertically.
+- Hero panel (y=20-140): render as a dark filled rect with soft edges. Character preview within the panel shows text info only — no mini character render needed.
+- Title: "TOGETHER" in clean white. **Remove all colored glow/shimmer code.** Any existing glow halo, color cycling, or shimmer sweep must be deleted. Only a subtle dark drop shadow (black at 20-30% alpha, 2-3px offset) is permitted for depth.
+- The animated bouncing characters background (B-02) should be rendered in `renderer.nim`'s `renderMenu()` proc (Boxy layer), not in the Silky overlay — they're world-space decorations, not UI elements. Rendered behind all UI elements.
 - Use Chroma's `lighten()` / `darken()` for color brightness effects.
-- Title shimmer effect: render the title text to a Pixie image, then draw a moving highlight band over it using additive blending.
-- The 4-button menu structure should preserve keyboard/gamepad navigation. Track `menuCursor: int` (0-3) for button selection.
+- The 4-button menu structure (y=160-320) should preserve keyboard/gamepad navigation. Track `menuCursor: int` (0-3) for button selection. Each button 34px tall with 6px gap.
 - "Continue" button save-awareness: check if any level in `levelStars` has completion data. If no progress, dim the Continue button and skip it in keyboard navigation.
+- Character ribbon (y=340-400): evenly space all 6 cards across screen width. Each card scaled to fit within 60px height. On hover, update hero panel preview with character details.
 - Movement lean (B-09c): anchor rotation at character center-bottom so feet stay planted. Small angles (2-3°) avoid visual artifacts with axis-aligned rendering.
