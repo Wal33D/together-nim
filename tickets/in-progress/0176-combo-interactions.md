@@ -126,3 +126,8 @@ playSound(CharJumpSounds[game.activeCharacterIndex])              # regular jump
 1. **Critical — dead code**: `applySuperBounce` is never invoked from anywhere. The J-01 generic combo handler in `game.nim:374–388` runs instead for all combos, giving Pip only a 1.4× boost, no Bruno squash, no super bounce particles, and no super bounce sound. `game.nim` needs to be updated to dispatch to `applySuperBounce` for the Pip+Bruno pair and use the returned `SuperBounceResult` to trigger particles and audio.
 
 2. **Secondary — audio params off spec**: Amplitudes are 6× higher than specified (0.50/0.35 vs 0.08/0.06), durations are longer (40ms/100ms vs 30ms/50ms), and the sweep end frequency is wrong (600 Hz vs 700 Hz).
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 20
+- reasoning: Four-file change (physics, particles, audio, constants) with well-scoped individual modifications building on existing combo framework and squash fields, but the critical game.nim dispatch integration was missed on first attempt — audio spec deviations and dead-code wiring issue indicate a second attempt is needed, pushing wall time to ~20 min.
