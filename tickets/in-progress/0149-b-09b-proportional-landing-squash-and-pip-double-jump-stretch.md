@@ -31,3 +31,5 @@ proc triggerLanding*(c: var Character, vy: float = 300.0) =
   c.squashX = 1.0 + 0.3 * intensity
   c.squashY = 1.0 - 0.3 * intensity
   c.landingTimer = 0.15
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0149-b-09b-proportional-landing-squash-and-pip-double-jump-stretch
