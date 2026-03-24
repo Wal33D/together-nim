@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0177",
+  "timestamp": "2026-03-24T09:43:16Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0003-0177.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0177-combo-interactions.md\n**Ticket ID:** 0177\n**Branch:** scriptorium/ticket-0177\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0177-combo-interactions\n**Summary:** Implement Cara-Luca wall-float relay combo: when Cara wall-slides and Luca is below within 60px horizontally, Cara's wall-slide descent is capped at 60 px/s (half normal). Added WallFloatRelaySpeedCap and WallFloatRelayMaxHorizDist constants, physics detection pass, glow boost with synced sine pulse, and wavy connection line rendering.\n",
+      "contentHash": "68B4E2361F95E316BE268C54B60E4B7862C0C5DF"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0177"
+}
