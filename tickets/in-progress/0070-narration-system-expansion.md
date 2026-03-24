@@ -238,3 +238,8 @@ Merge with strategy ort failed.
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was complex with 1 attempt(s) in 14m41s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 25
+- reasoning: Well-patterned 6-file change but has failed merge queue 3 consecutive times on gamepad.nim conflict; agent must successfully rebase on current master before coding, and the repeated identical failure mode suggests high risk of a 4th failure requiring 2+ attempts.
