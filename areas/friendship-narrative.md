@@ -2,7 +2,7 @@
 
 **Goal:** Narration about finding your people. Difficulty that makes Act 5 earn its emotional payoff.
 
-**Priority:** High — the narrative system expansion (H-01) unlocks first-meeting moments and the Act 5 climax. Campaign content is substantially built.
+**Priority:** High — the narrative system expansion (H-01) unlocks first-meeting moments and the Act 5 climax. Campaign content is substantially built. v1.0 polish adds H-07 through H-10 for narrative bookends and bonus content.
 
 ---
 
@@ -16,7 +16,7 @@
 
 Each level has a `narration: string` field with narrative text. Examples:
 - L1: "A small pink square woke up in the dark..."
-- L5: "Pip noticed something yellow in the distance..." (Luca intro)
+- L5: narration for Luca's appearance
 - L6: narration for Bruno's appearance
 - L13: Felix and Ivy introduction
 - L30 "Together": "One exit. One family. Together. Because that's what family does."
@@ -32,7 +32,7 @@ Each level has a `narration: string` field with narrative text. Examples:
 **Campaign status by act:**
 | Act | Levels | Characters | Status |
 |-----|--------|-----------|--------|
-| 1 (Awakening) | 1-6 | Pip → Pip+Luca → Pip+Luca+Bruno | Complete level definitions |
+| 1 (Awakening) | 1-6 | Pip -> Pip+Luca -> Pip+Luca+Bruno | Complete level definitions |
 | 2 (Belonging) | 7-12 | +Cara, multi-character cooperation | Complete level definitions |
 | 3 (Challenge) | 13-18 | +Felix+Ivy, all 6 characters | Complete level definitions |
 | 4 (Separation) | 19-24 | All 6, split paths, high difficulty | Complete level definitions |
@@ -141,7 +141,7 @@ Each level has a `narration: string` field with narrative text. Examples:
   - Existing narration: "One exit. One family. Together. Because that's what family does."
   - When all 6 reach exit simultaneously: hold gameplay 2s, celebration bounce (F-04) at 2x intensity, full harmonic chord (G-02) at maximum warmth
   - Final narration (slow typewriter, 20 chars/sec): "They were different shapes. Different sizes. Different colors. But they had found each other in the dark, and the dark wasn't dark anymore. Together, they were home."
-  - Transition: slow fade to warm white (2s, not usual 0.4s), then credits or win screen (B-10a)
+  - Transition: slow fade to warm white (2s, not usual 0.4s), then epilogue (H-09) or win screen (B-10a)
 - **Credits screen:** all 6 characters side by side, glows overlapping (G-01 at max radius), full chord sustaining. "Thank you for playing." Return to menu on any key.
 
 **Files:** `src/systems/levels.nim`, `src/game.nim`, `src/systems/ui.nim`
@@ -181,29 +181,140 @@ Each level has a `narration: string` field with narrative text. Examples:
 
 ---
 
+### H-07 · Act 1 opening crawl `[high]`
+
+**Depends on:** H-01 (narration expansion — for `storyBeat` game state)
+
+**Context:** Before the player enters level 1, an opening text crawl sets the emotional tone for the entire game. This is the first thing the player experiences.
+
+**What to do:**
+- On selecting "New Game" from the main menu, before loading level 1:
+  - Transition to a `storyBeat` game state (from H-01) or a dedicated `openingCrawl` state
+  - Dark background, warm-toned (very slightly amber, not pure black)
+  - Text appears centered, one paragraph at a time, typewriter reveal at 30 chars/sec (slower than in-game narration — contemplative):
+    - Paragraph 1: "In the beginning, there was nothing. Just darkness, and silence, and the hum of empty space."
+    - Paragraph 2: "Then something stirred. Small. Pink. Alone."
+    - Paragraph 3: "She didn't know where she was. She didn't know where to go. But she knew — somehow — that she was supposed to move."
+    - Paragraph 4: "This is the story of how she found her family."
+  - Each paragraph fades in, holds 2s after reveal completes, then fades out (0.3s)
+  - After the last paragraph, hold 1.5s on empty screen, then fade to level 1
+  - Player can press space/enter to advance to next paragraph early, or hold to skip the entire crawl
+- The crawl only plays once per "New Game" — not on Continue. Store a `seenOpening: bool` flag in save or derive from level progress (if progress > L1, skip).
+- Ambient music should already be playing (Act 1 palette, low amplitude) during the crawl
+
+**Files:** `src/game.nim` (crawl state, text sequence, input handling), `src/systems/ui.nim` (text rendering on dark background)
+
+**Testing:** Start a New Game. Verify: opening text plays paragraph by paragraph, can be advanced with space, fades to level 1. Start Continue — crawl does not play.
+
+---
+
+### H-08 · Narration callback moments `[medium]`
+
+**Depends on:** H-01 (narration expansion)
+
+**Context:** Later levels should reference earlier narration lines, creating a sense of narrative continuity. When a player encounters a callback, they feel the story is interconnected.
+
+**What to do:**
+- Add callback narration triggers to specific levels that echo or reference earlier narration:
+  - **L15 (Act 3, all 6 together for first time):** "Six shapes. Six colors. She remembered waking up alone." (Callbacks L1: "A small pink square woke up in the dark.")
+  - **L20 (Act 4, separation begins):** "The silence came back. She'd almost forgotten how heavy it was." (Callbacks L1 opening and Act 1 loneliness theme.)
+  - **L25 (Act 5 begins):** "Gravity was just a suggestion, someone once said. She missed that voice." (Callbacks Luca's introduction.)
+  - **L28 (nearing finale):** "She remembered the mountain. How steady it was. How it never needed to climb." (Callbacks Bruno's introduction.)
+  - **L29 (penultimate):** "Patience. The ground always held a moment longer. She understood that now." (Callbacks Felix's introduction.)
+- These are implemented as `interLevelNarration` (from H-01) or as `onLevelStart` narration triggers
+- Callback narration should be slightly different in tone from new narration — more reflective, more mature. The narrator has grown.
+- Maximum 1 callback per act (5 total across the game). Don't overuse — each one should feel like a gift.
+
+**Files:** `src/systems/levels.nim` (add callback narration text), `src/entities/level.nim` (uses H-01 narration fields)
+
+**Testing:** Play level 15 — verify callback narration that references L1. Play level 25 — verify Luca callback. Each should feel like a narrative echo.
+
+---
+
+### H-09 · End-game epilogue sequence `[high]`
+
+**Depends on:** H-04 (Act 5 homecoming narrative)
+
+**Context:** After completing level 30 and before the win screen (B-10a), a text epilogue sequence gives the story its emotional coda. This is the mirror of the opening crawl (H-07).
+
+**What to do:**
+- After L30's final narration and slow fade to white (from H-04), enter an epilogue state:
+  - Dark background (fading from white to warm dark over 1s)
+  - Text appears centered, one paragraph at a time, typewriter reveal at 25 chars/sec (slowest in the game — savor it):
+    - Paragraph 1: "They were different. They had always been different."
+    - Paragraph 2: "One was small and curious. One drifted like a dream. One was steady as stone."
+    - Paragraph 3: "One could climb anything. One never rushed. One fell like a leaf in autumn."
+    - Paragraph 4: "Alone, none of them could have made it here."
+    - Paragraph 5: "But they weren't alone. Not anymore."
+    - Paragraph 6: "Together, they were home."
+  - Each paragraph: fade in (0.3s), typewriter reveal, hold 2.5s, fade out (0.4s)
+  - After the last paragraph fades, hold 2s, then transition to win screen (B-10a) or credits
+  - Player can advance with space/enter, but cannot skip entirely (this is earned)
+- The epilogue mirrors the opening crawl (H-07) in structure but inverts the emotional arc: loneliness -> togetherness
+- During the epilogue, ambient music should be the full Act 5 resolved chord (G-03) at gentle amplitude
+
+**Files:** `src/game.nim` (epilogue state, text sequence), `src/systems/ui.nim` (text rendering)
+
+**Testing:** Complete level 30. After final narration and fade, verify epilogue plays paragraph by paragraph. Space advances. After last paragraph, transition to win screen.
+
+---
+
+### H-10 · Bonus celebration level `[low]`
+
+No dependencies beyond existing level infrastructure.
+
+**Context:** A victory lap level (level 36) where all 6 characters play together with every mechanic, celebrating the player's mastery. No real difficulty — pure joy.
+
+**What to do:**
+- Design level 36 "Victory Lap" with:
+  - All 6 characters present
+  - Wide, spacious layout (1600x800 or larger) — room to play
+  - Every mechanic represented: platforms of varying heights, 1-2 moving platforms, buttons + doors, gentle hazards (easy to avoid), a secret collectible area
+  - No mandatory stacking required, but a fun optional stacking spot with a rewarding visual
+  - Multiple exits clustered together (not a puzzle — finding exits is easy)
+  - Generous star challenge: time target 120s (very relaxed), easy no-death, visible secret
+- **Narration:** "This one isn't a test. This one is for you. For all of you. Go play."
+- **Tone:** celebratory. Background should be Act 5 (transcendence) with maximum environmental beauty. All particles and effects active.
+- Place after the bonus stacking levels (level 36, after L35)
+- Accessible only after completing L30 (all main campaign). Show as a special golden cell in level select (B-08).
+
+**Files:** `src/systems/levels.nim` (new level 36 definition)
+
+**Testing:** Play level 36. Should feel relaxed, celebratory, and use every mechanic without punishing difficulty.
+
+---
+
 ## Dependency Graph
 
 ```
 H-01 (Narration expansion) ──┬── H-02 (First-meeting moments)
                               ├── H-03 (Thought bubbles)
-                              └── H-04 (Act 5 homecoming)
+                              ├── H-04 (Act 5 homecoming) ── H-09 (End-game epilogue)
+                              ├── H-07 (Opening crawl)
+                              └── H-08 (Narration callbacks)
 
 H-02 ── B-06 (Level transitions) ✓
 
 H-05 (Star challenges) ✓
 
 H-06 (Difficulty design) ~ ── E-02 (Stacking) ✓, D-04 (Moving platforms) ~
+
+H-10 (Bonus level) — no deps
 ```
 
-H-01 is the critical path — unlocks three downstream tickets. H-05 is complete. H-06 is substantially complete (level definitions exist, tuning/verification remains).
+H-01 is the critical path — unlocks five downstream tickets (H-02, H-03, H-04, H-07, H-08). H-09 depends on H-04. H-05 is complete. H-06 is substantially complete. H-10 is independent.
 
 ## Cross-Area Dependencies
 
-- **H-02** uses **B-06** (level transition, complete) for spotlight/glow-in effect. Benefits from **C-01** (glow, complete).
+- **H-02** uses **B-06** (level transition, complete) for spotlight/glow-in effect. Benefits from **C-01** (glow, complete). Must coordinate with **C-16** (camera overview) — if both trigger on the same level, camera overview plays first, then first-meeting intro.
 - **H-04** references **F-04** (happy bounce) for celebration and **G-02** (harmonic audio) for final chord. Complementary, not blocking. L30 finale design is already in place (shared exit).
 - **H-05** (complete) feeds into **B-08** (level select) which displays star ratings.
 - **H-06** depends on **E-02** (stacking, complete) and **D-04** (moving platforms, mostly complete). Level definitions exist; tuning and verification remain.
 - **H-03** complements **F-03** (proximity awareness, complete) and **G-01** (proximity glow) — all respond to character proximity.
+- **H-07** (opening crawl) uses the `storyBeat` game state from **H-01**. Should play Act 1 ambient music from **D-02** (complete).
+- **H-08** (narration callbacks) references narration text from **H-02** (first-meeting moments) — callbacks echo introduction lines. H-02 should be written first so callback text can reference it.
+- **H-09** (epilogue) is the narrative mirror of **H-07** (opening crawl). Together they bookend the entire experience. H-09 transitions to **B-10a** (win screen). Should play Act 5 resolved chord from **G-03** (emotional arc audio).
+- **H-10** (bonus level) should be accessible from **B-08** (level select) as a special post-game entry. Star challenges from **H-05** (complete) apply.
 
 ## Technical Notes
 
@@ -214,3 +325,7 @@ H-01 is the critical path — unlocks three downstream tickets. H-05 is complete
 - Level definitions (H-06): levels.nim is now 1,310 lines with 35 levels. If it grows further, consider splitting into per-act files.
 - Narration strings are the soul of the game. Every line should be reviewed for emotional resonance. Show character through observation, not explanation.
 - L30 shared exit confirmed: all 6 character exits positioned at (900, 410) with 40x50 dimensions.
+- Opening crawl (H-07): paragraph timing (reveal + hold + fade) totals ~8s per paragraph. Full crawl is ~35s. Skippable but not too fast — the player just clicked "New Game" and expects a moment of setup.
+- Narration callbacks (H-08): these are most powerful when they use slightly altered phrasing of the original line, not exact quotes. Memory is imprecise — the callback should feel like remembering, not quoting.
+- Epilogue (H-09): the "cannot skip entirely" design decision is deliberate. The player earned this moment by completing 30 levels. Rushing past it cheapens the payoff. However, space-to-advance respects player agency.
+- Bonus level (H-10): level 36 should be flagged differently from main campaign levels so the game knows L30 is still the "final" level for narrative purposes (H-04 finale, H-09 epilogue). Bonus levels don't trigger the ending sequence.

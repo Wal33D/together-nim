@@ -2,7 +2,7 @@
 
 **Goal:** Every interaction has visual feedback. The game should feel alive.
 
-**Priority:** High — most tickets are complete. Remaining work is C-02 (parallax depth) and C-08b (shake presets).
+**Priority:** High — core effects complete. Remaining work: C-02 (parallax depth), C-08b (shake presets), plus v1.0 polish tickets C-11 through C-17.
 
 ---
 
@@ -152,14 +152,177 @@ Full-screen overlay rendered after world, before UI. Per-act color tint (warm go
 
 ---
 
+### C-11 · Universal landing dust puffs `[medium]`
+
+No dependencies.
+
+**Context:** The spec notes that landing dust puff particles exist for some characters but not all. All 6 characters should emit dust on landing for visual consistency.
+
+**What to do:**
+- Audit `emitLanding()` call sites in `src/game.nim` and `src/systems/physics.nim` to verify it fires for every character on ground contact after falling
+- If the emission is conditional on character type or only wired for certain characters, remove the condition — all characters land and all should puff
+- Ensure emission intensity scales with fall velocity: short falls = 3-4 particles, hard falls = 6-8 particles
+- Bruno's landing dust should be larger particles (wider spread, slightly longer life) to reflect his weight
+- Pip's landing dust should be smaller and lighter (fewer particles, shorter life)
+- Particle color: muted version of character color mixed with warm gray (Chroma `mix(charColor, gray, 0.5)`)
+
+**Files:** `src/systems/particles.nim`, `src/game.nim` or `src/systems/physics.nim` (wherever landing events are detected)
+
+**Testing:** Drop each of the 6 characters from a height. All should produce dust. Bruno's dust visibly larger than Pip's.
+
+---
+
+### C-12 · Pip double-jump ring effect `[medium]`
+
+No dependencies.
+
+**Context:** Pip's double jump has a particle burst (C-03 `emitDoubleJump()`), but the spec calls for an additional expanding ring/flash visual — a clear visual signal that the double-jump ability was used.
+
+**What to do:**
+- On Pip's mid-air double-jump activation, emit an expanding ring particle centered at Pip's feet:
+  - Ring starts at Pip's width (24px), expands to 3x over 0.25s
+  - Color: Pip's pink (#FF6B9D) at 0.6 alpha, fading to 0 over lifetime
+  - Use the existing ring particle system (`emitSwitchRing` pattern) — create `emitDoubleJumpRing(x, y, size, color)`
+- Additionally, a brief white flash overlay on Pip only (not screen-wide): brighten Pip's body to white for 0.05s, then ease back to normal over 0.1s
+- This layers on top of the existing `emitDoubleJump()` particle burst — both fire together
+
+**Files:** `src/systems/particles.nim` (new `emitDoubleJumpRing` proc), `src/systems/renderer.nim` (brief flash on Pip), `src/game.nim` (wire trigger on double-jump)
+
+**Testing:** Play as Pip, double-jump mid-air. Verify: expanding pink ring at feet + particle burst + brief body flash.
+
+---
+
+### C-13 · Luca glide shimmer trail `[medium]`
+
+No dependencies.
+
+**Context:** When Luca is floating/gliding (holding jump while falling), a shimmer trail should follow behind, visually communicating the glide ability.
+
+**What to do:**
+- While Luca's glide is active (ability == floatAbility, holding jump, vy > 0 and capped):
+  - Emit 1 shimmer particle every 0.08s from Luca's center-top
+  - Particle: tiny (2-3px), Luca's yellow (#FFD93D) with white tint, alpha 0.5 fading to 0
+  - Velocity: slight upward drift (-20 px/s vy) with gentle horizontal sine wave (±15px amplitude, 2s period)
+  - Life: 0.6s
+  - Gravity: 0 (floats in place like Luca)
+- Create `emitGlideShimmer(x, y, color)` proc in particles.nim
+- Call from physics.nim or game.nim where Luca's glide state is detected (same place that caps fall speed)
+
+**Files:** `src/systems/particles.nim`, `src/systems/physics.nim` or `src/game.nim`
+
+**Testing:** Play as Luca, hold jump while falling. Verify: sparkle trail appears behind Luca, stops when landing or releasing jump.
+
+---
+
+### C-14 · Button/plate visual depress and color feedback `[medium]`
+
+No dependencies.
+
+**Context:** Pressure plates should visually respond when a character stands on them — not just trigger particles (C-05), but the plate itself should animate.
+
+**What to do:**
+- In the renderer, when a button/pressure plate is activated (button.pressed == true):
+  - Draw the plate 2px lower than its rest position (visual depress into the ground)
+  - Shift the plate color from its default to a brighter, more saturated version via Chroma `lighten(0.15)`
+  - Add a thin highlight line (1px) along the top edge in white at 0.3 alpha (catch light from being pressed down)
+- When the plate deactivates (character steps off):
+  - Animate back to rest position over 0.1s (spring back)
+  - Color returns to default over 0.15s
+- Weight-sensitive plates (Bruno-only) should have a distinct visual: slightly different default color (darker) and a heavier depress (3px instead of 2px) when Bruno activates them
+- Store `pressedAmount: float` on button state for smooth interpolation (lerp at 15.0 * dt)
+
+**Files:** `src/systems/renderer.nim`, `src/entities/level.nim` (add `pressedAmount` float field to button type if not present), `src/game.nim` (update `pressedAmount` per frame)
+
+**Testing:** Stand on a pressure plate — verify visual depress and color brighten. Step off — verify spring back. Bruno on weight-sensitive plate — verify heavier depress.
+
+---
+
+### C-15 · Moving platform rumble particles `[low]`
+
+**Depends on:** D-04 (moving platforms — mostly complete)
+
+**Context:** Moving platforms should emit subtle vibration particles along their edges during motion, communicating mechanical movement.
+
+**What to do:**
+- While a moving platform is in motion (velocity != 0):
+  - Emit 1 particle every 0.15s from a random position along the platform's top edge
+  - Particle: tiny (1-2px), warm gray (#888888) at 0.3 alpha, fading to 0
+  - Velocity: slight upward drift (-10 to -20 px/s vy), random horizontal scatter (±20 px/s vx)
+  - Life: 0.3s
+  - No gravity (float away briefly then vanish)
+- When platform changes direction at a waypoint: brief burst of 4-5 particles (direction change "puff")
+- Create `emitPlatformRumble(x, y, width)` proc in particles.nim
+- Call from the moving platform update loop in physics.nim
+
+**Files:** `src/systems/particles.nim`, `src/systems/physics.nim`
+
+**Testing:** Observe a moving platform in-game. Verify: subtle dust particles along top edge while moving, small puff on direction reversal.
+
+---
+
+### C-16 · Level start camera overview pan `[medium]`
+
+**Depends on:** C-08a (camera system — complete)
+
+**Context:** On level start, a brief camera overview shows the full level layout before zooming to the characters. This helps the player understand the level geography before playing.
+
+**What to do:**
+- On level load (after fade-in begins), before the player gains control:
+  - Calculate the level's bounding box from all platforms, exits, and hazards
+  - Set camera to show the full level (zoom out to fit entire level in viewport, clamped to a minimum zoom so small levels don't zoom too far out)
+  - Hold overview for 1.0s
+  - Smooth zoom and pan to the active character over 0.8s (ease-in-out-cubic)
+  - Player gains control after zoom completes
+- Skip the overview on level restart (death respawn already in level) — only show on first entry
+- Add `levelOverviewTimer: float` and `levelOverviewPhase: enum(overview, zooming, done)` to camera or game state
+- If the level fits within the normal camera view already (small levels), skip the overview entirely
+- Player can press any key during overview to skip (immediately zoom to characters over 0.3s)
+
+**Files:** `src/systems/camera.nim` (overview logic, zoom calculation), `src/game.nim` (trigger on level load, input skip)
+
+**Testing:** Start a large level — verify overview pan showing full layout, then smooth zoom to characters. Restart the same level — no overview. Press a key during overview — skips to characters.
+
+---
+
+### C-17 · Per-act environmental background details `[medium]`
+
+**Depends on:** C-02 (enhanced parallax depth layers)
+
+**Context:** Background visual details that change per act create environmental storytelling — the world evolves as the narrative progresses.
+
+**What to do:**
+- Add act-specific atmospheric detail layers to the backdrop system (rendered behind parallax layers or as the slowest parallax layer at 0.1x scroll speed):
+  - **Act 1 (Awakening):** Gentle floating clouds — 2-3 soft rectangles with rounded corners, warm amber tint, slow horizontal drift (5 px/s). A feeling of dawn.
+  - **Act 2 (Belonging):** Soft rain of tiny dots — sparse, light blue, falling slowly (20 px/s). Occasional puddle reflections on ground plane.
+  - **Act 3 (Challenge):** Wind streaks — thin horizontal lines that whip across the screen at varying speeds (50-100 px/s), muted purple. Suggests turbulence.
+  - **Act 4 (Separation):** Falling leaf-like shapes — small rectangles that tumble and drift downward (15 px/s), deep indigo. Sparse, melancholy.
+  - **Act 5 (Transcendence):** Rising light particles — tiny bright dots drifting upward (10 px/s), prismatic white/gold. Feels hopeful, ethereal.
+- Each act's environmental layer fades in/out during act transitions (0.5s crossfade)
+- 8-12 environmental elements on screen at a time, recycled when they exit the viewport
+- Low alpha (0.15-0.25) to avoid competing with gameplay
+
+**Files:** `src/systems/backdrop.nim`
+
+**Testing:** Play levels in each act. Verify distinct atmospheric elements — clouds in Act 1, rain in Act 2, wind in Act 3, leaves in Act 4, rising light in Act 5.
+
+---
+
 ## Dependency Graph
 
 ```
 C-01 through C-07, C-09, C-10: all independent, no cross-dependencies.
 C-08a (Core shake) ✓ ── C-08b (Shake presets)
+
+C-11 (Universal dust) — no deps
+C-12 (Double-jump ring) — no deps
+C-13 (Glide shimmer) — no deps
+C-14 (Button depress) — no deps
+C-15 (Platform rumble) ── D-04 (Moving platforms) ~
+C-16 (Camera overview) ── C-08a (Camera system) ✓
+C-02 (Parallax depth) ── C-17 (Environmental backgrounds)
 ```
 
-**Remaining work:** C-02 (enhanced parallax depth layers), C-08b (landing/hazard/button shake presets + multi-shake).
+**Remaining work:** C-02 (enhanced parallax depth layers), C-08b (landing/hazard/button shake presets + multi-shake), C-11 (universal landing dust), C-12 (Pip double-jump ring), C-13 (Luca glide shimmer), C-14 (button visual depress), C-15 (moving platform rumble), C-16 (level start camera overview), C-17 (per-act environmental backgrounds).
 
 ## Cross-Area Dependencies
 
@@ -168,6 +331,12 @@ C-08a (Core shake) ✓ ── C-08b (Shake presets)
 - **C-09** (switch flourish, complete) fires on the same event as **B-07** (contextual HUD, complete).
 - **C-02** (parallax depth) complements **D-02** (per-act tonal palettes, complete) — both create per-act atmosphere.
 - **C-08b** (shake presets) pairs with **B-09b** (squash-stretch landing) — landing shake + landing squash fire together for maximum impact feel.
+- **C-11** (universal landing dust) pairs with **B-09b** (landing squash) and **D-06** (velocity-scaled landing sounds) — all three fire on the same landing event.
+- **C-12** (Pip double-jump ring) layers on top of existing **C-03** (double-jump particles, complete) and pairs with **D-05** (per-character jump sounds).
+- **C-13** (Luca glide shimmer) activates on the same physics state as Luca's fall speed cap in physics.nim.
+- **C-14** (button depress) complements **C-05** (button shimmer, complete) — shimmer fires on state change, depress is continuous while pressed.
+- **C-16** (camera overview) must integrate with **H-02** (first-meeting moments) — if both would trigger on the same level start, camera overview plays first, then first-meeting intro.
+- **C-17** (environmental backgrounds) depends on **C-02** (parallax layers) and aligns with **C-10** (ambient lighting, complete) — both create per-act atmosphere.
 
 ## Technical Notes
 
@@ -176,3 +345,8 @@ C-08a (Core shake) ✓ ── C-08b (Shake presets)
 - Additive blending for glow works via Boxy's `BlendMode.Add`.
 - Use `vmath` for velocity/position math, `bumpy` for AABB proximity checks.
 - Multi-shake upgrade (C-08b): replace `shakeTimer`/`shakeIntensity` with `shakes: array[4, Shake]` where `Shake = object` has timer, intensity, frequency. Sum all active offsets per frame, clamp to ±12px.
+- Ring particles (C-12): reuse the ring particle type from `emitSwitchRing`. Same rendering path, different trigger.
+- Shimmer trail (C-13): emission rate (every 0.08s) means ~12 particles per second during glide. Well within the 200-particle budget.
+- Button depress (C-14): the `pressedAmount` float must be interpolated per-frame (not snapped), otherwise the visual will pop. Use `lerp` at 15.0 * dt.
+- Camera overview (C-16): zoom level = `max(canvasWidth / levelWidth, canvasHeight / levelHeight)`, clamped to `min(1.0, zoomLevel)` so it never zooms in beyond 1:1. The camera's existing smooth-follow logic can be reused for the zoom-to-character phase.
+- Environmental backgrounds (C-17): recycle elements when they exit the viewport. Use a fixed-size array (12 slots) to avoid allocations in the render loop.
