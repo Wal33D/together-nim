@@ -23,3 +23,5 @@ const
   CellSize = 40.0'f32    # square cell side
   CellGap  = 8.0'f32
   CellLabelFont = "Small"
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0152-b-08b-level-select-cell-rendering-with-save-state
