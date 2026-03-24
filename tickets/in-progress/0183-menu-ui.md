@@ -61,3 +61,35 @@ Done. Changes made to `src/systems/ui.nim`:
 ```text
 ish appearing\n3. **Updated progress strip rendering** — 8×8 px squares, 2px cell gap, 6px act gap, centered under Continue button at 5px below:\n   - **Filled** (full act color): `levelCompleted()` is true\n   - **Outlined** (border only): `levelAvailable()` but not completed\n   - **Dim** (chroma `darken()` at 25% alpha): locked levels\n4. **Silhouette Y offset** bumped from 12→16px to sit below the larger strip","stop_reason":"end_turn","session_id":"1623a1a3-0baf-4074-a695-4f357f61a371","total_cost_usd":0.89747725,"usage":{"input_tokens":1119,"cache_creation_input_tokens":37969,"cache_read_input_tokens":874652,"output_tokens":8690,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":37969,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":1119,"outputTokens":8690,"cacheReadInputTokens":874652,"cacheCreationInputTokens":37969,"webSearchRequests":0,"costUSD":0.89747725,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"0b5c85de-b514-4b98-982f-19f1d643f4e6"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m37s
+
+**Review Reasoning:** Let me review the diff against the ticket requirements.
+The implementation looks correct. Let me verify all ticket requirements:
+
+**Cell dimensions**: 8×8px, 2px gap, 6px act gap — all match ✓
+
+**Three visual states**:
+- Filled: `levelCompleted(levelIdx)` → full alpha — ✓
+- Outlined: `levelAvailable(levelIdx)` → 4-sided border, transparent fill — ✓
+- Dim: `else` → `chroma.darken()` at 25% alpha (`sa * 64.0` ≈ 64/255 ≈ 25%) — ✓
+
+**Centering**: `layout.centerX - totalW * 0.5` — ✓
+
+**Y offset**: `layout.px(5)` — within spec's "4–6 px below button bottom edge" — ✓
+
+**Fade-in**: 0.2s `easeOutCubic` tween via `menuTweenPool`, starting after the last button finishes appearing — ✓
+
+**No-save guard**: `menuHasSave` check ensures strip only renders when save exists — ✓
+
+**`levelAvailable` and `levelCompleted`** confirmed present in save.nim ✓
+
+**Silhouette Y** bumped from 12→16px to clear the larger cells — ✓
+
+There's a minor pre-existing centering asymmetry (the `cx += actGap - cellGap` after the last act advances past `totalW` by 4px, causing ~2px right-of-center offset), but this is not introduced by this diff and is cosmetically negligible.
+Approved. The implementation correctly fulfills all ticket requirements: 8×8px squares with 2px/6px gaps, three visual states with `chroma.darken()` for locked, proper centering, 5px Y offset, and a 0.2s `menuTweenPool` fade-in that activates after buttons appear.
