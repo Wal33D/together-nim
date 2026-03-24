@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0158",
+  "timestamp": "2026-03-24T06:43:23Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0158.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0158-audio-gameplay.md\n**Ticket ID:** 0158\n**Branch:** scriptorium/ticket-0158\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0158-audio-gameplay\n**Summary:** Add 6 per-character jump SoundKind variants with unique synthesis parameters (Pip=high chirp, Luca=airy sweep, Bruno=deep thump, Cara=sharp whistle, Felix=springy boing, Ivy=gentle whoosh). Wire CharJumpSounds array dispatch in game.nim so each character plays their own jump sound. Tests updated.\n",
+      "contentHash": "18705FFAED6BC4B8E73FBD7F2599B47CB3A666AB"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0158"
+}
