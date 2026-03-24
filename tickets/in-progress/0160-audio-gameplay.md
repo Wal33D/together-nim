@@ -15,3 +15,5 @@ priority: low
 1. Add `playMenuHoverNote(buttonIndex: int)` proc in `src/systems/audio.nim`. Note mapping:
    ```nim
    const MenuHoverFreqs = [261.6, 329.6, 392.0, 440.0, 523.3]  # C4 E4 G4 A4 C5
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0160-audio-gameplay
