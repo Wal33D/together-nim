@@ -176,3 +176,30 @@ Done. Changes across 3 files:
 ```text
 ume, confirm on cursor 0-2 and back on cursor 4, back button) and paused (d-pad navigation, confirm to activate). Removed pad flag checks from `handleKeyboardInput` for settings and paused states.\n\n- **`tests/test_gamepad.nim`**: Updated settings tests to verify `handleControllerButton` no longer manipulates settings state. Added tests for `padConfirmPressed`/`padBackPressed` flags. All 35 tests pass.","stop_reason":"end_turn","session_id":"10dd8f7d-f931-4b28-a4e8-90177374fb22","total_cost_usd":1.6011325000000003,"usage":{"input_tokens":30,"cache_creation_input_tokens":61570,"cache_read_input_tokens":1342590,"output_tokens":21795,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":61570,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":30,"outputTokens":21795,"cacheReadInputTokens":1342590,"cacheCreationInputTokens":61570,"webSearchRequests":0,"costUSD":1.6011325000000003,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"1c9a9178-f380-42e8-894f-83f07a9db406"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 59s
+
+**Review Reasoning:** Reviewing the diff against the ticket requirements:
+
+**Flag naming**: Ticket spec used `padUpJustPressed` etc., but implementation uses `padUpPressed` etc. — this matches the codebase naming convention established in ticket 0107. Correct.
+
+**Cursor 4 vs ticket's cursor 3 for Back row**: The ticket spec was wrong (said cursor 3). The codebase uses `SettingsCount = 5` (rows 0..4), making cursor 4 the Back row. The agent correctly used cursor 4. Verified against the settings cursor logic.
+
+**Volume control (cursor 3)**: Agent added `adjustVolume(±VolumeStep)` for left/right on cursor 3, which is consistent with the keyboard handler and was absent from the ticket spec. Correct addition.
+
+**No double-firing**: 
+- `handleControllerButton` ButtonA: `paused` state falls to `else: discard`, so `padConfirmPressed` is the sole handler for paused confirm.
+- `handleKeyboardInput`: pad flags removed from settings and paused state checks.
+- Settings logic cleanly removed from `handleControllerButton` and relocated to `main()`.
+
+**`applyControllerSnapshot`**: Sets `padConfirmPressed`/`padBackPressed` on A/B rising edge correctly. D-pad one-shot flags (`padUpPressed`, etc.) were previously wired in ticket 0107 and remain intact.
+
+**Tests**: Updated appropriately — old settings-via-handleControllerButton tests replaced with tests verifying no-op behavior, new `padConfirmPressed`/`padBackPressed` flag tests added. 35 tests pass.
+
+The implementation is correct and clean.
+Approved. The implementation correctly wires gamepad one-shot flags to settings and pause menu navigation. The two deviations from the ticket spec (cursor 4 for Back row, added volume control on cursor 3) both align with the actual codebase. No double-firing, clean separation of concerns, all 35 tests pass.
