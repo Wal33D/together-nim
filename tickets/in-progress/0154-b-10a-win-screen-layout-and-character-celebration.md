@@ -42,3 +42,50 @@ Done. Here's a summary of the changes across 4 files:
 ```text
 cing + color glows), \"TOGETHER\" title with all 6 character-color glow halos, stats summary (levels/stars/time), fade-in \"Thank you for playing\", and Continue button. Added `won` case to the main render dispatch.\n- **`src/systems/renderer.nim`**: Added `won` case to the exhaustive `renderGame` case statement.\n- **`src/systems/gamepad.nim`**: Added `won` case so gamepad A button advances to credits.","stop_reason":"end_turn","session_id":"95e191a9-e727-475a-a399-44bf4d9679fe","total_cost_usd":2.2590294999999996,"usage":{"input_tokens":67,"cache_creation_input_tokens":63574,"cache_read_input_tokens":2940164,"output_tokens":15651,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":63574,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":67,"outputTokens":15651,"cacheReadInputTokens":2940164,"cacheCreationInputTokens":63574,"webSearchRequests":0,"costUSD":2.2590294999999996,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"537e3343-b5ff-450f-a279-feb3a3fcd55f"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m39s
+
+**Review Feedback:** Several spec deviations need fixing:
+
+**1. "Thank you for playing" appears at 0.5s instead of 5s**
+The spec says "After 5s or any key press, 'Thank you for playing' fades in." The implementation uses `game.wonTimer - 0.5` so it begins fading in at 0.5 seconds. Change the threshold to `5.0`.
+
+**2. Two-phase key interaction is missing**
+The spec describes two distinct phases:
+- Phase 1: after 5s *or* any key press → "Thank you for playing" fades in
+- Phase 2: a *second* key press → return to main menu
+
+The current `handleKey` immediately calls `enterCredits()` on the first Enter press, with no two-phase state machine. The win state needs a boolean flag (e.g. `wonThankYouShown: bool`) to track whether the first phase has triggered. First key press sets the flag (showing the thank-you text), second key press exits.
+
+**3. Exits to credits instead of main menu**
+The spec says "Another key press → return to main menu." Both `handleKey` (`game.enterCredits()`) and the Continue button tooltip ("Proceed to credits.") send the player to credits. Change the exit target to `game.state = menu` (matching how `credits` state's Enter handler returns to menu).
+
+**4. Stats show "Stars" instead of "Deaths"**
+The spec says: "levels completed, total deaths, total time." The implementation displays stars in place of deaths. The stats line should show `game.totalDeaths` (or whatever the deaths field is named on `Game`) rather than the star count. If a deaths field doesn't exist on `Game`, add one and increment it on character death.
+
+**5. Stats summary has no 2-second fade-in delay**
+The spec says "After 2s, fade in a clean stats summary below characters." The stats text is rendered unconditionally with no alpha fade and no timer check. Add a fade-in alpha driven by `clamp((game.wonTimer - 2.0) * 2.0, 0.0, 1.0)` (or a similar ramp starting at 2s) and apply it to the stats text color's alpha channel.
+
+**6. `loadSave()` called every render frame**
+`renderWonScreen` calls `loadSave()` on every frame, which is a disk I/O operation in the hot render path. Cache the save data when entering the `won` state (e.g. in `enterWon`, read and store the needed counts into `Game` fields, or store a `wonSaveData` snapshot), then read from that cached copy in the renderer.
+
+**Review Reasoning:** Let me review the key parts of the implementation more carefully.
+I have enough to complete the review. There are several concrete spec deviations:
+Review submitted as **request_changes**. Here's a summary of the issues found:
+
+1. **Wrong "Thank you" timing** — fades in at 0.5s instead of the spec's 5s (`game.wonTimer - 0.5` → `game.wonTimer - 5.0`)
+
+2. **Missing two-phase interaction** — spec requires first keypress to reveal "Thank you for playing", second keypress to exit; current code exits immediately on first Enter
+
+3. **Wrong exit target** — both `handleKey` and the Continue button route to `enterCredits()`, but the spec says "return to main menu"
+
+4. **Deaths stat replaced with stars** — spec explicitly calls for "total deaths" in the stats summary; implementation shows stars instead
+
+5. **Stats have no 2-second fade-in delay** — spec says "After 2s, fade in a clean stats summary"; stats render immediately at full opacity
+
+6. **`loadSave()` called every render frame** — disk I/O in the hot render path; the save snapshot should be cached on `won` state entry
