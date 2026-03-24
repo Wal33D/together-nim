@@ -217,3 +217,19 @@ Done. Implemented across 5 files:
 ```text
  — Added `soundFootstep` to `SoundKind` and `playFootstepSound` proc with per-character synthesis matching the spec exactly\n- **`src/game.nim`** — Wired footstep logic: timer counts down while grounded and moving above threshold, interval scales with speed, resets to zero when airborne or idle\n- **`tests/test_audio.nim`** — Updated enum count (19→23) and added `playFootstepSound` safety test for all character IDs","stop_reason":"end_turn","session_id":"71b514e4-da7c-4518-8a1d-cf8fe8f1fa18","total_cost_usd":0.9452995,"usage":{"input_tokens":27,"cache_creation_input_tokens":42820,"cache_read_input_tokens":1010079,"output_tokens":6900,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":42820,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":27,"outputTokens":6900,"cacheReadInputTokens":1010079,"cacheCreationInputTokens":42820,"webSearchRequests":0,"costUSD":0.9452995,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"8af68d91-151a-440a-9b98-cd56f5b96fc2"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 28s
+
+**Review Reasoning:** All three ticket requirements are correctly implemented:
+
+1. `footstepTimer: float` added to `Character` type and initialized to `0.0` ✅
+2. `soundFootstep` added to `SoundKind`, `playFootstepSound` proc with exact spec parameters (Bruno 120Hz/15ms/0.06, Pip 400Hz/10ms/0.03, Cara 350Hz/8ms/0.04, Luca 200Hz/Felix 250Hz/Ivy 280Hz all 12ms/0.04), no-audio stub, and callback dispatch ✅
+3. `FootstepMinInterval = 0.20`, `FootstepMaxInterval = 0.30`, `FootstepSpeedThreshold = 50.0` ✅
+
+Game loop wiring is correct — active character only, grounded + speed threshold check, speed-proportional interval scaling, `scaledDt` usage, reset on airborne/idle. Tests updated with corrected enum count (19→23) and safety test for all six character IDs.
+Approved.
