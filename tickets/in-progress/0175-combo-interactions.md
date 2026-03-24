@@ -52,3 +52,42 @@ Done. Here's what was implemented across 4 files:
 ```text
  that emits a single 2px particle with 0.4s life, alternating between the two characters' colors.\n- **`src/game.nim`**: Added `comboActive`, `comboCooldown`, `comboReadyTimer` fields to Game. Modified `pressJump` to check for combo partner before normal jump and apply boosted physics. Added cooldown decrement and combo-ready particle emission (2/sec) in the update loop. Reset combo state on level load.","stop_reason":"end_turn","session_id":"d9e49d74-31b5-4870-937c-167566d99fd2","total_cost_usd":1.7912480000000002,"usage":{"input_tokens":33,"cache_creation_input_tokens":70904,"cache_read_input_tokens":1642716,"output_tokens":21063,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":70904,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":33,"outputTokens":21063,"cacheReadInputTokens":1642716,"cacheCreationInputTokens":70904,"webSearchRequests":0,"costUSD":1.7912480000000002,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"3cd01f20-96cd-4a89-a698-98e1c5c118f7"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 2m35s
+
+**Review Feedback:** Three issues need to be fixed before merging:
+
+**1. `together_save.json` must not be committed**
+The diff adds `together_save.json` as a new tracked file. This is a runtime-generated player save file (`SAVE_FILE* = "together_save.json"` in constants.nim). Remove it from the commit and add it to `.gitignore` if it isn't already listed there.
+
+**2. `ComboCooldownTime` should be 0.5, not 2.0**
+The area context J-01 description explicitly states `comboCooldown: float (0.5s)`, and the Technical Notes confirm: *"The 0.5s cooldown prevents combo-spamming in tight puzzle sequences."* The agent used `ComboCooldownTime* = 2.0`, which is 4× longer than specified. Change to `0.5`.
+
+**3. Combo-ready particles do not honour `alpha: 0.3`**
+The ticket specifies `alpha: 0.3` for the sparkle particles. The existing `Particle` type has no `alpha` field — only `life`/`maxLife` for fade-over-lifetime — and `Color` is an RGB-only tuple. As written, `emitComboReady` emits particles at full opacity that fade to transparent; it does not produce the constant low-alpha (0.3) appearance the spec calls for.
+
+Fix by one of:
+- Adding an `alpha: float` field (defaulting to `1.0`) to the `Particle` object, setting it to `0.3` in `emitComboReady`, and using it as a multiplier in the render pass.
+- Pre-dimming the colour components: multiply each `r`, `g`, `b` byte by `0.3` before storing them in the particle's `color` field (approximates 30% opacity visually without a new field).
+
+**Review Reasoning:** Let me read the key changed files to verify the implementation.
+Now I have enough context to review. Key findings:
+
+**Issue 1 — `together_save.json` committed**
+The diff includes `together_save.json` as a new tracked file. This is a runtime-generated player save file (`SAVE_FILE* = "together_save.json"`). It must not be committed.
+
+**Issue 2 — Cooldown duration: 2.0s vs 0.5s**
+`ComboCooldownTime* = 2.0` but the area context explicitly states `(0.5s)` in the J-01 description and the Technical Notes section confirms: *"The 0.5s cooldown prevents combo-spamming in tight puzzle sequences."* The agent chose 2.0s — 4× longer than specified.
+
+**Issue 3 — Particle alpha not 0.3**
+The ticket specifies `alpha: 0.3` for combo-ready sparkles. The `Particle` type has no `alpha` field (only `life`/`maxLife` for fade-over-lifetime). The `Color` type is `tuple[r, g, b: uint8]` with no alpha channel. `emitComboReady` neither adds an alpha field to Particle nor dims the colors to 30% brightness. The particles will start at full opacity and fade to 0 — not the constant 0.3 alpha the spec requires. The fix would be either adding an `alpha` field to `Particle` (and setting it to 0.3), or multiplying the color components by 0.3.
+Review submitted as **request_changes** with three required fixes:
+
+1. Remove the committed `together_save.json` (generated runtime file, not source)
+2. Change `ComboCooldownTime` from `2.0` to `0.5` (area context and technical notes both specify 0.5s)
+3. Implement `alpha: 0.3` for combo-ready particles — the `Particle` type has no alpha field and `Color` is RGB-only, so either add an `alpha` field to `Particle` or pre-dim the color components by 0.3×
