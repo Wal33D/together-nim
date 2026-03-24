@@ -76,3 +76,28 @@ The implementation is clean and correct. Key verification points:
 - Initialization via `newGame()` replaces the old lazy `bgCharsInit` flag ✅
 - Project conventions followed (PascalCase constants, doc comments inside procs, grouped imports) ✅
 Approved. The implementation correctly delivers all ticket requirements: `MenuBgChar` struct with the specified fields, 6 instances owned by `Game`, parallax depth via scale-modulated velocity, bounce physics, save-aware rendering (muted color for unlocked, grey silhouette for locked), and clean removal of the old module-level `BgChar` system.
+
+## Merge Queue Failure
+- Summary: Add MenuBgChar struct with 6 drifting background characters for menu UI. Replaces old module-level BgChar system with Game-owned MenuBgChar instances. Unlocked characters show muted color, locked ones render as silhouettes. Includes parallax depth via scale field and bounce physics.\n
+### Merge Output
+```text
+Auto-merging src/game.nim
+Auto-merging src/systems/renderer.nim
+CONFLICT (content): Merge conflict in src/systems/renderer.nim
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+## Metrics
+- wall_time_seconds: 1164
+- coding_wall_seconds: 350
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: merge_conflict
+- model: claude-opus-4-6
+- stdout_bytes: 922515
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 19m24s.
