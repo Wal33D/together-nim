@@ -101,3 +101,8 @@ Automatic merge failed; fix conflicts and then commit the result.
 - actual_difficulty: hard
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 19m24s.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 20
+- reasoning: New struct plus update/render logic across game.nim and renderer.nim with save-awareness and bounce physics; however, renderer.nim is a high-contention file and the previous attempt hit a merge conflict, so the re-attempt must reconcile with upstream changes, adding ~5 min integration overhead.
