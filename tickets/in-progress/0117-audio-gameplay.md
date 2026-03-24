@@ -60,3 +60,21 @@ All tests pass, no regressions.
 ```text
 ) both run with `inputDir=1` for 60 frames; asserts Pip's terminal vx exceeds Bruno's.\n2. **Air-control factor is applied** — Airborne Pip accelerates for one frame; asserts the velocity gain is positive but less than the ground-only rate.\n3. **Deceleration** — Grounded Pip starts at `moveSpeed()` with `inputDir=0`; asserts vx decreases by `moveSpeed/GroundDecelTime * dt` within ±5%.\n\nAll tests pass, no regressions.","stop_reason":"end_turn","session_id":"4a23ba3b-ded5-473c-8026-a1a494cefb34","total_cost_usd":0.711215,"usage":{"input_tokens":11,"cache_creation_input_tokens":50798,"cache_read_input_tokens":283645,"output_tokens":10074,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":50798,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":11,"outputTokens":10074,"cacheReadInputTokens":283645,"cacheCreationInputTokens":50798,"webSearchRequests":0,"costUSD":0.711215,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"9044c2bf-5682-4ccf-bdda-8200f43dbf8d"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 46s
+
+**Review Reasoning:** The diff looks correct. Let me verify the key aspects:
+
+1. **"reach different max speeds"**: Pip (moveSpeed 165) and Bruno (moveSpeed 92) both run with `inputDir=1` for 60 frames on a wide platform. Asserts `abs(pipChars[0].vx) > abs(brunoChars[0].vx)` — correct ordering given their respective `moveSpeed()` values.
+
+2. **"air-control factor is applied"**: Character airborne (no platforms), `inputDir=1`, one frame. Checks `airDelta > 0` and `airDelta < groundRate` where `groundRate = moveSpeed / GroundAccelTime * dt`. Since `AirControlFactor = 0.6 < 1.0`, this correctly verifies the air damping is applied. Note: `moveSpeed()` is called after physics (stable, character-type constant) — fine.
+
+3. **"deceleration"**: Starts at `vx = moveSpeed()` with `inputDir=0`, one frame. Asserts decrease ≈ `moveSpeed / GroundDecelTime * dt` within ±5%. Correctly structured.
+
+All three cases use `newCharacter("pip")`/`newCharacter("bruno")`, `FIXED_TIMESTEP`, and the named constants from `src/constants.nim` as required. The suite name matches the ticket spec. Implementation is minimal and focused.
+Approved. All three test cases correctly implement the ticket requirements, use the specified helpers and constants, and the assertions match the expected physics behavior.
