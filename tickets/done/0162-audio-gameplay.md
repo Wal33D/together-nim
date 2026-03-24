@@ -180,3 +180,75 @@ tes: 200ms pitch bend (freq×0.994 → true), 300ms sustain, 300ms decay\n- Adde
 - Mutex guards on `fadeOutAmbient`/`fadeInAmbient` match existing patterns; `gAmbientFadeLevel` updated only inside the audio callback (no mutex needed there).
 - `soundActTransition` synthesis case is a no-op `discard` since the actual synthesis is done via `playActTransitionStinger` — reasonable design given the dual-voice allocation that doesn't fit the single-instance synthesis pattern.
 Approved. The implementation correctly satisfies all ticket requirements: dual-voice synthesis with 70/30 sine-triangle mix, pitch bend from 10 cents flat over 0.2s, proper 0.8s total duration with 0.3s decay tail, ambient fade-out before the stinger, and palette crossfade + fade-in triggered precisely at the 0.8s mark.
+
+## Merge Queue Success
+- Summary: Add act transition musical stinger: soundActTransition enum + playActTransitionStinger proc with dual-voice (root+fifth) synthesis using 70/30 sine-triangle waveform mix, pitch bend from 10 cents flat over 0.2s, and 0.3s decay tail. Added ambient fade-out/fade-in mechanism in mixMusicTracks. Wired into showActTitle: ambient fades out over 0.3s, stinger plays, palette crossfade + ambient fade-in triggered at the 0.8s mark.\n
+### Quality Check Output
+```text
+trigger for non-Pip character
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 582
+- coding_wall_seconds: 236
+- test_wall_seconds: 21
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 612519
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: overestimated
+- brief_summary: Predicted medium, actual was easy with 1 attempt(s) in 9m42s.
