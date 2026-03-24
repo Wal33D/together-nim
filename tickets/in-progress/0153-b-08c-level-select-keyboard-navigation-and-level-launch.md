@@ -28,3 +28,5 @@ if window.buttonPressed[KeyLeft]:
   levelSelectCol = (levelSelectCol - 1 + 6) mod 6
 if window.buttonPressed[KeyRight]:
   levelSelectCol = (levelSelectCol + 1) mod 6
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0153-b-08c-level-select-keyboard-navigation-and-level-launch
