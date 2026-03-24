@@ -44,3 +44,8 @@ Also set `pipFlashTimer` to trigger the body flash.
 **Testing:** Play as Pip, double-jump mid-air. Verify: expanding pink ring at feet + particle burst (from C-03) + brief white body flash. No ring or flash on ground jump.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0169-visual-effects
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Three-file change but all follow established patterns (ring particle reuses emitSwitchRing, flash is a simple timer/lerp, wiring adds calls at existing trigger site), one attempt expected.
