@@ -39,3 +39,30 @@ Done. The change adds a single conditional branch in the eye-rendering section o
 ```text
 nim` (line 531). When `ch.celebrating` is true, it draws two small upward-curving parabolic arcs instead of the normal white sclera + dark pupil squares. The arcs are ~60% of eye width, centered on the eye position, curving 2px upward using the same dark color (30, 30, 30). Normal eyes render when `celebrating` is false — no changes needed to `character.nim` since the `celebrating` field already exists.","stop_reason":"end_turn","session_id":"1a8dde91-91db-4887-99bc-8c817c1796ef","total_cost_usd":0.39113224999999996,"usage":{"input_tokens":14,"cache_creation_input_tokens":25115,"cache_read_input_tokens":268387,"output_tokens":3996,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":25115,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":14,"outputTokens":3996,"cacheReadInputTokens":268387,"cacheCreationInputTokens":25115,"webSearchRequests":0,"costUSD":0.39113224999999996,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"1f07fec9-046f-49b1-8442-480a0bb834c6"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 56s
+
+**Review Reasoning:** Let me look at the surrounding code context to verify the implementation fits properly.
+The implementation is clean and correct. Let me verify the key aspects:
+
+**Requirements checklist:**
+- ✅ `celebrating` field already exists on character — no new fields needed
+- ✅ Conditional branch in eye-rendering section checks `ch.celebrating`
+- ✅ Arc width: `max(2, (eyeSize.float * 0.6).int)` — ~60% of eye width
+- ✅ Arc centered: `leftArcX = leftEyeX + (eyeSize - arcW) div 2`
+- ✅ Arc curves upward: parabolic formula `arcH * (1.0 - t*t)`, center pixel drawn 2px above edges (subtracted from `arcBaseY`)
+- ✅ Arc height: 2px — within the 2–3px spec
+- ✅ Dark color (30, 30, 30) — same as pupils
+- ✅ No sclera drawn during celebration
+- ✅ Reverts to normal eyes when `celebrating` is false
+- ✅ Consistent with existing style — uses same parabolic technique as the celebrating mouth arc already in the code
+
+The arc math is sound: at `t=0` (center), `yOff=2`, drawn 2px above `arcBaseY`; at `t=±1` (edges), `yOff=0`, drawn at `arcBaseY`. This gives an upward `^` arc — correct happy-eye shape. The technique is already proven by the nearly identical mouth smile arc at line 570–574.
+
+Change is minimal, focused, and safe to merge.
+Approved. The implementation correctly draws happy upward-arc eyes during celebration using the same parabolic pixel-stepping technique already used for the smile mouth arc, meeting all ticket requirements with a minimal, focused change.
