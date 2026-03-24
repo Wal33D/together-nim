@@ -67,3 +67,75 @@ Done. Added 7 tests covering the sinusoidal ease formula in `updateMovingPlatfor
 
 The implementation satisfies the ticket requirements. Test 3 is a minor quality issue but not a blocker.
 Approved. The 7 tests correctly cover the sinusoidal ease formula's boundary values, symmetry, slow-start/slow-end behavior, and vertical axis application. Minor note: test 3 creates a `MovingPlatform`/`Level` but never calls `updateMovingPlatforms` — the unused variables could be cleaned up, but the assertion is correct and the overall suite meets the ticket requirements.
+
+## Merge Queue Success
+- Summary: Added 7 unit tests in a new "sinusoidal ease for moving platforms" suite in test_physics.nim. Tests verify the cosine ease formula boundary values (progress 0, 0.5, ~1.0), symmetry around the midpoint, slow-start and slow-end behavior compared to linear interpolation, and correct application on the vertical axis.\n
+### Quality Check Output
+```text
+platform uses sinusoidal ease
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 1030
+- coding_wall_seconds: 88
+- test_wall_seconds: 21
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 173024
+
+## Post-Analysis
+- actual_difficulty: medium
+- prediction_accuracy: underestimated
+- brief_summary: Predicted easy, actual was medium with 1 attempt(s) in 17m10s.
