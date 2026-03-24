@@ -150,3 +150,27 @@ Done. Here's what was implemented:
 ```text
 : Added `soundSuperBounce` — 100Hz flat 30ms at 0.08 amplitude (thud) + 300→700Hz sweep 50ms at 0.06 amplitude (spring), matching spec exactly\n- **`src/game.nim`**: Combo dispatch now calls `applySuperBounce` first; if triggered, emits super bounce particles and plays super bounce sound. Falls back to generic `ComboJumpMultiplier` path for other pairs\n- **Tests**: 5 physics tests + 2 particle tests, all passing","stop_reason":"end_turn","session_id":"fc97f3cf-eec9-4ac6-8634-6ce67255d2d8","total_cost_usd":1.52147375,"usage":{"input_tokens":2459,"cache_creation_input_tokens":66553,"cache_read_input_tokens":1703495,"output_tokens":9659,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":66553,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":2459,"outputTokens":9659,"cacheReadInputTokens":1703495,"cacheCreationInputTokens":66553,"webSearchRequests":0,"costUSD":1.52147375,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"97ccaf80-1d1a-426b-88a2-ff0e85cebdff"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m18s
+
+**Review Reasoning:** Reviewing the diff against the ticket requirements:
+
+**Constants**: `SuperBounceMultiplier = 1.5` added correctly ✓
+
+**Physics** (`applySuperBounce`): Correctly detects Pip (colorIndex 0, doubleJump) riding Bruno (colorIndex 2), applies `jumpForce() * 1.5`, sets `grounded = false`, `jumpCount = 1`, calls `triggerJump()`, squashes Bruno to 1.3×/0.7×, returns contact point. Double jump preserved (jumpCount=1 is correct — first jump consumed, double jump still available). ✓
+
+**Particles**: 10 upward-fan particles, pink/brown mixed, 100–200 px/s, 0.4s life. Fan math correct (CenterAngle = π/2, HalfArc = π/4). ✓
+
+**Audio**: `soundSuperBounce` added to enum. Parameters match spec exactly: `addNote(100, 100, 30, 0.08, envDecay)` + `addNote(300, 700, 50, 0.06, envDecay)`. Both previous issues (wrong end frequency 600→700 Hz, over-amplitude 0.5/0.35→0.08/0.06) are fixed. ✓
+
+**Game dispatch** (the critical fix): `applySuperBounce` is now called first in `game.nim:381`. On trigger: coyoteTimer/jumpBufferTimer set, `emitSuperBounce` particles emitted, `soundSuperBounce` played. Generic 1.4× path preserved for other pairs (Cara+Luca, Felix+Ivy). `comboActive`/`comboCooldown` set unconditionally for both paths. `accentJump()` still called unconditionally (fine for both paths). ✓
+
+**Tests**: 5 physics + 2 particle tests covering the key behaviors. ✓
+
+All issues from the previous review have been addressed.
+Approved. The implementation is complete and correct: `applySuperBounce` is properly wired into the game loop, audio parameters match spec, particles and squash are triggered as required, and all 7 tests pass.
