@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0156-audio-gameplay",
+  "timestamp": "2026-03-24T06:32:01Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0156-audio-gameplay.md",
+      "destination": "tickets/in-progress/0156-audio-gameplay.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0156-audio-gameplay.md",
+      "content": "---\nid: \"0156\"\ntitle: \"Control curve tuning — acceleration ramp for horizontal movement\"\nfilename: \"0156-control-curve-tuning.md\"\narea: audio-gameplay\npriority: medium\n---\n\n**Area:** audio-gameplay\n\n**Context:** Horizontal movement currently snaps instantly to max speed. Adding acceleration and deceleration ramps will make movement feel more natural and responsive.\n\n**What to do:**\n\n1. Add the following constants to `src/constants.nim`:\n   ```nim\n   const\n     GroundAccelTime = 0.08   # seconds to reach max speed from rest\n     GroundDecelTime = 0.05   # seconds to decelerate to zero\n     AirControlFactor = 0.6   # multiplier on ground accel while airborne\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0156-audio-gameplay\n",
+      "contentHash": "8525D8A4E15D8896D4B0305CC320ABE133F44991"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0156-audio-gameplay"
+}
