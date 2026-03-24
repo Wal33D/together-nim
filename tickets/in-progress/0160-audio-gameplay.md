@@ -17,3 +17,8 @@ priority: low
    const MenuHoverFreqs = [261.6, 329.6, 392.0, 440.0, 523.3]  # C4 E4 G4 A4 C5
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0160-audio-gameplay
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Two-file change extending existing audio synthesis patterns — adds a frequency array lookup and envelope in audio.nim, passes button index in ui.nim, with all patterns already established.
