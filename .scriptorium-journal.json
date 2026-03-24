@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0176",
+  "timestamp": "2026-03-24T09:17:25Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0027-0176.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0176-combo-interactions.md\n**Ticket ID:** 0176\n**Branch:** scriptorium/ticket-0176\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0176-combo-interactions\n**Summary:** Implement Pip-Bruno super bounce combo: when Pip rides Bruno and jumps, Pip launches at 1.5x jump velocity (-675 px/s), Bruno squashes (1.3x/0.7y with elastic recovery), 10 pink+brown particles emit upward from contact point, and a layered spring+thud sound plays. Added SuperBounceMultiplier constant, emitSuperBounce particles proc, soundSuperBounce audio, and applySuperBounce physics detection with full test coverage.\n",
+      "contentHash": "F8D7BC092AD4BE71A52F5BBDB79DBEAB43F3C2F0"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0176"
+}
