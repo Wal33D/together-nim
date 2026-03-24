@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0168-visual-effects",
+  "timestamp": "2026-03-24T08:39:40Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0168-visual-effects.md",
+      "destination": "tickets/in-progress/0168-visual-effects.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0168-visual-effects.md",
+      "content": "---\nid: \"0158\"\ntitle: \"Universal landing dust puffs for all characters\"\nfilename: \"0158-universal-landing-dust.md\"\narea: visual-effects\npriority: medium\nstatus: ready\n---\n\n**Area:** visual-effects\n\nEnsure all 6 characters emit landing dust puffs on ground contact, with intensity and size scaled per character.\n\n**What to do:**\n\n1. In `src/systems/particles.nim`, update `emitLanding()` (or create it if missing) so it accepts a character type parameter and a fall velocity magnitude:\n   - **Particle count:** `3 + clamp(int(fallSpeed / 100), 0, 5)` — short falls produce 3–4 particles, hard falls produce 6–8.\n   - **Particle color:** `chroma.mix(charColor, Color(r:0.5, g:0.5, b:0.5, a:1.0), 0.5)` — warm gray tint of character color.\n   - **Per-character size/spread overrides:**\n     - Bruno: radius 5px, spread angle 140° (widest), life 0.35s\n     - Pip: radius 2px, spread angle 90°, life 0.20s\n     - All others: radius 3px, spread angle 110°, life 0.28s\n   - Particles emit from the character's feet in a downward arc; use velocity ~40–80 px/s, gravity pulls them down quickly.\n\n2. In `src/game.nim` and/or `src/systems/physics.nim`, audit every landing detection site. Remove any character-type guard that prevents `emitLanding()` from firing. All 6 characters must call it on ground contact after falling.\n\n3. Constants (spread angles, particle counts, fall speed threshold) use PascalCase at the top of the relevant file.\n\n**Coding notes:**\n- Reference character colors from `src/constants.nim`, not hardcoded hex values.\n- Use `vmath` for velocity/angle math.\n- Use `chroma` `mix()` for the gray-tint blend.\n\n**Files:** `src/systems/particles.nim`, `src/game.nim` or `src/systems/physics.nim`\n\n**Testing:** Drop each of the 6 characters from a height. All produce dust puffs. Bruno's dust is visibly larger/wider than Pip's. A short hop produces fewer particles than a long fall.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0168-visual-effects\n",
+      "contentHash": "ADA3D6F3C8435D52C5F74DD63D61FB63AA27B0E4"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0168-visual-effects"
+}
