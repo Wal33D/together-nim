@@ -206,3 +206,8 @@ Merge with strategy ort failed.
 - predicted_difficulty: easy
 - predicted_duration_minutes: 12
 - reasoning: The code change itself is trivial (one export marker + 6 unit tests for a pure math function), but three prior attempts all failed identically on a dirty-worktree merge gate — the agent needs to commit changes before merging master, which is an operational step rather than code complexity; once that's addressed, one attempt should suffice.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: The code change is trivial (one export marker + 6 unit tests for a pure math function), but three prior attempts all failed on a dirty-worktree merge gate due to uncommitted changes — the agent must commit before merging master, which is a simple operational fix once recognized, so one attempt should now suffice.
