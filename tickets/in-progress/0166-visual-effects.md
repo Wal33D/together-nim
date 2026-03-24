@@ -37,3 +37,5 @@ Add two additional parallax layers to each backdrop theme and introduce per-act 
 **Files:** `src/systems/backdrop.nim`
 
 **Testing:** Play levels in Acts 1–5. Verify two additional depth layers are visible in each, each with the correct act-appropriate color. Cross an act boundary and verify the palette crossfades smoothly.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0166-visual-effects
