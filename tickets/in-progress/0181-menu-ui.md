@@ -33,3 +33,5 @@ In `src/systems/particles.nim`, add an `emitMenuAmbient(particles: var seq[Parti
 - Particles respawn continuously; no sudden disappearance.
 
 **Files:** `src/systems/particles.nim`, `src/game.nim`
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0181-menu-ui
