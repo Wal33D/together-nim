@@ -36,3 +36,5 @@ After 0070, `Level` has `interLevelNarration` and `storyBeat` state exists. `src
 ## Testing
 
 Play level 30 (once created). Verify all 6 must be in the shared exit. Verify 2s hold, happy bounces, slow typewriter narration, extended white fade, enhanced credits. `make test` passes.
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0073-act5-homecoming-narrative
