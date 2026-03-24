@@ -32,3 +32,5 @@ var
   envElements: array[MaxEnvElements, EnvElement]
   envFadeAlpha: float      # 0..1, used during act crossfade
   prevActEnvFade: float    # fade-out of old act's elements
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0174-visual-effects
