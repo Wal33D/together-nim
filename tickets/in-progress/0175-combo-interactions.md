@@ -186,3 +186,30 @@ All three previous review issues addressed: `.gitignore` entry, 0.5s cooldown, a
 ```text
 c/game.nim`** — `comboActive`/`comboCooldown`/`comboReadyTimer` fields; `pressJump` checks for combo partner before normal jump and applies 1.4x velocity boost; update loop decrements cooldown and emits combo-ready particles at 2/sec; level load resets combo state\n\nAll three previous review issues addressed: `.gitignore` entry, 0.5s cooldown, and 0.3x color pre-dimming. Trial merge with master confirmed no conflicts.","stop_reason":"end_turn","session_id":"3467a1d0-0472-4739-a47a-3347d7a7aa9a","total_cost_usd":1.57463225,"usage":{"input_tokens":40,"cache_creation_input_tokens":59325,"cache_read_input_tokens":1911752,"output_tokens":9911,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":59325,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":40,"outputTokens":9911,"cacheReadInputTokens":1911752,"cacheCreationInputTokens":59325,"webSearchRequests":0,"costUSD":1.57463225,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"67c1b56d-e674-4244-a594-496b56c4f782"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m12s
+
+**Review Reasoning:** Let me review the diff against the ticket requirements systematically.
+
+**Checking all J-01 requirements:**
+
+1. **Riding/adjacency detection** (`findComboPartner` in physics.nim): checks `ridingCharacterId == j` and reverse, plus AABB gap <40px in both axes. ✓
+2. **Compile-time combo pairs** in constants.nim: `ComboPairs` array with Pip(0)+Bruno(2), Cara(3)+Luca(1), Felix(4)+Ivy(5). ✓
+3. **Override normal jump** in `pressJump`: `elif game.comboCooldown <= 0.0 and findComboPartner(...) >= 0 and (ac.grounded or coyote...)` applies 1.4× boost. ✓
+4. **`comboActive: bool` and `comboCooldown: float`** added to Game type. ✓
+5. **Cooldown decremented by `scaledDt`** each frame in update loop. ✓
+6. **`emitComboReady`** in particles.nim: 2px size, 0.4s life, colors pre-dimmed by 0.3× (previous review approved this approach), random pick between color1/color2. ✓
+7. **2 particles/second**: timer fires every 0.5s (`comboReadyTimer >= 0.5`). ✓
+8. **Midpoint emission**: midpoint between both characters' centers. ✓
+9. **`together_save.json`** in `.gitignore`, not tracked. ✓
+10. **`ComboCooldownTime = 0.5`**. ✓
+11. **Combo state reset on `loadLevel`**: all three fields zeroed. ✓
+12. **Dying/respawning partners excluded** in `findComboPartner`. ✓
+
+All three previous review issues are resolved, and the full J-01 spec is correctly implemented.
+Approved. The implementation correctly addresses all J-01 requirements and resolves all three issues from the previous review cycle.
