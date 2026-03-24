@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0183",
+  "timestamp": "2026-03-24T10:48:56Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0183.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0183-menu-ui.md\n**Ticket ID:** 0183\n**Branch:** scriptorium/ticket-0183\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0183-menu-ui\n**Summary:** Updated the Continue button progress strip in renderMenu() to match the new spec: 8×8 px squares with 2px/6px gaps, chroma darken() for locked levels, outlined for available-but-incomplete, and a 0.2s fade-in tween via menuTweenPool. Adjusted silhouette Y offset to accommodate larger cells.\n",
+      "contentHash": "2A609575428AD17E121B56275A2EF81DF86F010B"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0183"
+}
