@@ -134,3 +134,8 @@ These need to be removed before merge.
 Review submitted as **request_changes**.
 
 The audio implementation is correct and fully addresses all prior feedback (3-stage envelope, 0.15 amplitude, 125ms total duration). The only blocker is two accidentally committed files: the compiled `src/systems/audio` binary and `together_save.json`. Once those are removed from the branch, this is ready to approve.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 13
+- reasoning: Two-file change (audio.nim + ui.nim) extending existing synthesis patterns with a frequency lookup and 3-stage envelope, but the custom attack-sustain-decay envelope is slightly beyond existing envelope types, adding minor complexity and risk of parameter errors requiring a retry.
