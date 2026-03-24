@@ -403,3 +403,8 @@ echo "together_save.json" >> .gitignore
 git add .gitignore
 git commit -m "remove runtime save file and gitignore it"
 ```
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 22
+- reasoning: Code is well-understood (2-file minimal change, 6th attempt), but gamepad.nim has caused 5 consecutive merge-queue failures from concurrent modifications and last attempts had review rejections (save file committed, export marker removed), requiring careful integration and clean commits.
