@@ -37,3 +37,5 @@ These are additive on top of existing card breathing — do not replace `cardPha
 - Animations are continuous and staggered — no two cards move identically in phase.
 
 **Files:** `src/systems/ui.nim`
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0184-menu-ui
