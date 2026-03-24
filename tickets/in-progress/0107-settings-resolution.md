@@ -248,3 +248,8 @@ Merge with strategy ort failed.
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted easy, actual was complex with 1 attempt(s) in 12m54s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Code is medium-complexity pattern-following across 4 files, but 3 consecutive merge failures from dirty gamepad.nim indicate high integration risk requiring the agent to reconcile concurrent master changes to gamepad.nim before committing, likely needing 2+ attempts.
