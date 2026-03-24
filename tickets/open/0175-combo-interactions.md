@@ -213,3 +213,29 @@ c/game.nim`** — `comboActive`/`comboCooldown`/`comboReadyTimer` fields; `press
 
 All three previous review issues are resolved, and the full J-01 spec is correctly implemented.
 Approved. The implementation correctly addresses all J-01 requirements and resolves all three issues from the previous review cycle.
+
+## Merge Queue Failure
+- Summary: Added combo interaction system across 5 files: combo pair constants (Pip+Bruno, Cara+Luca, Felix+Ivy) with 0.5s cooldown in constants.nim, findComboPartner proc in physics.nim checking riding and AABB adjacency (<40px), emitComboReady particle proc with 0.3x pre-dimmed colors in particles.nim, and combo state fields + jump override (1.4x boost) + ready-indicator emission (2/sec) in game.nim. Also added together_save.json to .gitignore.\n
+### Merge Output
+```text
+Auto-merging .gitignore
+Auto-merging src/game.nim
+CONFLICT (content): Merge conflict in src/game.nim
+Auto-merging src/systems/physics.nim
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+## Metrics
+- wall_time_seconds: 787
+- coding_wall_seconds: 238
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: merge_conflict
+- model: claude-opus-4-6
+- stdout_bytes: 520842
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was hard with 1 attempt(s) in 13m7s.
