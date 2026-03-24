@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0184-menu-ui",
+  "timestamp": "2026-03-24T10:51:29Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0184-menu-ui.md",
+      "destination": "tickets/in-progress/0184-menu-ui.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0184-menu-ui.md",
+      "content": "---\nid: \"0184\"\ntitle: \"Per-character idle micro-animations on menu cards\"\nfilename: \"0184-menu-card-idle-micro-animations.md\"\narea: menu-ui\n---\n\n**Area:** menu-ui\n\n## Context\n\nEach character card in the menu ribbon should have a subtle idle personality animation that plays continuously. These are card-level visual effects (offset, scale, rotation of the card rectangle), not full character renders.\n\n## Task\n\nIn `src/systems/ui.nim`, add a `cardIdleOffset(charIndex: int, t: float): Vec2` proc and a `cardIdleScale(charIndex: int, t: float): float` proc driven by `menuTime` (already in `Game`). Use staggered phase per card (`phase = charIndex * 0.8`).\n\nPer-character animations (applied each frame during ribbon render):\n\n| Character | Index | Animation |\n|-----------|-------|-----------|\n| Pip | 0 | Rapid small vertical bounces: `y = sin(t * 4.0 + phase) * 3.0` |\n| Luca | 1 | Slow left–right sway: `x = sin(t * 1.2 + phase) * 4.0` |\n| Bruno | 2 | Slow settle pulse: `scale = 1.0 + sin(t * 0.8 + phase) * 0.015` (slight weight-shift) |\n| Cara | 3 | Quick upward dart: `y = -abs(sin(t * 2.5 + phase)) * 3.0` (asymmetric, always jumps up) |\n| Felix | 4 | Very slow drift: `x = sin(t * 0.5 + phase) * 2.0` (relaxed) |\n| Ivy | 5 | Graceful sine sway: `x = sin(t * 1.0 + phase) * 3.5`, slight counter-scale |\n\nApply `cardIdleOffset` as a positional offset to the card center. Apply `cardIdleScale` on top of the breathing scale (`±2%` sine already in `cardPhases`).\n\nThese are additive on top of existing card breathing — do not replace `cardPhases`.\n\n## Acceptance\n\n- Ribbon cards each move distinctly without appearing chaotic.\n- Pip visibly bounces; Luca sways; Bruno pulses weight; Cara darts upward; Felix drifts lazily; Ivy sways gracefully.\n- Animations are continuous and staggered — no two cards move identically in phase.\n\n**Files:** `src/systems/ui.nim`\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0184-menu-ui\n",
+      "contentHash": "37DEA7CF7541E67F309274C3358052888791DD06"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0184-menu-ui"
+}
