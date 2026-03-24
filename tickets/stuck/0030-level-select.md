@@ -521,3 +521,28 @@ The implementation is confirmed. Key checks:
 - Regression test guards D-pad doesn't directly move cursor
 - 16 new tests, 351 total pass
 Approved. The gamepad A/B support is correctly wired, the double-movement regression is guarded by a test, and the cursor initialization avoids the prior -1 bug entirely by relying on Nim's zero-initialization rather than an explicit `enterLevelSelect` proc. All 351 tests pass.
+
+## Merge Queue Failure
+- Summary: Add gamepad A/B button support for level select screen and 16 new tests. A button launches selected level, B button returns to menu. D-pad navigation flows through padXPressed flags to together.nim (no handlers in gamepad.nim) to avoid the double-movement bug from prior attempts. Tests cover level select state, cursor wrapping, locked level rejection, gamepad interactions, and save system level availability.\n
+### Merge Output
+```text
+Auto-merging src/systems/gamepad.nim
+Auto-merging tests/test_gamepad.nim
+CONFLICT (content): Merge conflict in tests/test_gamepad.nim
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+## Metrics
+- wall_time_seconds: 1627
+- coding_wall_seconds: 525
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: parked
+- failure_reason: parked
+- model: claude-opus-4-6
+- stdout_bytes: 721950
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted hard, actual was complex with 1 attempt(s) in 27m7s.
