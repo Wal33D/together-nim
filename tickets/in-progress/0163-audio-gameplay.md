@@ -129,3 +129,39 @@ Done. Implemented across 5 files:
 ```text
 dded `soundFootstep` to `SoundKind` and `playFootstepSound` proc with per-character synthesis matching the spec exactly\n- **`src/game.nim`** — Wired footstep logic: timer counts down while grounded and moving above threshold, interval scales with speed, resets to zero when airborne or idle\n- **`tests/test_audio.nim`** — Updated enum count (19→22) and added `playFootstepSound` safety test for all character IDs","stop_reason":"end_turn","session_id":"93c49624-5321-4fec-bbf2-72ea5da4af66","total_cost_usd":0.97419175,"usage":{"input_tokens":1051,"cache_creation_input_tokens":42187,"cache_read_input_tokens":1020886,"output_tokens":7793,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":42187,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":1051,"outputTokens":7793,"cacheReadInputTokens":1020886,"cacheCreationInputTokens":42187,"webSearchRequests":0,"costUSD":0.97419175,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"6b8b2cf3-9c92-45fd-91f5-bae1341f9dd3"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 34s
+
+**Review Reasoning:** Reviewing the diff against the three ticket requirements:
+
+**Requirement 1 — `footstepTimer: float` field:**
+- Added to `Character` type ✅
+- Initialized to `0.0` in `newCharacter` ✅
+
+**Requirement 2 — `soundFootstep` with per-character synthesis:**
+- `soundFootstep` added to `SoundKind` enum ✅
+- `playFootstepSound` proc with exact spec parameters: Bruno 120Hz/15ms/0.06, Pip 400Hz/10ms/0.03, Cara 350Hz/8ms/0.04, Luca 200Hz/Felix 250Hz/Ivy 280Hz all 12ms/0.04 ✅
+- Stub for no-audio builds added ✅
+- `soundFootstep` case in callback dispatches via `discard` (consistent with `soundActTransition` pattern) ✅
+
+**Requirement 3 — Constants:**
+- `FootstepMinInterval = 0.20`, `FootstepMaxInterval = 0.30`, `FootstepSpeedThreshold = 50.0` ✅
+
+**Game loop wiring:**
+- Active character only ✅
+- Grounded + speed ≥ threshold check ✅
+- Speed-proportional interval scaling ✅
+- Timer reset to 0.0 when airborne/idle ✅
+- Uses `scaledDt` ✅
+
+**Tests:**
+- Enum count corrected 19→22 (adds `soundSuperBounce`, `soundActTransition`, `soundFootstep` that were missing) ✅
+- Safety test covers all six character IDs ✅
+
+All requirements are cleanly met.
+Approved. All three ticket requirements are correctly implemented, synthesis parameters match the spec exactly, and the tests are properly updated.
