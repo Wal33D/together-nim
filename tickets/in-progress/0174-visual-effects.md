@@ -34,3 +34,8 @@ var
   prevActEnvFade: float    # fade-out of old act's elements
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0174-visual-effects
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Primarily single-file change to backdrop.nim with moderate logic (5 act-specific element behaviors, recycling, crossfade), well-specified patterns, one attempt expected.
