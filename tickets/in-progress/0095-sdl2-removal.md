@@ -201,3 +201,8 @@ Merge with strategy ort failed.
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted easy, actual was complex with 1 attempt(s) in 3m11s.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: The code change itself is trivial (one export marker + 6 unit tests for a pure math function), but three prior attempts all failed identically on a dirty-worktree merge gate — the agent needs to commit changes before merging master, which is an operational step rather than code complexity; once that's addressed, one attempt should suffice.
