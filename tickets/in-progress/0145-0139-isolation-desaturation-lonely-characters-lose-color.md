@@ -22,3 +22,5 @@ priority: medium
 Add a field `isolationSat*: float` (default `0.0` — fully saturated):
 ```nim
 isolationSat*: float  # 0.0 = full colour, 1.0 = near-greyscale (loneliness)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0145-0139-isolation-desaturation-lonely-characters-lose-color
