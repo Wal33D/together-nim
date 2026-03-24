@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0169-visual-effects",
+  "timestamp": "2026-03-24T08:59:03Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0169-visual-effects.md",
+      "destination": "tickets/in-progress/0169-visual-effects.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0169-visual-effects.md",
+      "content": "---\nid: \"0159\"\ntitle: \"Pip double-jump expanding ring effect\"\nfilename: \"0159-pip-double-jump-ring.md\"\narea: visual-effects\npriority: medium\nstatus: ready\n---\n\n**Area:** visual-effects\n\nOn Pip's mid-air double jump, add an expanding ring particle at her feet and a brief white body flash — layered on top of the existing `emitDoubleJump()` burst (C-03, complete).\n\n**What to do:**\n\n### 1. `emitDoubleJumpRing` proc (`src/systems/particles.nim`)\n\nCreate `emitDoubleJumpRing(x, y: float, size: float, color: Color)` using the existing ring particle type (same path as `emitSwitchRing`):\n- Ring starts at `size` (Pip's body width ≈ 24px)\n- Expands to `3 * size` over lifetime\n- Lifetime: 0.25s\n- Alpha fades from 0.6 to 0 over lifetime\n- Color: Pip's character color (from `src/constants.nim`)\n\n### 2. Pip body flash (`src/systems/renderer.nim`)\n\nAdd a `pipFlashTimer: float` field (or a general `charFlashTimer: array[NumChars, float]`) to the renderer or game state. When a double-jump fires for Pip:\n- Set `pipFlashTimer = 0.15` (total flash duration)\n- In the renderer, when drawing Pip and `pipFlashTimer > 0.05`, draw Pip's body at full white (alpha 1.0 white overlay)\n- When `pipFlashTimer <= 0.05`, lerp back to normal color over the remaining 0.05s\n- Decrement `pipFlashTimer` by dt each frame; clamp to 0\n\n### 3. Wire the trigger (`src/game.nim`)\n\nAt the site where Pip's double-jump activates, call both `emitDoubleJump()` (already exists) and `emitDoubleJumpRing(x, y, PipBodyWidth, pipColor)`.\nAlso set `pipFlashTimer` to trigger the body flash.\n\n**Coding notes:**\n- Do not hardcode Pip's color — reference `src/constants.nim`.\n- Constants (ring start/end scale, lifetime, flash duration) use PascalCase.\n\n**Files:** `src/systems/particles.nim`, `src/systems/renderer.nim`, `src/game.nim`\n\n**Testing:** Play as Pip, double-jump mid-air. Verify: expanding pink ring at feet + particle burst (from C-03) + brief white body flash. No ring or flash on ground jump.\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0169-visual-effects\n",
+      "contentHash": "2F5F7AB57098466BC4A26F4494EA330B7315959D"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0169-visual-effects"
+}
