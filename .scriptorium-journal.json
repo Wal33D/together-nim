@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0163-audio-gameplay",
+  "timestamp": "2026-03-24T09:55:02Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0163-audio-gameplay.md",
+      "destination": "tickets/in-progress/0163-audio-gameplay.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0163-audio-gameplay.md",
+      "content": "---\nid: \"0163\"\ntitle: \"Footstep sounds\"\nfilename: \"0163-footstep-sounds.md\"\narea: audio-gameplay\npriority: low\n---\n\n**Area:** audio-gameplay\n\n**Context:** Characters moving on the ground produce no sound. Subtle footsteps add rhythm and weight — they should be subliminal rather than prominent.\n\n**What to do:**\n\n1. Add `footstepTimer: float` field to the character type in `src/entities/character.nim`.\n\n2. Add `soundFootstep` to `SoundKind` with character-based synthesis parameters:\n   | Character | Freq | Duration | Amplitude |\n   |-----------|------|----------|-----------|\n   | Bruno | 120 Hz | 15 ms | 0.06 |\n   | Pip | 400 Hz | 10 ms | 0.03 |\n   | Cara | 350 Hz | 8 ms | 0.04 |\n   | Luca / Felix / Ivy | 200–280 Hz | 12 ms | 0.04 |\n\n3. Define footstep constants in `src/constants.nim`:\n   ```nim\n   const\n     FootstepMinInterval = 0.20   # seconds between steps at full speed\n     FootstepMaxInterval = 0.30   # seconds between steps at low speed\n     FootstepSpeedThreshold = 50.0  # px/s minimum to produce sound\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0163-audio-gameplay\n",
+      "contentHash": "3C737BFE2B1439734E2476695286D79D284F8D55"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0163-audio-gameplay"
+}
