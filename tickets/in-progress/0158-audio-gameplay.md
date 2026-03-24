@@ -18,3 +18,8 @@ priority: medium
    soundJumpCara, soundJumpFelix, soundJumpIvy
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0158-audio-gameplay
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Adds 6 new SoundKind enum variants with per-character synthesis parameters in audio.nim and wires character-specific dispatch in game.nim/physics.nim — moderate multi-file change with straightforward pattern-matching logic following existing sound effect conventions.
