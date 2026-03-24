@@ -105,3 +105,8 @@ I have everything I need to render a verdict. The implementation is solid overal
 **Core issue found:** Act 5's `TonalPalette` has `baseFreqs[2] = 0.0` (a placeholder since the open fifth only has two frequencies). The fanfare proc reads that slot unconditionally, schedules a 0 Hz triangle note, which freezes at phase 0 and outputs a constant `-1.0` sample value — a DC-signal click/pop for 60 ms. Exactly the act the ticket requires to sound "open and triumphant."
 
 **Requested fix:** Guard the fifth frequency with either a fallback derivation (`root * 1.498` gives the correct G4) or fill in the zero slot in `constants.nim`. Also asked for a tighter Act 5 test rather than just "doesn't crash."
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change replacing fixed arpeggio with palette-derived frequencies and adding triangle wave + vibrato synthesis; existing TonalPalette infrastructure reduces integration risk, but the Act 5 zero-frequency edge case (caught in review) adds a small fix iteration.
