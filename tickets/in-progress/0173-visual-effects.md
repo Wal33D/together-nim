@@ -26,3 +26,5 @@ var
   overviewTimer: float
   overviewZoom: float        # current zoom (1.0 = normal)
   overviewTargetZoom: float  # zoom to fit level
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0173-visual-effects
