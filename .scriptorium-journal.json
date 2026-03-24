@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0120",
+  "timestamp": "2026-03-24T00:51:11Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0013-0120.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0120-audio-gameplay.md\n**Ticket ID:** 0120\n**Branch:** scriptorium/ticket-0120\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0120-audio-gameplay\n**Summary:** Added 7 unit tests in a new \"sinusoidal ease for moving platforms\" suite in test_physics.nim. Tests verify the cosine ease formula boundary values (progress 0, 0.5, ~1.0), symmetry around the midpoint, slow-start and slow-end behavior compared to linear interpolation, and correct application on the vertical axis.\n",
+      "contentHash": "B8D4F0407330A2F5DA180FCD27B2A8DA461B3B11"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0120"
+}
