@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0174",
+  "timestamp": "2026-03-24T10:09:59Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0002-0174.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0174-visual-effects.md\n**Ticket ID:** 0174\n**Branch:** scriptorium/ticket-0174\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0174-visual-effects\n**Summary:** Added per-act environmental atmosphere detail layers to backdrop.nim. 12-element pool system with act-specific behaviors: clouds (Act 1), rain (Act 2), wind streaks (Act 3), falling leaves (Act 4), rising light particles (Act 5). Includes crossfade alpha for smooth act transitions and off-screen recycling.\n",
+      "contentHash": "81036BA73293B94645F059E796678499A8A04106"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0174"
+}
