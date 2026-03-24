@@ -165,3 +165,32 @@ dded `soundFootstep` to `SoundKind` and `playFootstepSound` proc with per-charac
 
 All requirements are cleanly met.
 Approved. All three ticket requirements are correctly implemented, synthesis parameters match the spec exactly, and the tests are properly updated.
+
+## Merge Queue Failure
+- Summary: Add footstep sounds: footstepTimer field on Character, FootstepMinInterval/MaxInterval/SpeedThreshold constants, soundFootstep enum variant with per-character synthesis (Bruno 120Hz, Pip 400Hz, Cara 350Hz, Luca/Felix/Ivy 200-280Hz), and game loop wiring that triggers subliminal ticks when grounded and moving above threshold speed.\n
+### Merge Output
+```text
+Auto-merging src/constants.nim
+Auto-merging src/entities/character.nim
+CONFLICT (content): Merge conflict in src/entities/character.nim
+Auto-merging src/game.nim
+CONFLICT (content): Merge conflict in src/game.nim
+Auto-merging src/systems/audio.nim
+CONFLICT (content): Merge conflict in src/systems/audio.nim
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+## Metrics
+- wall_time_seconds: 756
+- coding_wall_seconds: 283
+- test_wall_seconds: 0
+- attempt_count: 1
+- outcome: reopened
+- failure_reason: merge_conflict
+- model: claude-opus-4-6
+- stdout_bytes: 443922
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted easy, actual was hard with 1 attempt(s) in 12m36s.
