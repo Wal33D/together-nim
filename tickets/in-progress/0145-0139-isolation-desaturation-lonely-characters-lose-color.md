@@ -24,3 +24,8 @@ Add a field `isolationSat*: float` (default `0.0` — fully saturated):
 isolationSat*: float  # 0.0 = full colour, 1.0 = near-greyscale (loneliness)
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0145-0139-isolation-desaturation-lonely-characters-lose-color
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Multi-file change (character entity, game loop, renderer) adding a new desaturation field driven by existing isolationTimer, with color manipulation via already-imported Chroma — moderate logic but well-defined integration points, one attempt expected.
