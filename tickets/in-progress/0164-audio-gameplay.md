@@ -37,3 +37,8 @@ priority: medium
 **Testing:** Step on a button — click. Step off — softer reverse click. Bruno on a weight button — deeper thud. Character reaches exit — ascending two-note chime unique to that character.
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0164-audio-gameplay
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Three files touched with multiple new synthesis cases following established procedural audio patterns, plus event wiring in game.nim for button/exit triggers with character-aware branching — straightforward but moderately scoped, one attempt expected.
