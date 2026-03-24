@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0110",
+  "timestamp": "2026-03-24T08:03:16Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0005-0110.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0110-settings-resolution.md\n**Ticket ID:** 0110\n**Branch:** scriptorium/ticket-0110\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0110-settings-resolution\n**Summary:** Wire gamepad one-shot press flags (padConfirmPressed, padBackPressed) to settings and pause menu navigation. Moves settings-specific gamepad handling from handleControllerButton to a one-shot flag block in main(), enabling d-pad/confirm/back in both settings and pause menus. Updates tests accordingly.\n",
+      "contentHash": "1606DF5B731D3E392E23C9AD765AD73E8ED33C10"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0110"
+}
