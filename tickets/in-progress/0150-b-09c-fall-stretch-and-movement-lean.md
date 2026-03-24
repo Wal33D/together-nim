@@ -109,3 +109,8 @@ Spec says "offset 1–2px into wall." Not implemented.
 
 The render infrastructure (`drawRotatedFilledRectBottom`, center-bottom anchor, consistent application across all character states) is correctly implemented. The structural work is sound. But the parameter values deviate meaningfully from spec in three separate places, and the direction reversal overshoot — explicitly called out in the spec — is missing.
 Review submitted as **request_changes**. The render architecture (rotation field, `drawRotatedFilledRectBottom`, center-bottom anchor) is correct and should be kept — only the parameter values and the missing overshoot/wall-offset need fixing.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 16
+- reasoning: Five review fixes across already-modified files: three are simple parameter tweaks, but the direction-reversal overshoot requires new state-tracking logic and the wall offset needs a small renderer addition — all scoped to known code, one attempt expected.
