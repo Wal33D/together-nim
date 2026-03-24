@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0173",
+  "timestamp": "2026-03-24T09:54:49Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0005-0173.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0173-visual-effects.md\n**Ticket ID:** 0173\n**Branch:** scriptorium/ticket-0173\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0173-visual-effects\n**Summary:** Added level-start camera overview pan. On first entry to a level, the camera zooms out (via Boxy transform) to show the full level layout, holds for 0.8s, then smoothly zooms and pans back to the active character over 1.0s using ease-in-out cubic interpolation. Player input (jump) skips the overview immediately. Small levels that already fit the viewport skip the overview automatically. Changes across camera.nim (state machine + overview procs), game.nim (integration in loadLevel/update/input), renderer.nim (zoom transform), and 6 new tests.\n",
+      "contentHash": "621BEC5A01304196B52CB0F728774087AD7503C2"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0173"
+}
