@@ -354,3 +354,8 @@ Two issues found:
 
 2. **`normalizeAxis*` → `normalizeAxis`** — Unintentional removal of the export marker in `gamepad.nim`. Not breaking (no external callers), but it's scope creep outside the ticket.
 Requested changes on two issues: the committed `together_save.json` save file (must be removed and gitignored), and the unintended removal of the `*` export marker from `normalizeAxis` in `gamepad.nim`.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 22
+- reasoning: Well-understood 5-6 file implementation (5th attempt), but gamepad.nim has caused 4 consecutive merge-queue failures from concurrent modifications, and last attempt had review rejections (committed save file, removed export marker) — agent must carefully avoid unintended changes and integrate cleanly against latest master.
