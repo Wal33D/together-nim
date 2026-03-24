@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0175",
+  "timestamp": "2026-03-24T08:45:38Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0018-0175.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0175-combo-interactions.md\n**Ticket ID:** 0175\n**Branch:** scriptorium/ticket-0175\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0175-combo-interactions\n**Summary:** Added combo interaction system across 5 files: combo pair constants (Pip+Bruno, Cara+Luca, Felix+Ivy) with 0.5s cooldown in constants.nim, findComboPartner proc in physics.nim checking riding and AABB adjacency (<40px), emitComboReady particle proc with 0.3x pre-dimmed colors in particles.nim, and combo state fields + jump override (1.4x boost) + ready-indicator emission (2/sec) in game.nim. Also added together_save.json to .gitignore.\n",
+      "contentHash": "E5E0567594C4CFF497E16830774337F0F65A005B"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0175"
+}
