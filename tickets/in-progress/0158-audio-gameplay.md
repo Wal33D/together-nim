@@ -16,3 +16,5 @@ priority: medium
    ```nim
    soundJumpPip, soundJumpLuca, soundJumpBruno,
    soundJumpCara, soundJumpFelix, soundJumpIvy
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0158-audio-gameplay

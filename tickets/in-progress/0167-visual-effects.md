@@ -27,3 +27,5 @@ type
     intensity: float
 
 const MaxShakes = 4
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0167-visual-effects
