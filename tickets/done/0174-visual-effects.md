@@ -170,3 +170,75 @@ Approved. All three issues from the previous review are correctly resolved:
 - **Rain speed** corrected to 15–30 px/s (covers the spec's ~20 px/s)
 - **Alpha values** raised to 0.15–0.25 across all five acts
 - **Wind speed** aligned to 50–100 px/s as a bonus fix
+
+## Merge Queue Success
+- Summary: Add per-act environmental atmosphere detail layers to backdrop. Implements EnvElement type with 12 elements per act: clouds (Act 1), rain (Act 2), wind streaks (Act 3), falling leaves (Act 4), rising light particles (Act 5). Fixes all three review issues from attempt 1: (1) proper crossfade with dual element arrays so old-act elements fade out while new ones fade in, (2) rain speed corrected to 15-30 px/s (spec: ~20), (3) alpha values raised to 0.15-0.25 range meeting spec floor. Wind streak speed also aligned to 50-100 px/s per spec.\n
+### Quality Check Output
+```text
+trigger for non-Pip character
+--- tests/test_placeholder.nim ---
+
+[Suite] together placeholder
+  [OK] project compiles
+--- tests/test_save.nim ---
+
+[Suite] save system
+  [OK] defaultSave returns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 948
+- coding_wall_seconds: 301
+- test_wall_seconds: 21
+- attempt_count: 2
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 301111
+
+## Post-Analysis
+- actual_difficulty: hard
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was hard with 2 attempt(s) in 15m48s.
