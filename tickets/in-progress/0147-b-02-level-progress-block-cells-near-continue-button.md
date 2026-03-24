@@ -25,3 +25,8 @@ proc levelCompleted*(levelIdx: int): bool =
   false
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0147-b-02-level-progress-block-cells-near-continue-button
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Two-file change (save.nim helper + ui.nim rendering) with moderate UI layout logic iterating acts/levels and drawing three visual states of block cells, but well-specified with clear data sources and existing infrastructure.
