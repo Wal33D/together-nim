@@ -169,3 +169,40 @@ Done. Here's a summary of the changes:
 ```text
 ng. Moved Luca's exit to ground level. The moving platform + triple stack combination is now the only path to Pip's exit.\n\n**Level 35 (Summit)** — Three fixes:\n1. Removed the wall at x=300 (height 360px) that made the level completely untraversable\n2. Narrowed spike gaps from 100px to 50px so Bruno (67px jump range) can cross\n3. Removed mid platform stepping-stone; moved Luca's exit to ground level","stop_reason":"end_turn","session_id":"91fc8310-163e-4421-ba47-63b78fb74db2","total_cost_usd":1.5976144999999997,"usage":{"input_tokens":24,"cache_creation_input_tokens":61584,"cache_read_input_tokens":916039,"output_tokens":30183,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":61584,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":24,"outputTokens":30183,"cacheReadInputTokens":916039,"cacheCreationInputTokens":61584,"webSearchRequests":0,"costUSD":1.5976144999999997,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"caa74214-1e1e-46d8-9455-041fd8303234"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 3m19s
+
+**Review Reasoning:**  narration before submitting.
+All the key details are now confirmed. Let me assess the diff against requirements:
+
+**Narrations** (all correct in file):
+- L31: "Bruno held steady. He knew they needed him exactly where he was." ✓
+- L32: "Pip had never been this high. She could see everything from up here." ✓
+- L33: "Bruno held steady. He knew they needed him exactly where he was." ✓
+- L34: "They didn't always need the same things. But right now, they needed each other." ✓
+- L35: "Pip had never been this high. She could see everything from up here." ✓
+
+**L34 moving platform**: Preserved at lines 1267-1272 — the diff only removed the bypass mid-ledge, the `movingPlatforms` section is intact. ✓
+
+**L32**: Mid-ledge at y=330 removed, Luca's exit moved to ground. The top ledge at y=220 remains for Pip's triple-stack exit. Bruno and Luca exit at ground level. Stacking remains required. ✓
+
+**L34**: Mid-ledge at y=350 removed, Luca's exit moved to ground. Pip's exit still on high ledge requiring triple stack over the spike chasm with the moving platform. ✓
+
+**L35**: Three fixes applied — impassable full-height wall removed, spike gaps narrowed from 100px to 50px (within Bruno's ~67px jump range, so Bruno can now actually cross to his exit), stepping-stone mid-platform removed. Level is now completable and stacking is required to reach Pip's high exit. ✓
+
+**L31/L33**: Not modified, agent verified correct. ✓
+
+**`allLevels` array, level IDs, character lists**: Unchanged. ✓
+Approved. The diff correctly implements all ticket requirements:
+
+- All five narration strings match the spec exactly
+- L31 and L33 verified as-is (no changes needed)
+- L32 and L34 bypass mid-ledges removed, Luca exits moved to ground level
+- L35 three critical bugs fixed: impassable wall removed, spike gaps narrowed to match Bruno's jump range, stepping-stone removed
+- L34's moving platform preserved (visible at lines 1267-1272)
+- `allLevels`, level IDs, and character lists untouched
