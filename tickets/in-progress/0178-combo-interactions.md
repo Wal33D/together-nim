@@ -23,3 +23,5 @@ Add two new fields to `Character`:
 ```nim
 invulnTimer*:    float  # seconds remaining of invulnerability; 0 = vulnerable
 lastLandingTime*: float # game.elapsedTime when this character last landed
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0178-combo-interactions
