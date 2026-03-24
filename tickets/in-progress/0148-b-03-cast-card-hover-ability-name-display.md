@@ -41,3 +41,19 @@ Done. Changes:
 ```text
 uccess","is_error":false,"duration_ms":53963,"duration_api_ms":53708,"num_turns":14,"result":"Done. Changes:\n\n- **Removed** `discard gift` (line 709) so the `gift` parameter is used\n- **Added** ability name rendering on hover below the personality quote, using the character's accent color at reduced opacity\n- **Shifted** the quote up from `px(14)` to `px(22)` to make room for both lines above the card","stop_reason":"end_turn","session_id":"5551ec71-9230-4c1a-9673-7885f3477a6f","total_cost_usd":0.30160925000000005,"usage":{"input_tokens":15,"cache_creation_input_tokens":18509,"cache_read_input_tokens":259056,"output_tokens":2253,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":18509,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":15,"outputTokens":2253,"cacheReadInputTokens":259056,"cacheCreationInputTokens":18509,"webSearchRequests":0,"costUSD":0.30160925000000005,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"a3f313fd-ed2a-4f83-9390-3002ac1becd5"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 18s
+
+**Review Reasoning:** The diff is clean and correct:
+
+1. `discard gift` removed — the parameter is now used
+2. Personality quote shifted up from `px(14)` to `px(22)` to make vertical room
+3. Ability name rendered at `px(10)` above the card in the character's accent color (alpha 180)
+4. Uses the same `drawCenteredText` pattern as the existing quote — consistent with surrounding code
+5. Minimal, focused change with no unrelated modifications
+Approved. The implementation correctly satisfies the ticket: removes `discard gift`, shifts the quote up to make room, and renders the ability name below it in accent color on hover.
