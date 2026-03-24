@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0151",
+  "timestamp": "2026-03-24T01:20:06Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0151.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0151-b-08a-level-select-state-and-act-grouped-layout.md\n**Ticket ID:** 0151\n**Branch:** scriptorium/ticket-0151\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0151-b-08a-level-select-state-and-act-grouped-layout\n**Summary:** Added `levelSelect` to GameState enum. Added \"Level Select\" as a 5th main menu button. Rendered a 5-act × 6-level grid layout on the level select screen with act labels, theme colors, level numbers, and completion indicators. Wired the new state through all dispatchers (handleKey, renderOverlay, renderGame, handleKeyboardInput). Escape returns to menu.\n",
+      "contentHash": "379977E9671CF55A475899520ABEB4543E9B4071"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0151"
+}
