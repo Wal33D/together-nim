@@ -321,8 +321,23 @@ On switching active character: brief white flash ring expanding outward from new
 **C-10 · Ambient lighting overlay** `[low]`
 Render a full-screen gradient overlay after world, before UI. Per-act color palette: Act 1 warm gold, Act 2 soft blue, Act 3 muted purple, Act 4 deep indigo, Act 5 white/prismatic. Vignette effect (darken edges). Use multiply or soft-light blend. Files: `systems/renderer.nim`, `systems/render_backend.nim`.
 
+**C-11 · Camera zoom reveal on level start** `[medium]`
+At the start of certain levels (configurable per level, primarily Act 3+), the camera briefly zooms out to show the full puzzle layout (1.5s ease-out to ~40% zoom), holds for 1.0s, then smoothly zooms back to follow the characters (1.0s ease-in-out). During the zoom-out, characters are frozen (no input accepted). Gives players a planning moment before complex puzzles. Levels opt in via a `showOverview: true` flag in level data. Short levels and tutorials (Acts 1-2) skip this. Files: `systems/camera.nim`, `entities/level.nim`, `game.nim`.
+
+**C-12 · Directional landing dust** `[medium]`
+Landing dust particles emit biased by the character's horizontal movement direction, not just symmetrically downward. If moving right on landing, particles fan rightward (velocity bias up to +30° offset). If moving left, fan leftward. If landing with no horizontal velocity, symmetric downward fan (current behavior). Bias angle proportional to horizontal speed at landing. Makes landings feel dynamic and directional — a character running and landing kicks up dust behind them. Files: `systems/particles.nim`.
+
+**C-13 · Scaled impact effects** `[medium]`
+Dust and splash particle effects scale with fall distance. Track fall start Y position per character (set when character leaves ground). On landing, compute fall distance. Short falls (<80px): small puff (4 particles, low velocity, 0.2s life). Medium falls (80-200px): standard burst (8 particles, medium velocity, 0.3s life). Long falls (>200px): big impact cloud (12-16 particles, high velocity spread, 0.5s life, 1.5× particle size). Bruno's effects are 1.3× scale at all tiers (he's heavy). Pairs with screen shake (C-08b) and landing squash (B-09b) for maximum impact feel. Files: `systems/particles.nim`, `systems/physics.nim`.
+
+**C-14 · Atmospheric shadow walls** `[low]`
+Add `ShadowWall` level element: dark, semi-transparent rectangles rendered in the background layer (behind platforms, in front of deep parallax). No collision — purely visual. Create depth, framing, and atmosphere. Alpha 0.15-0.3 depending on designer-specified depth. Per-act tinting via Chroma: Act 1 warm brown shadows, Act 2 cool blue, Act 3 purple-gray, Act 4 deep indigo, Act 5 soft white-gray. Level designers place shadow walls to frame the playable space, create atmospheric alcoves, and add visual weight to backgrounds. Files: `entities/level.nim`, `systems/render_backend.nim`, `systems/levels.nim`.
+
+**C-15 · Lens flare and warm light sources** `[low]`
+Add `LightSource` level element: positioned point lights rendered as soft radial gradients (Pixie or additive-blend circles). Each has a color, radius, and intensity. Renders after platforms, before characters. Subtle animated flicker (±5% intensity, randomized sine, staggered per light). Optional lens flare: when a light source is near screen edge, render 2-3 small hexagonal bokeh shapes trailing toward screen center at 15-20% alpha. Creates warmth and inviting atmosphere without gameplay impact. 4-6 light sources per level maximum for performance. Files: `entities/level.nim`, `systems/render_backend.nim`, `systems/levels.nim`.
+
 ```
-C-01 through C-07, C-09, C-10: all independent, no cross-dependencies
+C-01 through C-07, C-09 through C-15: all independent, no cross-dependencies
 C-08a ── C-08b
 ```
 
@@ -342,11 +357,19 @@ Review acceleration (currently instant?), add acceleration ramp (0→max in 0.08
 **D-04 · Moving platforms** `[medium]`
 Platform type with waypoints and speed. Smooth sinusoidal motion between points. Visual: subtle directional arrows or track marks. Characters ride platforms (add platform velocity to character). Collision: treat as moving AABB. Files: `entities/level.nim`, `systems/physics.nim`, `systems/levels.nim`, `systems/renderer.nim`.
 
+**D-05 · Checkpoint zones** `[high]`
+Add `Checkpoint` level element: invisible rectangular zones placed within levels. When a character passes through a checkpoint, it becomes that character's active respawn point. On death, respawn at the nearest activated checkpoint instead of level start. Visual feedback on first activation: subtle pulse of warm light (character-colored, 0.3s fade, one-shot). Checkpoints are per-character — each character tracks their own last checkpoint independently (so characters in different parts of the level respawn correctly). Longer levels (Acts 3+) should have 1-3 checkpoints placed after major puzzle sections. Acts 1-2 levels are short enough to not need them. Less punishing, more encouraging — players experiment more when the penalty for failure is small. Files: `entities/level.nim`, `systems/physics.nim`, `game.nim`, `systems/levels.nim`.
+
+**D-06 · Bounce pads** `[medium]`
+Add `BouncePad` platform element: a special platform surface that launches characters upward on contact from above. Bounce velocity configurable per pad (default: -600 px/s, stronger than a normal jump). Visual: colored platform strip with animated upward chevrons (gentle bounce animation, 0.5s sine cycle on chevron Y offset). On bounce: character receives launch velocity overriding current Y velocity, squash-stretch triggers (wide squash 1.3× → tall stretch 0.8× width / 1.25× height), emit 6-8 particles in pad color fanning outward, play a springy bounce sound (procedural: quick pitch-up sweep 200→500Hz, 60ms). Characters cannot hold-cancel a bounce — full launch always applies. Fun, playful, and useful for reaching high platforms without character stacking. Files: `entities/level.nim`, `systems/physics.nim`, `systems/particles.nim`, `systems/render_backend.nim`, `systems/levels.nim`.
+
 ```
 D-01 ── A-01
 D-02 ── A-01
 D-03 (no deps)
 D-04 (no deps)
+D-05 (no deps)
+D-06 (no deps)
 ```
 
 ---
@@ -445,10 +468,14 @@ Each level has 3 optional star challenges: time target (complete under X seconds
 **H-06 · Acts 3-5 difficulty design** `[high]` · depends on: E-02, D-04
 Acts 3-4 require real thought: tighter timing windows, precise jumps, puzzles requiring characters used in specific sequence, stacking mechanics. Act 5 is genuinely hard but fair — complex multi-character cooperation where every character's ability matters. Design notes per act: Act 3 teaches stacking and moving platforms under pressure. Act 4 separates characters across the level — trust the team. Act 5 demands mastery of every mechanic simultaneously. Files: `systems/levels.nim`.
 
+**H-07 · Trigger-based narration zones** `[high]` · depends on: H-01
+Add `NarrationTrigger` level element: invisible rectangular zones placed throughout levels that fire narration when a character enters. Each trigger has: a narration text string, an optional `characterFilter` (only fires for specific characters — e.g., only Pip triggers this line), a `once` flag (default true — fires only the first time per level attempt, prevents re-triggering on backtrack), and a `requireAll` flag (fires only when all active characters are in the zone — for group moments). This replaces the current level-start-only narration model with discovery-based mid-level story beats. Players walking through different parts of a level encounter narration organically: a trigger at a scenic vista, one at a dangerous ledge ("Don't look down..."), one where two paths reunite ("You found each other."), one at a puzzle solution. Narration fires through the existing narration ribbon (B-07). Multiple triggers per level supported. Trigger placement becomes a key tool for level designers to pace emotional beats within gameplay, not just between levels. Files: `entities/level.nim`, `systems/ui.nim`, `game.nim`, `systems/levels.nim`.
+
 ```
 H-01 ──┬── H-02
        ├── H-03
-       └── H-04
+       ├── H-04
+       └── H-07
 
 H-02 ── B-06
 H-05 (no deps)
@@ -473,6 +500,30 @@ I-01 ── I-02
 
 ---
 
+### Area J — Character Combo Interactions
+
+Goal: specific character pairings unlock special interactions, rewarding cooperation and discovery. Each combo is a unique physics event that emerges from the characters' existing abilities when used together.
+
+**J-01 · Combo interaction system** `[high]` · depends on: E-02
+Add a combo interaction framework. When the active character is stacked on or adjacent to a specific partner character and presses jump, check for a registered combo pair. Each combo is a hardcoded character-pair check with custom physics response. The system runs after the normal jump check: if a combo condition is met, override the normal jump with the combo move. Only one combo can be active at a time. 0.5s cooldown between combo triggers to prevent spam. Combo availability indicated by a subtle sparkle between the two characters when they're in valid combo position (2 particles per second, mixed colors of both characters). Files: `systems/physics.nim`, `entities/character.nim`, `game.nim`.
+
+**J-02 · Pip-Bruno super bounce** `[high]` · depends on: J-01
+When Pip stands on top of Bruno and jumps, she launches with 1.5× normal jump velocity (super bounce off Bruno's mass). Bruno does a heavy squash animation (0.15s, 1.3× width, 0.7× height) as the launchpad — he absorbs the impact. Emit 10 particles in pink+brown mix from the contact point, fanning upward. Play a combined spring+thud sound (procedural: low thud 100Hz 30ms layered with pitch-up sweep 300→700Hz 50ms). Pip can still double-jump after the super bounce for extreme height. This is the signature combo — designed into multiple Act 3-5 puzzles as a core vertical reach mechanic. Files: `systems/physics.nim`, `systems/particles.nim`, `systems/animation.nim`.
+
+**J-03 · Cara-Luca wall-float relay** `[medium]` · depends on: J-01
+When Cara is wall-sliding and Luca is directly below her (within 60px horizontally, any vertical distance below), Luca's float ability extends upward to slow Cara's wall-slide descent to 50% speed. Visual: Luca glows brighter while the link is active, a faint teal updraft line connects them (2px wide, Luca's color, 40% alpha, gentle wave animation). Both characters' glows pulse in sync while connected. This lets Cara reach higher walls by sliding down more slowly while Luca floats below as an anchor — a vertical relay where one character's ability augments another's. Files: `systems/physics.nim`, `systems/render_backend.nim`.
+
+**J-04 · Felix-Ivy graceful landing** `[medium]` · depends on: J-01
+When Felix and Ivy land simultaneously (within 0.15s of each other, both transitioning from airborne to grounded in the same frame window), both get a brief invulnerability window (0.5s) and a satisfying harmonic chime plays (Felix's note + Ivy's note as a perfect fifth interval via procedural synthesis). Visual: golden ring expands from the midpoint between them (0.3s, fade out), both characters' glows intensify to 2× for the invulnerability duration. Rewards keeping the patient one and the graceful one together — they're natural partners. Files: `systems/physics.nim`, `systems/audio.nim`, `systems/particles.nim`.
+
+```
+J-01 ──┬── J-02
+       ├── J-03
+       └── J-04
+```
+
+---
+
 ### Suggested Work Order
 
 **Phase 1 — Foundation (parallel tracks):**
@@ -486,6 +537,7 @@ I-01 ── I-02
 - B-05 (pause menu overhaul — most-seen UI)
 - C-01 (character glow rendering — needed for G-01)
 - C-08 (screen shake system — broadly used by later tickets)
+- D-05 (checkpoint zones — less punishing death, foundational for harder acts)
 - F-01 (character faces — small but transformative)
 
 **Phase 3 — Emotional Layer (after Phase 2):**
@@ -493,15 +545,20 @@ I-01 ── I-02
 - G-02, G-03 (harmonic proximity audio, emotional arc)
 - F-02, F-03, F-04 (idle animations, proximity awareness, level complete celebration)
 - H-01, H-02 (narration expansion, first-meeting moments)
+- H-07 (trigger-based narration zones — mid-level story beats, after H-01)
+- J-01, J-02 (combo interaction system, Pip-Bruno super bounce — after E-02)
 
 **Phase 4 — Visual Juice (parallel with Phase 3):**
 - C-03, C-04, C-05, C-06 (particle types — all independent)
 - C-07, C-09 (death dissolve, switch flourish)
+- C-12, C-13 (directional landing dust, scaled impact effects)
 - B-03, B-04 (character card personality, menu button polish — after B-02)
+- J-03, J-04 (Cara-Luca relay, Felix-Ivy graceful landing — after J-01)
 
 **Phase 5 — Settings & Campaign:**
 - I-01, I-02 (settings screen, persistence)
 - B-07, B-08 (contextual HUD, level select)
+- C-11 (camera zoom reveal — pairs with level design)
 - H-05 (star challenges)
 - D-01, D-02 (UI sounds, tonal palettes)
 
@@ -509,8 +566,8 @@ I-01 ── I-02
 - H-03, H-04 (thought bubbles, Act 5 homecoming)
 - B-10 (win celebration screen — follows H-04 narrative)
 - H-06, E-03 (difficulty design, stacking levels)
-- D-03, D-04 (control curves, moving platforms)
-- C-02, C-10 (parallax depth, ambient lighting)
+- D-03, D-04, D-06 (control curves, moving platforms, bounce pads)
+- C-02, C-10, C-14, C-15 (parallax depth, ambient lighting, shadow walls, lens flare)
 
 ---
 
@@ -538,8 +595,13 @@ Characters are solid AABB rectangles that collide with each other like platforms
 - **Buttons (pressure plates)** — activated by standing on them; some require Bruno's weight
 - **Doors** — open/close based on button state
 - **Exits** — per-character zones; all characters must reach their exit to complete a level
-- **Hazards (spikes)** — kill on contact; respawn character at level start
+- **Hazards (spikes)** — kill on contact; respawn at nearest activated checkpoint (or level start if none)
 - **Moving platforms** — introduced in Act 3
+- **Bounce pads** — platform surface that launches characters upward on contact; configurable launch velocity
+- **Checkpoint zones** — invisible mid-level respawn points; activated when a character passes through; per-character tracking
+- **Trigger zones** — invisible areas that fire narration or scripted events when a character enters; supports character filters and once-only flags
+- **Shadow walls** — dark visual-only background rectangles for depth and atmosphere; no collision
+- **Light sources** — positioned point lights rendered as soft radial gradients; optional lens flare bokeh
 - **Star challenges** — 3 optional stars per level: time target (complete under X seconds), no deaths (no character dies), secret (hidden collectible or hard-to-reach area)
 
 ---
@@ -596,7 +658,7 @@ The following items are NOT yet implemented and need tickets generated:
 - Moving platform subtle rumble particles
 - Death/respawn: character dissolves into particles, reforms at spawn
 - Level complete: synchronized character bounce celebration
-- Camera: brief overview pan showing full level on start, then smooth zoom to characters
+- Camera: brief overview pan showing full level on start, then smooth zoom to characters → **now ticket C-11**
 
 ### Narrative Moments (not yet done)
 - Act 1 opening crawl text before level 1 starts
