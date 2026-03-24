@@ -109,3 +109,8 @@ ame.state == playing and not game.finaleActive:\n   738→          game.accentL
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted medium, actual was complex with 3 attempt(s) in 34m42s.
+
+## Prediction
+- predicted_difficulty: complex
+- predicted_duration_minutes: 40
+- reasoning: Already failed 6 attempts across 2 rounds (all timeout/no-output), indicating the spatial reasoning required to verify level completability and stacking gating across 5 levels consistently exceeds the agent's ability to converge within time limits.
