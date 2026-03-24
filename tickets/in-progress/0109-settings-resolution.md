@@ -313,3 +313,8 @@ Merge with strategy ort failed.
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted easy, actual was complex with 1 attempt(s) in 29m19s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 35
+- reasoning: Three prior attempts all passed code review but failed identically at merge due to dirty worktree conflict on gamepad.nim — the agent must commit/stash before merging master, a workflow issue that has persisted across attempts; code changes span 3 files with cross-module wiring, expect 2+ attempts with merge-conflict resolution overhead.
