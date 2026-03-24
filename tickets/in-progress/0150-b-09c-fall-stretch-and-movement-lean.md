@@ -48,3 +48,64 @@ Done. Here's what was implemented across 3 files:
 ```text
 ara wall-slide compress: squashX capped at 0.85, squashY at least 1.1, with 5° lean into the wall\n\n**`src/systems/render_backend.nim`**\n- Added `drawRotatedFilledRectBottom` — rotates around center-bottom anchor so feet stay planted\n\n**`src/systems/renderer.nim`**\n- Character body draw now uses bottom-anchored rotation when `|rotation| > 0.1°`, falling back to normal `drawFilledRect` otherwise","stop_reason":"end_turn","session_id":"f7eeb8d7-96ec-48c5-88e1-8845dc1c38c6","total_cost_usd":1.2993857500000001,"usage":{"input_tokens":41,"cache_creation_input_tokens":45701,"cache_read_input_tokens":1475549,"output_tokens":11031,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":45701,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":41,"outputTokens":11031,"cacheReadInputTokens":1475549,"cacheCreationInputTokens":45701,"webSearchRequests":0,"costUSD":1.2993857500000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"ab7e1826-0042-4776-94ba-67834e1d1245"}
 ```
+
+## Review
+**Review:** changes requested
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m42s
+
+**Review Feedback:** The render infrastructure is solid (drawRotatedFilledRectBottom, center-bottom anchor, consistent application across dying/respawning/normal states), but there are several parameter deviations and one missing feature:
+
+**1. Fall stretch threshold: 80.0 should be 200.0**
+`if not c.grounded and c.vy > 80.0` — spec says "when falling faster than 200 px/s." With gravity at 980 px/s², characters hit 80 px/s in ~0.08s of freefall, so even tiny hops trigger the effect. Change the threshold and range base to 200.0:
+```nim
+if not c.grounded and c.vy > 200.0:
+    let fallT = clamp((c.vy - 200.0) / (MAX_FALL_SPEED - 200.0), 0.0, 1.0)
+```
+
+**2. Fall stretch deformation values are too extreme**
+Spec requires max 0.9× width (−0.10) and 1.15× height (+0.15) at terminal velocity. Implementation uses −0.15 and +0.25, which are 50–67% more aggressive. Fix:
+```nim
+c.squashX -= 0.10 * fallT
+c.squashY += 0.15 * fallT
+```
+
+**3. Missing direction reversal overshoot on movement lean**
+The spec explicitly requires: "On direction reversal, briefly overshoot to −1° then settle (0.1s)." Currently the lean just smoothly lerps in both directions with no overshoot. Detect sign change in targetRotation vs current rotation and set a brief target beyond zero in the opposite direction before settling.
+
+**4. Cara wall-slide compress values are too extreme**
+Spec: 0.9× width, 1.05× height. Implementation: 0.85/1.1 — again more aggressive. Fix:
+```nim
+c.squashX = min(c.squashX, 0.90)
+c.squashY = max(c.squashY, 1.05)
+```
+
+**5. Missing wall offset for Cara wall-slide**
+Spec says "offset 1–2px into wall." There's no visual position nudge toward the wall during wall-slide. Add a `drawOffsetX` or similar field (or inline it in the renderer) to shift the character 1–2px in `wallTouchDir` during wall-slide.
+
+**Review Reasoning:** Let me review the diff carefully against the spec requirements.
+Good. `MAX_FALL_SPEED = 600.0` confirms the threshold discrepancy. Now I have enough to give a verdict.
+
+**Review findings:**
+
+**Fall stretch threshold — wrong (80 vs 200 px/s):**
+The spec says "when falling faster than 200 px/s." The implementation uses 80.0. With gravity at 980 px/s², characters reach 80 px/s in under 0.1 seconds of freefall — meaning even a tiny hop triggers the stretch. This changes the visual feel significantly.
+
+**Fall stretch deformation magnitudes — too extreme:**
+- Spec: max 0.9× width (−0.10), 1.15× height (+0.15)
+- Implementation: max 0.85× width (−0.15), 1.25× height (+0.25) — 50–67% more extreme
+
+**Movement lean — missing direction reversal overshoot:**
+Spec explicitly requires: "On direction reversal, briefly overshoot to −1° then settle (0.1s)." Not implemented at all — the lerp just smoothly tracks target in both directions.
+
+**Cara wall-slide compress values — too extreme:**
+- Spec: 0.9× width, 1.05× height
+- Implementation: 0.85× width (capped), 1.1× height (floored)
+
+**Missing wall offset:**
+Spec says "offset 1–2px into wall." Not implemented.
+
+The render infrastructure (`drawRotatedFilledRectBottom`, center-bottom anchor, consistent application across all character states) is correctly implemented. The structural work is sound. But the parameter values deviate meaningfully from spec in three separate places, and the direction reversal overshoot — explicitly called out in the spec — is missing.
+Review submitted as **request_changes**. The render architecture (rotation field, `drawRotatedFilledRectBottom`, center-bottom anchor) is correct and should be kept — only the parameter values and the missing overshoot/wall-offset need fixing.
