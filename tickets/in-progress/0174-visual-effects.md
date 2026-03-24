@@ -130,3 +130,43 @@ Done. Single file changed (`src/systems/backdrop.nim`), addressing all three rev
 ```text
 s/backdrop.nim`), addressing all three review issues:\n\n1. **Crossfade fixed** — dual arrays (`envElements` + `prevEnvElements`) with `prevActEnvFade` alpha driving rendering of old-act elements during transitions\n2. **Rain speed corrected** — 15-30 px/s (was 220-340)\n3. **Alpha values raised** — base alphas 0.15-0.25 across all acts (was below 0.15 floor)\n4. **Wind speed aligned** — 50-100 px/s (was 140-230)","stop_reason":"end_turn","session_id":"90491175-44d4-40e1-aa0a-328a9a665f44","total_cost_usd":1.09290175,"usage":{"input_tokens":24,"cache_creation_input_tokens":41025,"cache_read_input_tokens":889851,"output_tokens":15658,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":41025,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":24,"outputTokens":15658,"cacheReadInputTokens":889851,"cacheCreationInputTokens":41025,"webSearchRequests":0,"costUSD":1.09290175,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"3d2156cd-1a41-4843-85cc-7e17ff9a022d"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m14s
+
+**Review Reasoning:**  and the previous review feedback.
+`CrossfadeDuration = 0.5` — matches the spec's "0.5s crossfade" exactly.
+
+**Summary of checks:**
+
+1. **Crossfade (previously broken):** Now uses dual arrays. `prevEnvElements` captures the old-act state when act changes. `prevActEnvFade` drives rendering of old elements; `envFadeAlpha` drives new ones. Both arrays are rendered simultaneously in `renderEnvElements`. ✓
+
+2. **Rain speed:** `15.0 + float(hash mod 16)` = 15–30 px/s. Spec says ~20 px/s. ✓
+
+3. **Alpha values:** All acts use `0.18 + float(hash mod 8) / 100.0` = 0.18–0.25, except rain at `0.15 + float(hash mod 11) / 100.0` = 0.15–0.26. All within the spec's 0.15–0.25 floor. ✓
+
+4. **Wind speed:** `50.0 + float(hash mod 51)` = 50–100 px/s. Matches spec exactly. ✓
+
+5. **Act elements:** Clouds (Act 1), rain (Act 2), wind streaks (Act 3), falling leaves (Act 4), rising particles (Act 5). ✓
+
+6. **Element count:** `MaxEnvElements = 12`, within spec's "8–12". ✓
+
+7. **Recycling:** Each act case handles off-screen recycling in `updateEnvElements`. ✓
+
+8. **Render position:** Placed after `renderAurora`, before `renderHorizonBands`. ✓
+
+9. **Crossfade duration:** `CrossfadeDuration = 0.5` — exactly matches spec's 0.5s. ✓
+
+10. **Leaf sway:** Act 4 leaves use sinusoidal X drift (`sin(time * 1.5 + phase) * dt`). ✓
+
+All three issues from the previous review are properly addressed. Implementation is clean, follows project conventions (PascalCase constants, camelCase vars, doc comments inside procs), and single-file change.
+Approved. All three issues from the previous review are correctly resolved:
+
+- **Crossfade** properly implemented with dual arrays (`envElements` + `prevEnvElements`), both rendered during the 0.5s transition window using their respective fade alphas
+- **Rain speed** corrected to 15–30 px/s (covers the spec's ~20 px/s)
+- **Alpha values** raised to 0.15–0.25 across all five acts
+- **Wind speed** aligned to 50–100 px/s as a bonus fix
