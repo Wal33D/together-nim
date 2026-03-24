@@ -94,3 +94,18 @@ Let me check the win condition logic and how exiting works.
 ```text
 ame.state == playing and not game.finaleActive:\n   738→          game.accentLevelComplete()\n   739→          game.state = levelWin\n   740→          game.levelWinTimer = 0.0\n   741→          game.dynamicTimeScale = 0.5\n   742→          game.slowMotionTimer = 0.4"}]},"parent_tool_use_id":null,"session_id":"6a921422-fcaf-4b6d-bb0d-03ea95617c6b","uuid":"60ad471f-f2f6-4a22-805b-e173966ab1cc","timestamp":"2026-03-24T01:50:45.456Z","tool_use_result":{"type":"text","file":{"filePath":"/Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0143-character-collision/src/game.nim","content":"          game.enterCredits()\n\n      # Check win — all characters at their exits\n      if game.characters.len > 0:\n        var allAtExit = true\n        for c in game.characters:\n          if not c.atExit:\n            allAtExit = false\n            break\n        if allAtExit and game.state == playing and not game.finaleActive:\n          game.accentLevelComplete()\n          game.state = levelWin\n          game.levelWinTimer = 0.0\n          game.dynamicTimeScale = 0.5\n          game.slowMotionTimer = 0.4","numLines":15,"startLine":728,"totalLines":1041}}}
 ```
+
+## Metrics
+- wall_time_seconds: 2082
+- coding_wall_seconds: 1979
+- test_wall_seconds: 0
+- attempt_count: 3
+- outcome: reopened
+- failure_reason: timeout_no_output
+- model: claude-opus-4-6
+- stdout_bytes: 250409
+
+## Post-Analysis
+- actual_difficulty: complex
+- prediction_accuracy: underestimated
+- brief_summary: Predicted medium, actual was complex with 3 attempt(s) in 34m42s.
