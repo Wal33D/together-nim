@@ -39,3 +39,5 @@ When Cara wall-slides and Luca is directly below her within 60 px horizontally, 
 const
   WallFloatRelaySpeedCap   = 60.0   # px/s — slowed wall-slide cap during relay
   WallFloatRelayMaxHorizDist = 60.0 # px — horizontal alignment window
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0177-combo-interactions
