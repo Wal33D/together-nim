@@ -30,3 +30,8 @@ priority: low
      FootstepSpeedThreshold = 50.0  # px/s minimum to produce sound
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0163-audio-gameplay
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Well-specified addition to 3-4 files following the established SoundKind synthesis pattern — timer field, constants, enum variant, and game loop wiring are all straightforward with exact parameter values provided.
