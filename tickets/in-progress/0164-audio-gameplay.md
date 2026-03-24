@@ -60,3 +60,34 @@ Done. Here's what was implemented:
 ```text
 achedCharSound(colorIndex: int)`** — triangle wave base note (440Hz fallback) + its fifth (×1.5), 60ms each at amplitude 0.08\n- **`Button.activatedByHeavy`** field in `level.nim`, set in `physics.nim` when `c.ability == heavy`\n- **game.nim wiring**: button press sound on `active and not prevActive`, release sound on `not active and prevActive`, character-aware exit chime replacing generic `playSound(soundExitReached)`","stop_reason":"end_turn","session_id":"8bfad97a-e5fd-40d9-86c6-49edf91c9af3","total_cost_usd":1.813083,"usage":{"input_tokens":48,"cache_creation_input_tokens":59534,"cache_read_input_tokens":2334511,"output_tokens":10940,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":59534,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":48,"outputTokens":10940,"cacheReadInputTokens":2334511,"cacheCreationInputTokens":59534,"webSearchRequests":0,"costUSD":1.813083,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"272d1efd-501b-408b-8799-572eba120092"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m19s
+
+**Review Reasoning:** Reviewing the diff against the ticket requirements:
+
+**SoundKind additions** ✅ — `soundButtonPress` and `soundButtonRelease` added to the enum.
+
+**Button press synthesis** ✅:
+- Standard variant: 800 Hz spike (2 ms) + 200 Hz resonance (20 ms) at 0.10 amplitude — correct in both `playSound` case and `playButtonPressSound`.
+- Bruno variant: 400 Hz spike + 100 Hz resonance (25 ms) at 0.10 — correct in `playButtonPressSound(isHeavy: true)`.
+
+**Button release synthesis** ✅ — 200→400 Hz sweep over 15 ms at 0.06 amplitude via `playSound(soundButtonRelease)`.
+
+**Exit reached chime** ✅ — `playExitReachedCharSound(colorIndex)` plays base note + fifth (×1.5) as triangle wave, 60 ms each, amplitude 0.08. Falls back to 440 Hz since ticket 0158 constants aren't yet available — explicitly permitted by the ticket.
+
+**game.nim wiring** ✅:
+- `playButtonPressSound(b.activatedByHeavy)` fires on `active and not prevActive`.
+- `playSound(soundButtonRelease)` fires on `not active and prevActive`.
+- `playExitReachedCharSound(game.characters[i].colorIndex)` replaces the generic `playSound(soundExitReached)`.
+
+**Bruno heavy detection** ✅ — `activatedByHeavy` field added to `Button` in `level.nim`, reset each frame in `physics.nim`, set when `c.ability == heavy` is the activating character. Correctly passed to `playButtonPressSound`.
+
+**Non-audio stubs** ✅ — Both new procs have `discard` stubs in the `else:` branch.
+
+The `colorIndex` parameter in `playExitReachedCharSound` is unused (all characters get 440 Hz), but this is the documented fallback — the function signature is forward-compatible for when ticket 0158 frequency constants land.
+Approved. All ticket requirements are correctly implemented: the two new `SoundKind` variants, both synthesis procedures with the Bruno-specific deeper variant, the exit chime with the accepted 440 Hz fallback, and all game.nim wiring on button state edges and exit contact.
