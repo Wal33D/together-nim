@@ -45,3 +45,8 @@ Do not change level IDs, character lists, or the `allLevels` array.
 **Files:** `src/systems/levels.nim`
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0143-character-collision
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Single-file verification and fixes across 5 level definitions in levels.nim, but requires careful geometric reasoning about platform heights, stacking requirements, and narration string correctness for each level.
