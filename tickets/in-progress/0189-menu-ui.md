@@ -32,3 +32,8 @@ In `src/entities/character.nim`:
      rotation = lerp(rotation, targetLean, 10.0 * dt)
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0189-menu-ui
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in character.nim adding a prev-direction field and a simple flag+timer overshoot lerp, with the approximate implementation already provided in the ticket.
