@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0186-menu-ui",
+  "timestamp": "2026-03-26T02:53:06Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0186-menu-ui.md",
+      "destination": "tickets/in-progress/0186-menu-ui.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0186-menu-ui.md",
+      "content": "---\nid: \"0186\"\ntitle: \"Button press warmth flash overlay\"\nfilename: \"0186-menu-button-warmth-flash.md\"\narea: menu-ui\n---\n\n**Area:** menu-ui\n\n## Context\n\nThe `warmthFlashAlpha` variable already exists in `src/systems/ui.nim` but no render call uses it. On menu button activation, a very subtle full-screen gold overlay should briefly flash (0.1 s) before the state transition.\n\n## Task\n\nIn `src/systems/ui.nim`:\n\n1. Confirm `warmthFlashAlpha: float` exists (it does). If not, add it to the UI state.\n2. When a menu button is activated (the moment the button confirms the press, before transitioning state), set `warmthFlashAlpha = 0.18` and start a tween in `menuTweenPool` that drives it to `0.0` over `0.1 s` (`easeOutCubic`).\n3. In the menu render pass (Silky overlay layer), if `warmthFlashAlpha > 0.001`, draw a full-screen rectangle filled with `rgba(255, 200, 80, warmthFlashAlpha)` over the entire screen. This must render **above** all UI elements (last draw call before overlay finishes).\n4. The flash must complete before the game state transitions — the transition should be triggered from the tween's `onComplete` callback if it wasn't already, so the flash is visible.\n\n## Acceptance\n\n- Press \"New Game\": a warm gold tint briefly washes the screen, then fades immediately.\n- Flash is very subtle (≤20% alpha at peak) — warmth hint, not blinding.\n- Flash fires on all 4 menu buttons (New Game, Continue, Settings, Credits).\n- Flash does not appear on mere hover — only on press/activation.\n\n**Files:** `src/systems/ui.nim`\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0186-menu-ui\n",
+      "contentHash": "B53A6DD7D6680914311B81452AD35225D59C35E2"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0186-menu-ui"
+}
