@@ -1,0 +1,17 @@
+{
+  "operation": "dequeue 0188",
+  "timestamp": "2026-03-26T03:51:52Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/active.md",
+      "content": "queue/merge/pending/0001-0188.md\n",
+      "contentHash": "8A2F5ABB0C00DEE73A82D11C1B2EA90468150E21"
+    },
+    {
+      "action": "remove",
+      "path": "queue/merge/pending/0001-0188.md"
+    }
+  ],
+  "commit_message": "scriptorium: cleanup merge queue dequeue 0188"
+}
