@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0189-menu-ui",
+  "timestamp": "2026-03-26T03:53:04Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0189-menu-ui.md",
+      "destination": "tickets/in-progress/0189-menu-ui.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0189-menu-ui.md",
+      "content": "---\nid: \"0189\"\ntitle: \"Movement lean direction reversal overshoot\"\nfilename: \"0189-movement-lean-reversal-overshoot.md\"\narea: menu-ui\n---\n\n**Area:** menu-ui\n\n## Context\n\n`src/entities/character.nim` lerps `rotation` toward a lean direction when moving (lines 211–214), but there is no overshoot on direction reversal. The spec requires: when the character flips direction, the lean briefly overshoots to `−1°` (opposite to new direction) before settling to upright `0°` over 0.1 s.\n\n## Task\n\nIn `src/entities/character.nim`:\n\n1. Add a `prevFacingDir*: int` field (or track `prevMoving: bool` + `prevDir: int`) to detect the frame when direction flips.\n\n2. In `updateAnimation()`, detect direction reversal: `facingDir != prevFacingDir` while both are non-zero (actively running).\n\n3. On reversal, set `leanOvershooting = true` and target `rotation = -1.0 * float(newFacingDir)` (a small lean opposite to the new direction) at high lerp speed (`20.0 * dt`). After rotation crosses `−0.5°`, switch target to `0°` and settle at normal rate (`10.0 * dt`). Use a simple flag + timer rather than a full tween.\n\n   Approximate implementation:\n   ```nim\n   if dirReversed:\n     reversalTimer = 0.10  # seconds to overshoot + settle\n   if reversalTimer > 0:\n     reversalTimer -= dt\n     rotation = lerp(rotation, -0.5 * float(facingDir), 20.0 * dt)\n   else:\n     rotation = lerp(rotation, targetLean, 10.0 * dt)\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0189-menu-ui\n",
+      "contentHash": "B978A6262B7F99BE01509196FD89E32A73F55135"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0189-menu-ui"
+}
