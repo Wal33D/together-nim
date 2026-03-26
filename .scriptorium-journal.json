@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0185",
+  "timestamp": "2026-03-26T02:51:44Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0185.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0185-menu-ui.md\n**Ticket ID:** 0185\n**Branch:** scriptorium/ticket-0185\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0185-menu-ui\n**Summary:** Card hover personality quotes and color brightness pulse: show ability name (line 1) and personality quote (line 2) above card on hover or keyboard selection with 0.1s fade-in alpha; replaced HSL pulse with chroma lighten/darken ±10% staggered per card using sin(menuTime * PI + idx * 0.9).\n",
+      "contentHash": "411A79C6E1D59514BAB6C0C2A586199F4E5EC4CC"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0185"
+}
