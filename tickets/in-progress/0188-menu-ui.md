@@ -22,3 +22,5 @@ In `src/entities/character.nim`, in `updateAnimation()`:
    let targetY = lerp(1.0, 1.15, fallRatio)
    squashX = lerp(squashX, targetX, min(1.0, 6.0 * dt))
    squashY = lerp(squashY, targetY, min(1.0, 6.0 * dt))
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0188-menu-ui
