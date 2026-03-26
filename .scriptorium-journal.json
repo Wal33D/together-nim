@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0187",
+  "timestamp": "2026-03-26T03:48:57Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0187.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0187-menu-ui.md\n**Ticket ID:** 0187\n**Branch:** scriptorium/ticket-0187\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0187-menu-ui\n**Summary:** Replace exponential decay landing squash recovery with easeOutElastic tween over 0.15s in character.nim. Adds inline tween state fields (squashRecoveryT, squashXOrigin, squashYOrigin) to Character and uses easeOutElastic from the animation module for punchy spring-back recovery. Non-landing squash recovery (jumps, celebrations) retains exponential decay.\n",
+      "contentHash": "0FE38EFAE07B89D74CA166C75FD8C1E0DAA82B2F"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0187"
+}
