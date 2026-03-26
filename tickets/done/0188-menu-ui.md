@@ -60,3 +60,71 @@ d":"ca576474-68c1-4472-b16e-9055814a3268"}
 
 The old code applied direct offsets (`squashX -= 0.10 * fallT`) every frame which would accumulate incorrectly. The new code smoothly lerps toward target values each frame — exactly what the spec requires. Change is minimal and correct.
 Approved. The implementation correctly replaces the accumulating direct-offset approach with the spec's smooth lerp-to-target pattern, all math checks out.
+
+## Merge Queue Success
+- Summary: Replaced direct squash/stretch offsets in the fall stretch branch with smooth lerp-based interpolation toward target values (squashX=0.9, squashY=1.15 at terminal velocity), using min(1.0, 6.0*dt) for gradual visual transition during free-fall.\n
+### Quality Check Output
+```text
+rip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+  [OK] defaultSave has highestCompletedLevel of -1
+  [OK] saveHighestLevel persists level
+  [OK] saveHighestLevel only increases
+  [OK] migration from old save without highestCompletedLevel
+  [OK] saveLevelProgress persists deaths and play time
+  [OK] saveLevelProgress updates highest level only when higher
+  [OK] writeSave creates directory if missing
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 127
+- coding_wall_seconds: 55
+- test_wall_seconds: 22
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 97844
+
+## Post-Analysis
+- actual_difficulty: trivial
+- prediction_accuracy: overestimated
+- brief_summary: Predicted easy, actual was trivial with 1 attempt(s) in 2m7s.
