@@ -67,3 +67,71 @@ Used inline tween state instead of `TweenPool` because `Character` is a value ty
 - `newCharacter` initializes `squashRecoveryT = -1.0`, origins `= 1.0` — correct
 - `../systems/animation` import added for `easeOutElastic` — correct
 **Approved.** The implementation correctly delivers the elastic landing recovery using inline tween state instead of `TweenPool`. The deviation from the spec is technically justified by Nim's value-type semantics — closures in `TweenPool` can't safely capture `var Character` across frames. The result is simpler, equally correct, and produces the punchy spring-back feel the ticket requires.
+
+## Merge Queue Success
+- Summary: Replace exponential decay landing squash recovery with easeOutElastic tween over 0.15s in character.nim. Adds inline tween state fields (squashRecoveryT, squashXOrigin, squashYOrigin) to Character and uses easeOutElastic from the animation module for punchy spring-back recovery. Non-landing squash recovery (jumps, celebrations) retains exponential decay.\n
+### Quality Check Output
+```text
+rip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+  [OK] defaultSave has highestCompletedLevel of -1
+  [OK] saveHighestLevel persists level
+  [OK] saveHighestLevel only increases
+  [OK] migration from old save without highestCompletedLevel
+  [OK] saveLevelProgress persists deaths and play time
+  [OK] saveLevelProgress updates highest level only when higher
+  [OK] writeSave creates directory if missing
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 388
+- coding_wall_seconds: 283
+- test_wall_seconds: 21
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 248552
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: accurate
+- brief_summary: Predicted easy, actual was easy with 1 attempt(s) in 6m28s.
