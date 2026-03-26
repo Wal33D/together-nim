@@ -21,3 +21,8 @@ Save and load player progress:
 - `make test` passes
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0031-save-progress
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 18
+- reasoning: Multi-file integration (new save/load module, level-completion hook, startup loader, credits screen display) with straightforward JSON serialization and file I/O logic; one attempt expected with slight integration risk across 3-4 modules.
