@@ -30,3 +30,5 @@ In `src/entities/character.nim`:
      rotation = lerp(rotation, -0.5 * float(facingDir), 20.0 * dt)
    else:
      rotation = lerp(rotation, targetLean, 10.0 * dt)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0189-menu-ui
