@@ -18,3 +18,5 @@ In `src/entities/character.nim`:
 1. Add a small `TweenPool` field to `Character` (4 slots is enough):
    ```nim
    squashPool*: TweenPool
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0187-menu-ui
