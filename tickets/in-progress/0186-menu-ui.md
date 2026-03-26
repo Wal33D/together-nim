@@ -28,3 +28,5 @@ In `src/systems/ui.nim`:
 - Flash does not appear on mere hover — only on press/activation.
 
 **Files:** `src/systems/ui.nim`
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0186-menu-ui
