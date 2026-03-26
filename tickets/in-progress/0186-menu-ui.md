@@ -30,3 +30,8 @@ In `src/systems/ui.nim`:
 **Files:** `src/systems/ui.nim`
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0186-menu-ui
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in ui.nim using an already-existing variable and tween pool — just wire up the alpha set + tween on button press and add one full-screen rect draw call in the render pass.
