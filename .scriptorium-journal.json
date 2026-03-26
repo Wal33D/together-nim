@@ -1,0 +1,18 @@
+{
+  "operation": "assign 0188-menu-ui",
+  "timestamp": "2026-03-26T03:50:41Z",
+  "steps": [
+    {
+      "action": "move",
+      "source": "tickets/open/0188-menu-ui.md",
+      "destination": "tickets/in-progress/0188-menu-ui.md"
+    },
+    {
+      "action": "write",
+      "path": "tickets/in-progress/0188-menu-ui.md",
+      "content": "---\nid: \"0188\"\ntitle: \"Fall stretch proportional to falling speed\"\nfilename: \"0188-fall-stretch-proportional.md\"\narea: menu-ui\n---\n\n**Area:** menu-ui\n\n## Context\n\n`src/entities/character.nim` applies squash/stretch in idle and landing contexts, but does not dynamically stretch the character during free-fall. The spec requires: while `vy > 200 px/s` (falling), gradually stretch to `squashX = 0.9`, `squashY = 1.15` (at terminal velocity), proportional to speed.\n\n## Task\n\nIn `src/entities/character.nim`, in `updateAnimation()`:\n\n1. Add a `isFallingFast` branch: if the character is **not grounded** and `vy > 200.0`:\n   ```nim\n   let fallRatio = clamp((vy - 200.0) / (TerminalVelocity - 200.0), 0.0, 1.0)\n   let targetX = lerp(1.0, 0.9, fallRatio)\n   let targetY = lerp(1.0, 1.15, fallRatio)\n   squashX = lerp(squashX, targetX, min(1.0, 6.0 * dt))\n   squashY = lerp(squashY, targetY, min(1.0, 6.0 * dt))\n\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0188-menu-ui\n",
+      "contentHash": "7CD2BD2050CA5026DBF66800A8A93DA22BA27201"
+    }
+  ],
+  "commit_message": "scriptorium: assign ticket 0188-menu-ui"
+}
