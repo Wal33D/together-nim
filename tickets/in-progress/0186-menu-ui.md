@@ -144,3 +144,19 @@ Done. Changes:
 ```text
 18` with tween to `0.0` over 0.1s (`easeOutCubic`), state transitions deferred via `warmthFlashDone` flag to `onComplete`\n- **Render** (end of `renderMenu`): Full-screen `rgbx(255, 200, 80, flashA)` rect as last draw call, above all UI\n- **Cleanup**: Removed `warmthFlashAlpha = 1.0` from pause branch, removed manual linear decay\n- **`.gitignore`**: Added `src/systems/ui` alongside existing binary entries","stop_reason":"end_turn","session_id":"6b34d263-31e6-43ca-ae8c-4311160ce615","total_cost_usd":0.7847897500000001,"usage":{"input_tokens":25,"cache_creation_input_tokens":30549,"cache_read_input_tokens":711617,"output_tokens":9517,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":30549,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":25,"outputTokens":9517,"cacheReadInputTokens":711617,"cacheCreationInputTokens":30549,"webSearchRequests":0,"costUSD":0.7847897500000001,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"fb53f596-5274-428f-b339-8475543b3d48"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 52s
+
+**Review Reasoning:** The implementation is correct. All three issues from prior review rounds are resolved:
+
+1. **Binary**: Not in the diff — `.gitignore` has `src/systems/ui` added correctly.
+2. **Pause branch regression**: Line 326-341 — `warmthFlashAlpha = 1.0` is gone from `of paused:`.
+3. **Core feature**: `warmthFlashAlpha = 0.18` → tween to 0.0 over 0.1s easeOutCubic, gold `rgbx(255,200,80)` rendered last in `renderMenu`, transitions deferred via `warmthFlashDone` in `renderOverlay`.
+
+Peak alpha is 0.18 × 255 ≈ 46 (18%), within the ≤20% requirement. All acceptance criteria met.
+Approved.
