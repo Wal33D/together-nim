@@ -49,3 +49,46 @@ Done. The fix is a single-line change in `src/entities/character.nim:244` — du
 ```text
 uccess","is_error":false,"duration_ms":143701,"duration_api_ms":143350,"num_turns":10,"result":"Done. The fix is a single-line change in `src/entities/character.nim:244` — during the `leanOvershootTimer` window, the lerp speed is now 20.0 (up from 10.0), giving a snappier recoil when the character reverses direction. The existing overshoot detection, timer, and opposite-lean target were already correct.","stop_reason":"end_turn","session_id":"20f20539-4fc6-4b25-a972-7c2e9e6e396f","total_cost_usd":0.40432925000000003,"usage":{"input_tokens":11,"cache_creation_input_tokens":22021,"cache_read_input_tokens":210436,"output_tokens":6457,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":22021,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":11,"outputTokens":6457,"cacheReadInputTokens":210436,"cacheCreationInputTokens":22021,"webSearchRequests":0,"costUSD":0.40432925000000003,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"7d36463d-59eb-469f-a318-7566f47a8e87"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m18s
+
+**Review Reasoning:** I need to verify the agent's claim that the overshoot detection and timer were already implemented before reviewing this diff.
+Now I have the full picture. Let me verify the agent's claim:
+
+**Fields already in place:**
+- `rotation*: float` (line 60)
+- `prevLeanSign*: int` (line 61)
+- `leanOvershootTimer*: float` (line 62)
+
+**Direction reversal detection already implemented (lines 230–236):**
+```nim
+let curSign = if targetRotation > 0.1: 1
+              elif targetRotation < -0.1: -1
+              else: 0
+if curSign != 0 and c.prevLeanSign != 0 and curSign != c.prevLeanSign:
+  c.leanOvershootTimer = 0.1
+if curSign != 0:
+  c.prevLeanSign = curSign
+```
+
+**Opposite-lean target during overshoot already implemented (lines 239–242):**
+```nim
+if c.leanOvershootTimer > 0.0:
+  c.leanOvershootTimer -= dt
+  let overshootSign = if targetRotation > 0.0: -1.0 else: 1.0
+  targetRotation = overshootSign * 1.0
+```
+
+**What was missing:** The lerp speed during the overshoot window — it was using the default 10.0 instead of the specified 20.0, making the recoil insufficiently snappy.
+
+The agent's change correctly adds `c.leanOvershootTimer > 0.0: 20.0` as the first condition in the speed selector, exactly as the ticket requires.
+
+One minor note: `leanOvershootTimer` is decremented on line 240 *before* the speed check on line 244, so the very last frame of the overshoot uses 10.0 speed while still targeting the opposite direction. This is a one-frame edge case (~16ms at 60fps) and imperceptible in practice.
+
+The implementation satisfies all ticket requirements using the recommended timer-based approach.
+Approved. The agent correctly identified that the overshoot infrastructure (`prevLeanSign`, `leanOvershootTimer`, direction reversal detection, and opposite-lean target) was already in place from prior work. The only missing piece was the 20.0 lerp speed during the overshoot window, which the diff correctly adds as the first condition in the `leanSpeed` selector.
