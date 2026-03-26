@@ -44,3 +44,8 @@ These are additive on top of existing card breathing — do not replace `cardPha
 - predicted_difficulty: easy
 - predicted_duration_minutes: 10
 - reasoning: Single-file change adding two small procs with explicit sine-wave formulas provided in the spec, plus wiring them into the existing ribbon render loop — straightforward math, no integration risk, one attempt expected.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change adding two small procs with explicit sine-wave formulas provided in the spec, plus wiring them into the existing ribbon render loop — straightforward math, no integration risk, one attempt expected.
