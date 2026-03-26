@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0186",
+  "timestamp": "2026-03-26T03:36:57Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0186.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0186-menu-ui.md\n**Ticket ID:** 0186\n**Branch:** scriptorium/ticket-0186\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0186-menu-ui\n**Summary:** Implement warmth flash overlay on menu button activation. warmthFlashAlpha set to 0.18 with easeOutCubic tween to 0.0 over 0.1s in menuTweenPool. Gold rgba(255,200,80) full-screen rect drawn as last call in renderMenu above all UI. State transitions deferred to tween onComplete so flash is visible. Added src/systems/ui to .gitignore to prevent compiled binary from being tracked.\n",
+      "contentHash": "1B60F04295043C735BD44E877B8A0F557D8AF3AB"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0186"
+}
