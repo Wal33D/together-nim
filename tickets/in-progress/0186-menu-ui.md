@@ -77,3 +77,8 @@ The code implementation is solid. Let me verify the one significant issue before
 
 The `.gitignore` already excludes `src/systems/renderer` and `src/systems/levels` (other compiled Nim binaries) but is missing `src/systems/ui`. The agent compiled `ui.nim` for testing, producing a 208KB binary at `src/systems/ui`, which was then committed.
 Requested changes. The code implementation is correct on all counts — proper 0.18 alpha, easeOutCubic tween, gold color, deferred transitions — but the agent accidentally committed the compiled binary `src/systems/ui` (208KB). The `.gitignore` already covers equivalent binaries (`src/systems/renderer`, `src/systems/levels`) but was missing this entry. Fix is: add `src/systems/ui` to `.gitignore` and remove the binary from the commit.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in ui.nim using an already-existing variable and tween pool — just wire up the alpha set + tween on button press and add one full-screen rect draw call in the render pass.
