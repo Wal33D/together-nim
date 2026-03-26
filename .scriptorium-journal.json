@@ -1,0 +1,13 @@
+{
+  "operation": "enqueue 0188",
+  "timestamp": "2026-03-26T03:51:51Z",
+  "steps": [
+    {
+      "action": "write",
+      "path": "queue/merge/pending/0001-0188.md",
+      "content": "# Merge Queue Item\n\n**Ticket:** tickets/in-progress/0188-menu-ui.md\n**Ticket ID:** 0188\n**Branch:** scriptorium/ticket-0188\n**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0188-menu-ui\n**Summary:** Replaced direct squash/stretch offsets in the fall stretch branch with smooth lerp-based interpolation toward target values (squashX=0.9, squashY=1.15 at terminal velocity), using min(1.0, 6.0*dt) for gradual visual transition during free-fall.\n",
+      "contentHash": "B7BBAEFFAAF6C5867B0C74F838126B7BCB545AAA"
+    }
+  ],
+  "commit_message": "scriptorium: enqueue merge request 0188"
+}
