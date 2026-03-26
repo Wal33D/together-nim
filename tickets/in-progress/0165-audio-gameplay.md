@@ -37,3 +37,8 @@ priority: medium
 - predicted_difficulty: medium
 - predicted_duration_minutes: 16
 - reasoning: Two-file change adding procedural synthesis logic (detuned oscillators, pitch sweep, noise layer) to an existing soundDeath case, following established audio patterns — moderate DSP complexity but well-scoped, one attempt expected.
+
+## Prediction
+- predicted_difficulty: medium
+- predicted_duration_minutes: 15
+- reasoning: Two-file change adding procedural synthesis logic (detuned oscillators, pitch sweep, noise layer) to an existing soundDeath case in audio.nim plus constants — moderate DSP complexity but well-scoped with clear spec and established patterns, one attempt expected.
