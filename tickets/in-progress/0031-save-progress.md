@@ -19,3 +19,5 @@ Save and load player progress:
 - Save file is human-readable JSON
 - Corrupted save file doesn't crash the game (fallback to fresh start)
 - `make test` passes
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0031-save-progress
