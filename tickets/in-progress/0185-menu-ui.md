@@ -33,3 +33,5 @@ Each frame, compute a brightness offset for each card using `chroma`:
 ```nim
 let pulse = sin(menuTime * PI + charIndex.float * 0.9) * 0.1  # ±10%
 let cardColor = if pulse > 0: lighten(baseColor, pulse) else: darken(baseColor, -pulse)
+
+**Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0185-menu-ui
