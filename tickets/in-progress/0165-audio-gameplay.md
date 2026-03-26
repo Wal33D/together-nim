@@ -67,3 +67,34 @@ Each instance has a 3-note envelope: rampUp attack (10 ms), flat sustain with pi
 ```text
 2. Detuned sine at 353 Hz sweeping to 211.8 Hz\n3. White noise layer at 0.02 amplitude\n\nEach instance has a 3-note envelope: rampUp attack (10 ms), flat sustain with pitch sweep (200 ms), exponential decay tail (100 ms). Combined sine amplitude is 0.08 (0.04 × 2).\n\n**`src/game.nim`** — Updated death handler to call `playDeathSound()`.\n\n**`tests/test_audio.nim`** — Added `playDeathSound()` to the safety test.","stop_reason":"end_turn","session_id":"2228d7df-fb4d-48af-a1f3-45fd71ab400e","total_cost_usd":1.13574025,"usage":{"input_tokens":36,"cache_creation_input_tokens":38267,"cache_read_input_tokens":1255433,"output_tokens":10747,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":38267,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":36,"outputTokens":10747,"cacheReadInputTokens":1255433,"cacheCreationInputTokens":38267,"webSearchRequests":0,"costUSD":1.13574025,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"1c6ceead-b6d1-4c4c-befd-5e3d126dd4d6"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m7s
+
+**Review Reasoning:** Reviewing the diff against the ticket requirements:
+
+**Constants (`src/constants.nim`):** All 6 required constants defined correctly — `DeathSweepRatio = 0.60`, `DeathDetune = 3.0`, `DeathNoiseAmp = 0.02`, `DeathAttackMs = 10`, `DeathSustainMs = 200`, `DeathDecayMs = 100`. ✓
+
+**`playDeathSound()` (`src/systems/audio.nim`):**
+- 350 Hz fallback start frequency ✓
+- `endFreq = 350 * 0.60 = 210 Hz` pitch sweep ✓
+- Detuned oscillator at `startFreq + DeathDetune = 353 Hz`, sweeping to `211.8 Hz` ✓
+- `sineAmp = 0.04` × 2 instances = 0.08 total amplitude ✓
+- Envelope: `envRampUp` 10 ms attack → `envFlat` 200 ms sustain with continuous pitch sweep → `envDecay` 100 ms tail ✓
+- Third instance uses `wfNoise` at `DeathNoiseAmp = 0.02` ✓
+- Attack frequency interpolation (`atkFreqEnd`) ensures the sweep is continuous across attack and sustain phases ✓
+
+**`src/game.nim`:** `playSound(soundDeath)` replaced with `playDeathSound()` ✓
+
+**`soundDeath` case:** Made a `discard` no-op — acceptable since the new proc is the only entry point now ✓
+
+**Non-audio stub:** `proc playDeathSound*() = discard` added in the `else` branch ✓
+
+**Test:** `playDeathSound()` added to the safety test suite ✓
+
+All ticket requirements satisfied cleanly.
+Approved. The implementation correctly satisfies all ticket requirements: two detuned sine oscillators (3 Hz apart), 350→210 Hz pitch sweep over the 200 ms sustain, proper 10/200/100 ms attack/sustain/decay envelope, combined amplitude of 0.08, and a 0.02-amplitude noise layer. All six constants are defined, `game.nim` is wired to the new proc, the non-audio stub is in place, and the test covers the new function.
