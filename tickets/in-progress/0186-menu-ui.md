@@ -122,3 +122,8 @@ ol`\n- **Deferred transitions**: State changes stored in `pendingMenuAction` clo
 **Changes requested.** The `.gitignore` and the menu button flash implementation are both correct, but a one-line regression remains: `warmthFlashAlpha = 1.0` at line 340 (pause menu activation) was left in place after the decay code was removed. This causes a fully opaque permanent gold overlay when returning to the main menu from the pause screen.
 
 Fix: delete `warmthFlashAlpha = 1.0` from the `of paused:` branch. The first attempt included this cleanup; the second attempt omitted it.
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in ui.nim removing one line (`warmthFlashAlpha = 1.0` from the pause branch) — the review feedback is explicit and the fix is trivial.
