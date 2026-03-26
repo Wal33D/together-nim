@@ -24,3 +24,8 @@ In `src/entities/character.nim`, in `updateAnimation()`:
    squashY = lerp(squashY, targetY, min(1.0, 6.0 * dt))
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0188-menu-ui
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in character.nim with explicitly provided logic (~6 lines), existing squashX/squashY fields and lerp/clamp utilities, minimal integration risk.
