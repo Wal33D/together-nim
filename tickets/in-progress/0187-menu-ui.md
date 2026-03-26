@@ -20,3 +20,8 @@ In `src/entities/character.nim`:
    squashPool*: TweenPool
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0187-menu-ui
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 10
+- reasoning: Single-file change in character.nim replacing exponential decay with an existing TweenPool/easeOutElastic infrastructure — all building blocks (TweenPool, easeOutElastic, squash fields) are already implemented, just needs wiring.
