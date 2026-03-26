@@ -546,3 +546,8 @@ Automatic merge failed; fix conflicts and then commit the result.
 - actual_difficulty: complex
 - prediction_accuracy: underestimated
 - brief_summary: Predicted hard, actual was complex with 1 attempt(s) in 27m7s.
+
+## Prediction
+- predicted_difficulty: hard
+- predicted_duration_minutes: 30
+- reasoning: Cross-module feature touching 8+ files with ~320 insertions consistently completing coding in 1 attempt, but persistent merge conflict in gamepad.nim/test_gamepad.nim has caused 4+ consecutive merge queue failures — coding is reliable (~10min) but merge conflict resolution adds significant overhead and high risk of another reopen cycle.
