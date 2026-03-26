@@ -35,3 +35,8 @@ let pulse = sin(menuTime * PI + charIndex.float * 0.9) * 0.1  # ±10%
 let cardColor = if pulse > 0: lighten(baseColor, pulse) else: darken(baseColor, -pulse)
 
 **Worktree:** /Users/waleedjudah/Documents/GitHub/together-nim/.scriptorium/worktrees/tickets/0185-menu-ui
+
+## Prediction
+- predicted_difficulty: easy
+- predicted_duration_minutes: 12
+- reasoning: Single-file change in ui.nim — CardHoverQuotes data already exists, just needs rendering on hover plus a straightforward sine-based color pulse using existing chroma and menuTweenPool infrastructure.
