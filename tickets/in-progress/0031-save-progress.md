@@ -46,3 +46,31 @@ Done. Here's what was implemented:
 ```text
 sted alongside star progress in a single write\n- **Load on startup**: `newGame()` now loads saved deaths, play time, and highest completed level\n- **Credits screen stats**: Shows \"Levels: X, Deaths: Y, Time: Zm Zs\" from the save file\n- **Corruption safety**: Existing `try/except CatchableError` falls back to defaults (tested)\n- **Tests**: 3 new test cases + updated existing tests for new fields and path; all pass","stop_reason":"end_turn","session_id":"4a00d74d-c072-41d5-8083-9febfd4649d2","total_cost_usd":1.74327875,"usage":{"input_tokens":47,"cache_creation_input_tokens":54367,"cache_read_input_tokens":2015597,"output_tokens":14448,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":54367,"ephemeral_5m_input_tokens":0},"inference_geo":"","iterations":[],"speed":"standard"},"modelUsage":{"claude-opus-4-6":{"inputTokens":48,"outputTokens":14607,"cacheReadInputTokens":2076140,"cacheCreationInputTokens":54367,"webSearchRequests":0,"costUSD":1.74327875,"contextWindow":200000,"maxOutputTokens":64000}},"permission_denials":[],"fast_mode_state":"off","uuid":"ddcd7156-f4e4-4333-8f33-de28eff6574d"}
 ```
+
+## Review
+**Review:** approved
+- Model: claude-sonnet-4-6
+- Backend: claude-code
+- Exit Code: 0
+- Wall Time: 1m6s
+
+**Review Reasoning:** ILE = "together_save.json"` to `SaveDirName/.together` + `SaveFileName/save.json`. `save.nim` computes `saveFilePath = getHomeDir() / SaveDirName / SaveFileName` → `~/.together/save.json`. `SaveData` gains `totalDeaths: int` and `totalPlayTime: float`. ✓
+
+**Auto-save on level completion** — `game.nim` level-complete block writes `highestCompletedLevel`, `totalDeaths`, and `totalPlayTime` to disk in a single `writeSave()` call. ✓
+
+**Load on startup** — `newGame()` calls `loadSave()` and seeds `totalDeaths`, `highestCompletedLevel`, and `elapsedTime` from the save. ✓
+
+**Directory creation** — `writeSave()` calls `createDir(saveDir)` before writing. ✓
+
+**JSON serialization** — uses `jsony` (project's standard; AGENTS.md explicitly recommends it over `std/json`). ✓
+
+**Credits screen stats** — `ui.nim` reads the save and renders `"Levels: X    Deaths: Y    Time: Zm Zs"`. Panel height bumped from 340→380 to fit. ✓
+
+**Corruption safety** — existing `try/except CatchableError` in `loadSave()` falls back to `defaultSave()`. Test covers it. ✓
+
+**Tests** — three new test cases (`saveLevelProgress persists`, `updates highest level only when higher`, `writeSave creates directory`) plus field additions to existing tests. Test file now uses exported `saveFilePath` instead of the old `SAVE_FILE` constant. ✓
+
+**Minor observation:** `saveLevelProgress` is defined in `save.nim` but never called — the in-line logic in `game.nim` handles it. Dead code, but harmless. `saveHighestLevel` is similarly orphaned (its call was removed), though that was pre-existing.
+
+Everything required by the ticket is implemented correctly.
+Approved. The implementation correctly satisfies all ticket requirements: save file at `~/.together/save.json`, three required fields, auto-save on level completion, load on startup with directory auto-creation, JSON serialization via `jsony`, credits screen stats display, and graceful corruption fallback. Tests are updated and passing.
