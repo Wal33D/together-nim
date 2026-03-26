@@ -597,3 +597,71 @@ rwise `KeyR` as before\n- **`together.nim`** — Loads `highestCompletedLevel` f
 
 The full level select implementation (grid rendering, act headers, color coding, navigation, cursor initialization) was committed in earlier commits on this branch and previously approved. This diff correctly adds the missing persistence and wiring.
 Approved. The diff correctly completes the level select feature: `highestCompletedLevel` persistence with only-increases semantics, `KeyEnter` wired into `handleKey` for level launch, gamepad B button routing fixed, and tests covering the full surface including the D-pad double-movement regression guard.
+
+## Merge Queue Success
+- Summary: Add highestCompletedLevel tracking to Game and SaveData with persistent save, fix gamepad B button to return from level select to menu, add KeyEnter handling in handleKey for levelSelect state so gamepad A button launches levels, 15 new tests covering level select state, gamepad interactions, cursor wrapping, and save persistence. All 381 tests pass.\n
+### Quality Check Output
+```text
+urns expected defaults
+  [OK] loadSave returns defaults when no file exists
+  [OK] writeSave and loadSave round-trip all fields
+  [OK] writeSave and loadSave round-trip fullscreen false
+  [OK] saveFullscreen persists fullscreen preference
+  [OK] saveVsync persists vsync preference
+  [OK] saveWindowPreset persists window preset
+  [OK] saveMasterVolume persists volume preference
+  [OK] saveMasterVolume clamps above 1.0
+  [OK] saveMasterVolume clamps below 0.0
+  [OK] migration from old save without windowPreset
+  [OK] migration from old save without masterVolume
+  [OK] migration preserves preset 0 when fullscreen is true
+  [OK] loadSave handles corrupted file gracefully
+  [OK] defaultSave has highestCompletedLevel of -1
+  [OK] saveHighestLevel persists level
+  [OK] saveHighestLevel only increases
+  [OK] migration from old save without highestCompletedLevel
+--- tests/test_screen_effects.nim ---
+
+[Suite] screenEffects
+  [OK] initScreenEffects starts with no flash and vignette on
+  [OK] triggerFlash activates the flash overlay
+  [OK] flash alpha decays over time
+  [OK] flash deactivates after duration expires
+  [OK] flash uses the specified color
+  [OK] flash alpha at midpoint
+  [OK] triggerShake delegates to camera
+  [OK] triggerShake produces offsets after camera update
+  [OK] vignette is active by default
+  [OK] vignette can be toggled off
+--- tests/test_scripted_moments.nim ---
+
+[Suite] scripted moments
+  [OK] level 7: button press triggers celebration bounce
+  [OK] level 7: moment does not re-trigger
+  [OK] level 7: airborne characters do not bounce
+  [OK] level 13: all at exit triggers special narration
+  [OK] level 13: does not trigger if not all at exit
+  [OK] level 19: Pip near others triggers reunion narration
+  [OK] level 19: Pip far from others does not trigger
+  [OK] level 30: all at exit triggers finale
+  [OK] startGame clears triggered moments
+  [OK] loadLevel resets finale state
+
+$ make integration-test
+No integration tests found in tests/integration_*.nim
+```
+
+## Metrics
+- wall_time_seconds: 744
+- coding_wall_seconds: 419
+- test_wall_seconds: 21
+- attempt_count: 1
+- outcome: done
+- failure_reason: 
+- model: claude-opus-4-6
+- stdout_bytes: 705818
+
+## Post-Analysis
+- actual_difficulty: easy
+- prediction_accuracy: overestimated
+- brief_summary: Predicted hard, actual was easy with 1 attempt(s) in 12m24s.
